@@ -1,205 +1,277 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ZAKARIA SHIKH HOSIN | MARINE ENGINEERING</title>
+
+<meta name="description" content="منصة زكريا شيخ حسين التعليمية للهندسة البحرية والمحركات البحرية.">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111d;color:white;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;background:#101e2d;border-bottom:2px solid #c99a45}
-header h2{color:#e5b65d;letter-spacing:2px;margin:0}
-header p{color:#b6c4d2}
-.hero{
-min-height:0;
-width:100%;
-aspect-ratio:16/9;
-background-image:url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/402930a69375ede198ad086d241a2a342e64278b/file_00000000227482109903086c1fd7ffab.png");
-background-position:center;
-background-size:contain;
-background-repeat:no-repeat;
-background-color:#07111d;
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
-section{padding:45px 18px}
-section h2{text-align:center;color:#e5b65d;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
-.card{background:#142638;border:1px solid #35495b;border-radius:10px;padding:25px}
-.card h3{color:#e5b65d}
-.card p{color:#c4d0dc;line-height:1.8}
-.about{max-width:850px;margin:auto;text-align:center;line-height:2;color:#c4d0dc}
-footer{text-align:center;padding:30px;background:#101e2d;color:#b6c4d2;border-top:2px solid #c99a45}
+
+body {
+  margin: 0;
+  background: #07111d;
+  color: white;
+  font-family: Arial, Tahoma, sans-serif;
+  line-height: 1.8;
+}
+
+header {
+  background: #101e2d;
+  border-bottom: 2px solid #c99a45;
+  padding: 22px 12px;
+  text-align: center;
+}
+
+header h1 {
+  color: #e5b65d;
+  font-size: 25px;
+  direction: ltr;
+  margin: 0;
+}
+
+header p {
+  color: #b6c4d2;
+  margin: 5px 0 0;
+  direction: ltr;
+}
+
+nav {
+  background: #142638;
+  padding: 12px 5px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  margin: 5px 8px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #e5b65d;
+}
+
+.hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-image: url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/402930a69375ede198ad086d241a2a342e64278b/file_00000000227482109903086c1fd7ffab.png");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #07111d;
+}
+
+section {
+  padding: 40px 18px;
+}
+
+section h2 {
+  text-align: center;
+  color: #e5b65d;
+  margin: 0 0 25px;
+}
+
+.intro {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  color: #d3deea;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.card {
+  background: #142638;
+  border: 1px solid #35495b;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 {
+  color: #e5b65d;
+  margin-top: 0;
+}
+
+.card p {
+  color: #c4d0dc;
+}
+
+.library-book {
+  background: #142638;
+  border: 1px solid #c99a45;
+  border-radius: 12px;
+  padding: 25px;
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+}
+
+.library-book h3 {
+  color: #e5b65d;
+}
+
+.book-link {
+  display: inline-block;
+  background: #c99a45;
+  color: #07111d;
+  padding: 10px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+}
+
+.about {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  color: #d3deea;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #d4af37;
+  background: #071525;
+  border-top: 2px solid #c99a45;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  nav a {
+    font-size: 12px;
+    margin: 4px;
+  }
+
+  section {
+    padding: 30px 14px;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
-<h2>ZAKARIA SHIKH HOSIN</h2>
+<h1>ZAKARIA SHIKH HOSIN</h1>
 <p>MARINE ENGINEERING</p>
 </header>
 
-<div class="hero"></div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#departments">الأقسام</a>
+<a href="#library">المكتبة التقنية</a>
+<a href="#about">من نحن</a>
+</nav>
 
-<section id="departments">
-<h2>MARINE ENGINEERING</h2>
-<div class="cards">
-<div class="card"><h3>Main Engines</h3><p>Marine diesel engines, operation and maintenance.</p></div>
-<div class="card"><h3>Diesel Generators</h3><p>Generator systems, cooling and troubleshooting.</p></div>
-<div class="card"><h3>Electronic Injection</h3><p>Common Rail, HPS, ECU, ELFI and HCU.</p></div>
-<div class="card"><h3>Marine Maintenance</h3><p>Practical maintenance and fault finding.</p></div>
-<div class="card"><h3>Auxiliary Systems</h3><p>Pumps, compressors, boilers and cooling systems.</p></div>
+<div class="hero" id="home"></div>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZAKARIA SHIKH HOSIN | MARINE ENGINEERING</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111d;color:white;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;background:#101e2d;border-bottom:2px solid #c99a45}
-header h2{color:#e5b65d;letter-spacing:2px;margin:0}
-header p{color:#b6c4d2}
-.hero{
-min-height:0;
-width:100%;
-aspect-ratio:16/9;
-background-image:url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/402930a69375ede198ad086d241a2a342e64278b/file_00000000227482109903086c1fd7ffab.png");
-background-position:center;
-background-size:contain;
-background-repeat:no-repeat;
-background-color:#07111d;
-}
-section{padding:45px 18px}
-section h2{text-align:center;color:#e5b65d;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
-.card{background:#142638;border:1px solid #35495b;border-radius:10px;padding:25px}
-.card h3{color:#e5b65d}
-.card p{color:#c4d0dc;line-height:1.8}
-.about{max-width:850px;margin:auto;text-align:center;line-height:2;color:#c4d0dc}
-footer{text-align:center;padding:30px;background:#101e2d;color:#b6c4d2;border-top:2px solid #c99a45}
-</style>
-</head>
-<body>
-<header>
-<h2>ZAKARIA SHIKH HOSIN</h2>
-<p>MARINE ENGINEERING</p>
-</header>
-
-<div class="hero"></div>
-
-<section id="departments">
-<h2>MARINE ENGINEERING</h2>
-<div class="cards">
-<div class="card"><h3>Main Engines</h3><p>Marine diesel engines, operation and maintenance.</p></div>
-<div class="card"><h3>Diesel Generators</h3><p>Generator systems, cooling and troubleshooting.</p></div>
-<div class="card"><h3>Electronic Injection</h3><p>Common Rail, HPS, ECU, ELFI and HCU.</p></div>
-<div class="card"><h3>Marine Maintenance</h3><p>Practical maintenance and fault finding.</p></div>
-<div class="card"><h3>Auxiliary Systems</h3><p>Pumps, compressors, boilers and cooling systems.</p></div>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZAKARIA SHIKH HOSIN | MARINE ENGINEERING</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111d;color:white;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;background:#101e2d;border-bottom:2px solid #c99a45}
-header h2{color:#e5b65d;letter-spacing:2px;margin:0}
-header p{color:#b6c4d2}
-.hero{
-min-height:0;
-width:100%;
-aspect-ratio:16/9;
-background-image:url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/402930a69375ede198ad086d241a2a342e64278b/file_00000000227482109903086c1fd7ffab.png");
-background-position:center;
-background-size:contain;
-background-repeat:no-repeat;
-background-color:#07111d;
-}
-section{padding:45px 18px}
-section h2{text-align:center;color:#e5b65d;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
-.card{background:#142638;border:1px solid #35495b;border-radius:10px;padding:25px}
-.card h3{color:#e5b65d}
-.card p{color:#c4d0dc;line-height:1.8}
-.about{max-width:850px;margin:auto;text-align:center;line-height:2;color:#c4d0dc}
-footer{text-align:center;padding:30px;background:#101e2d;color:#b6c4d2;border-top:2px solid #c99a45}
-</style>
-</head>
-<body>
-<header>
-<h2>ZAKARIA SHIKH HOSIN</h2>
-<p>MARINE ENGINEERING</p>
-</header>
-
-<div class="hero"></div>
-
-<section id="departments">
-<h2>MARINE ENGINEERING</h2>
-<div class="cards">
-<div class="card"><h3>Main Engines</h3><p>Marine diesel engines, operation and maintenance.</p></div>
-<div class="card"><h3>Diesel Generators</h3><p>Generator systems, cooling and troubleshooting.</p></div>
-<div class="card"><h3>Electronic Injection</h3><p>Common Rail, HPS, ECU, ELFI and HCU.</p></div>
-<div class="card"><h3>Marine Maintenance</h3><p>Practical maintenance and fault finding.</p></div>
-<div class="card"><h3>Auxiliary Systems</h3><p>Pumps, compressors, boilers and cooling systems.</p></div>
-<div class="card"><h3>Technical Library</h3><p>Marine manuals and educational resources.</p></div>
+<section>
+<h2>مرحباً بكم في منصة الهندسة البحرية</h2>
+<div class="intro">
+منصة تعليمية متخصصة في المحركات البحرية وأنظمة السفن والصيانة العملية.
+نهدف إلى تقديم المعرفة الفنية بطريقة منظمة تجمع بين المصطلحات الإنجليزية والشرح العربي.
+<br>
+<strong>ZAKARIA SHIKH HOSIN</strong>
 </div>
 </section>
 
-<section>
-<h2>ABOUT</h2>
+<section id="departments">
+<h2>الأقسام التعليمية | ENGINEERING DEPARTMENTS</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>المحركات الرئيسية | Main Engines</h3>
+<p>مكونات المحركات البحرية، دورة التشغيل، الاحتراق، أنظمة الوقود والتزييت والتبريد.</p>
+</div>
+
+<div class="card">
+<h3>مولدات الديزل | Diesel Generators</h3>
+<p>تشغيل المولدات، أنظمة التبريد، درجات الحرارة، الأعطال والصيانة.</p>
+</div>
+
+<div class="card">
+<h3>الحقن الإلكتروني | Electronic Injection</h3>
+<p>Common Rail وHPS وECU وELFI وHCU وأنظمة التحكم بالحقن.</p>
+</div>
+
+<div class="card">
+<h3>الصيانة البحرية | Marine Maintenance</h3>
+<p>الصيانة الوقائية، الفحص، اكتشاف الأعطال وإجراءات السلامة.</p>
+</div>
+
+<div class="card">
+<h3>الأنظمة المساعدة | Auxiliary Systems</h3>
+<p>المضخات والضواغط والغلايات وأنظمة المياه والتبريد.</p>
+</div>
+
+<div class="card">
+<h3>التبريد والتكييف | Refrigeration</h3>
+<p>أنظمة التكييف البحرية، الضواغط والمكثفات وضغوط التبريد.</p>
+</div>
+
+</div>
+</section>
+
+<section id="library">
+<h2>المكتبة التقنية | TECHNICAL LIBRARY</h2>
+
+<div class="library-book">
+<h3>أساسيات المحركات البحرية الرئيسية</h3>
+<p>Marine Main Engine – Fundamentals</p>
+<p>الفصل الأول: التعرف على المحرك ومكوناته الرئيسية.</p>
+
+<a class="book-link"
+href="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf"
+target="_blank">
+قراءة الكتاب PDF
+</a>
+
+</div>
+</section>
+
+<section id="about">
+<h2>عن المنصة | ABOUT</h2>
+
 <div class="about">
-A platform dedicated to marine engineering, ship machinery and practical technical knowledge.
-<br><strong>ZAKARIA SHIKH HOSIN</strong>
+هذه المنصة مخصصة للتعليم والتثقيف في مجال الهندسة البحرية،
+وتضم موضوعات المحركات الرئيسية والمولدات وأنظمة السفن والصيانة الفنية.
+
+<br><br>
+
+<strong>ZAKARIA SHIKH HOSIN</strong>
+<br>
+MARINE ENGINEERING
 </div>
 </section>
 
 <footer>
-ZAKARIA SHIKH HOSIN | MARINE ENGINEERING
-<br>Learn • Maintain • Improve
+© 2026 ZAKARIA SHIKH HOSIN. All Rights Reserved.
+<br>
+Marine Engineering Education Platform
 </footer>
+
 </body>
-</html>
-
-</section>
-
-<section>
-<h2>ABOUT</h2>
-<div class="about">
-A platform dedicated to marine engineering, ship machinery and practical technical knowledge.
-<br><strong>ZAKARIA SHIKH HOSIN</strong>
-</div>
-</section>
-
-<footer>
-ZAKARIA SHIKH HOSIN | MARINE ENGINEERING
-<br>Learn • Maintain • Improve
-</footer>
-</body>
-</html>
-
-</div>
-</section>
-
-<section>
-<h2>ABOUT</h2>
-<div class="about">
-A platform dedicated to marine engineering, ship machinery and practical technical knowledge.
-<br><strong>ZAKARIA SHIKH HOSIN</strong>
-</div>
-</section>
-
-<footer>
-ZAKARIA SHIKH HOSIN | MARINE ENGINEERING
-<br>Learn • Maintain • Improve
-</footer>
-</body>
-<footer style="text-align:center; padding:25px; color:#d4af37; background:#071525;">
-  © 2026 ZAKARIA SHIKH HOSIN. All Rights Reserved.
-  <br>
-  Marine Engineering Education Platform
-</footer>
 </html>
