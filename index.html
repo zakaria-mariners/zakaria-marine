@@ -7,145 +7,64 @@
 <title>ZAKARIA SHIKH HOSIN | Marine Engineering</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#08121d;
- color:#f1f5f9;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 18px;
- background:#101f30;
- border-bottom:2px solid #d49b43;
- text-align:center;
-}
-.logo{font-size:23px;font-weight:bold;color:#e5ad53}
-header p{color:#aab8c7;margin-bottom:0}
-.hero{
- padding:65px 20px;
- text-align:center;
- background:linear-gradient(140deg,#142c40,#07111c);
-}
-.engine{font-size:85px;margin-bottom:15px}
-.hero h1{font-size:29px;color:#e8b65f}
-.hero h2{font-size:20px;letter-spacing:2px}
-.hero p{color:#bdc9d5;line-height:1.9}
-.btn{
- display:inline-block;
- background:#c38a36;
- color:#101820;
- padding:13px 25px;
- border-radius:6px;
- text-decoration:none;
- font-weight:bold;
- margin-top:15px;
-}
-section{padding:35px 18px}
-section h2{
- color:#e8b65f;
- text-align:center;
- margin-bottom:25px;
-}
-.cards{
- display:grid;
- grid-template-columns:1fr;
- gap:15px;
-}
-.card{
- background:#142536;
- border:1px solid #34495c;
- padding:22px;
- border-radius:10px;
-}
-.card h3{color:#e8b65f}
-.card p{color:#c1ccd6;line-height:1.8}
-.about{text-align:center;line-height:2;color:#c5d0dc}
-footer{
- text-align:center;
- background:#101f30;
- padding:25px;
- color:#aab8c7;
- border-top:2px solid #c38a36;
-}
-@media(min-width:650px){
- .cards{grid-template-columns:repeat(2,1fr)}
-}
+body{margin:0;background:#071522;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b99a50}
+.logo{color:#d8b45d;font-weight:bold;font-size:19px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{min-height:440px;padding:45px 7%;display:flex;align-items:center;justify-content:center;gap:35px;flex-wrap:wrap}
+.hero img{width:min(100%,520px);height:300px;object-fit:cover;border-radius:12px;border:2px solid #b99a50}
+.intro{max-width:430px}
+h1{font-size:clamp(28px,5vw,43px);color:#e2c16d;direction:ltr;text-align:right}
+.subtitle{font-size:19px;letter-spacing:2px;color:#fff;direction:ltr;text-align:right}
+.intro p{line-height:2;color:#c5d0d9}
+section{padding:45px 7%;text-align:center}
+h2{color:#e2c16d;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#10283a;border:1px solid #8e7540;border-radius:10px;padding:25px;line-height:1.9}
+.card h3{color:#e2c16d}
+footer{padding:25px;text-align:center;background:#04101a;color:#aaa}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">ZAKARIA SHIKH HOSIN</div>
- <p>MARINE ENGINEERING</p>
+<div class="logo">ZAKARIA MARINE</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#engines">المحركات</a>
+<a href="#learning">التعليم</a>
+</nav>
 </header>
 
-<div class="hero">
- <div class="engine">⚙️</div>
- <h1>زكريا بدر بحرية</h1>
- <h2>MARINE ENGINEERING</h2>
- <p>
- عالم المحركات البحرية والهندسة الميكانيكية.
- <br>
- الصيانة، استكشاف الأعطال، والإصلاح والتدريب الفني.
- </p>
- <a href="#departments" class="btn">اكتشف المنصة</a>
+<div class="hero" id="home">
+<img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1200" alt="Marine engine">
+<div class="intro">
+<h1>ZAKARIA SHIKH HOSIN</h1>
+<div class="subtitle">MARINE ENGINEERING</div>
+<p>منصة متخصصة في عالم المحركات البحرية، الصيانة، أنظمة الحقن الإلكتروني، والتدريب الهندسي العملي.</p>
+</div>
 </div>
 
-<section id="departments">
- <h2>الأقسام الهندسية</h2>
- <div class="cards">
-
-  <div class="card">
-   <h3>⚙️ المحركات البحرية</h3>
-   <p>التعرف على المحركات الرئيسية والمولدات البحرية وأجزائها وطريقة عملها.</p>
-  </div>
-
-  <div class="card">
-   <h3>🔧 الصيانة والأعطال</h3>
-   <p>تشخيص الأعطال الميكانيكية وطرق الصيانة والإصلاح.</p>
-  </div>
-
-  <div class="card">
-   <h3>💉 الحقن الإلكتروني HPS</h3>
-   <p>شرح أنظمة الحقن الإلكتروني ومضخات الضغط العالي ووحدات التحكم.</p>
-  </div>
-
-  <div class="card">
-   <h3>🌡️ أنظمة التبريد</h3>
-   <p>أنظمة HT وLT والمبردات والمضخات ودرجات الحرارة.</p>
-  </div>
-
-  <div class="card">
-   <h3>🛠️ المعدات المساعدة</h3>
-   <p>الضواغط والمراجل والمضخات والأنظمة الميكانيكية.</p>
-  </div>
-
-  <div class="card">
-   <h3>📚 التدريب الفني</h3>
-   <p>معلومات ودروس عملية لتطوير مهارات المهندسين البحريين.</p>
-  </div>
-
- </div>
+<section id="engines">
+<h2>المحركات البحرية</h2>
+<div class="cards">
+<div class="card"><h3>المحركات الرئيسية</h3><p>أنواع المحركات البحرية ومكوناتها وطريقة عملها.</p></div>
+<div class="card"><h3>المولدات البحرية</h3><p>التشغيل والصيانة وتشخيص الأعطال.</p></div>
+<div class="card"><h3>أنظمة التبريد</h3><p>أنظمة HT وLT ومبادلات الحرارة.</p></div>
+</div>
 </section>
 
-<section>
- <h2>عن المنصة</h2>
- <div class="about">
-  ZAKARIA SHIKH HOSIN
-  <br>
-  منصة متخصصة في الهندسة البحرية.
-  <br>
-  المعرفة والخبرة والتطوير المستمر في عالم المحركات البحرية.
- </div>
+<section id="learning">
+<h2>التدريب الهندسي</h2>
+<div class="cards">
+<div class="card"><h3>Electronic Injection</h3><p>الحقن الإلكتروني في المحركات البحرية.</p></div>
+<div class="card"><h3>HPS System</h3><p>المضخات الهيدروليكية ووحدات التحكم.</p></div>
+<div class="card"><h3>Troubleshooting</h3><p>تشخيص الأعطال وطرق الصيانة.</p></div>
+</div>
 </section>
 
 <footer>
- ZAKARIA SHIKH HOSIN
- <br><br>
- MARINE ENGINEERING
- <br>
- © 2026 All Rights Reserved
+ZAKARIA SHIKH HOSIN © 2026 | MARINE ENGINEERING
 </footer>
-
 </body>
 </html>
+
