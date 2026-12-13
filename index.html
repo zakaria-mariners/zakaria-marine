@@ -12,23 +12,15 @@ header{padding:18px;text-align:center;background:#101e2d;border-bottom:2px solid
 header h2{color:#e5b65d;letter-spacing:2px;margin:0}
 header p{color:#b6c4d2}
 .hero{
-min-height:520px;
-display:flex;
-align-items:center;
-padding:40px 7%;
-background-image:
-linear-gradient(90deg,rgba(3,12,22,.80),rgba(3,12,22,.15)),
-url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/5520ce97bde4950709dd49ea80045a3eb0ac5d24/file_0000000001b48210a5feb1bd5bdb6153.png");
-background-position:center center;
+min-height:0;
+width:100%;
+aspect-ratio:16/9;
+background-image:url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/402930a69375ede198ad086d241a2a342e64278b/file_00000000227482109903086c1fd7ffab.png");
+background-position:center;
 background-size:contain;
 background-repeat:no-repeat;
 background-color:#07111d;
 }
-.hero-content{max-width:650px}
-.hero h1{font-size:clamp(25px,4vw,48px);color:#edbd68}
-.hero h2{letter-spacing:3px}
-.hero p{color:#d0dbe5;line-height:2;font-size:17px}
-.btn{display:inline-block;background:#c99a45;color:#111;padding:13px 25px;border-radius:5px;text-decoration:none;font-weight:bold}
 section{padding:45px 18px}
 section h2{text-align:center;color:#e5b65d;margin-bottom:30px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
@@ -44,14 +36,9 @@ footer{text-align:center;padding:30px;background:#101e2d;color:#b6c4d2;border-to
 <h2>ZAKARIA SHIKH HOSIN</h2>
 <p>MARINE ENGINEERING</p>
 </header>
-<div class="hero">
-<div class="hero-content">
-<h1>ZAKARIA SHIKH HOSIN</h1>
-<h2>MARINE ENGINEERING</h2>
-<p>Marine Engines • Diesel Generators • Electronic Injection • Ship Technology</p>
-<a class="btn" href="#departments">EXPLORE</a>
-</div>
-</div>
+
+<div class="hero"></div>
+
 <section id="departments">
 <h2>MARINE ENGINEERING</h2>
 <div class="cards">
@@ -63,10 +50,18 @@ footer{text-align:center;padding:30px;background:#101e2d;color:#b6c4d2;border-to
 <div class="card"><h3>Technical Library</h3><p>Marine manuals and educational resources.</p></div>
 </div>
 </section>
+
 <section>
 <h2>ABOUT</h2>
-<div class="about">A platform dedicated to marine engineering, ship machinery and practical technical knowledge.<br><strong>ZAKARIA SHIKH HOSIN</strong></div>
+<div class="about">
+A platform dedicated to marine engineering, ship machinery and practical technical knowledge.
+<br><strong>ZAKARIA SHIKH HOSIN</strong>
+</div>
 </section>
-<footer>ZAKARIA SHIKH HOSIN | MARINE ENGINEERING<br>Learn • Maintain • Improve</footer>
+
+<footer>
+ZAKARIA SHIKH HOSIN | MARINE ENGINEERING
+<br>Learn • Maintain • Improve
+</footer>
 </body>
 </html>
