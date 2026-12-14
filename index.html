@@ -12,2754 +12,720 @@
  --navy:#06172d;
  --blue:#0c2948;
  --blue2:#123b60;
- --gold:#d9ad50;
- --light:#e9edf3;
- --muted:#b9c6d5;
+ --gold:#d8b45a;
+ --gold2:#f0d58b;
+ --white:#f5f7fb;
+ --muted:#aebdd0;
+ --panel:#102b47;
+ --line:rgba(216,180,90,.25);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  margin:0;
- font-family:Arial,Tahoma,sans-serif;
  background:var(--navy);
- color:var(--light);
+ color:var(--white);
+ font-family:Tahoma,Arial,sans-serif;
  line-height:1.9;
 }
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.container{width:min(1150px,92%);margin:auto}
 header{
- background:linear-gradient(120deg,#06172d,#123b60);
- border-bottom:2px solid var(--gold);
- padding:22px 15px;
- text-align:center;
+ position:sticky;top:0;z-index:100;
+ background:rgba(6,23,45,.96);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(12px);
 }
-header h1{
- color:var(--gold);
- margin:0;
- font-size:27px;
- letter-spacing:1px;
+.nav{
+ min-height:70px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
 }
-header p{
- margin:4px 0 0;
- color:#fff;
- letter-spacing:3px;
- font-size:13px;
-}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- padding:12px;
- background:#091e36;
- border-bottom:1px solid #29415b;
-}
-nav button,.btn{
- background:var(--blue2);
- color:white;
- border:1px solid var(--gold);
- border-radius:7px;
- padding:9px 16px;
- cursor:pointer;
- font-size:14px;
- text-decoration:none;
- display:inline-block;
-}
-nav button:hover,.btn:hover{
- background:var(--gold);
- color:#06172d;
-}
+.logo{font-size:19px;font-weight:bold;color:var(--gold)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{font-size:13px;color:var(--muted)}
+.nav-links a:hover{color:var(--gold)}
 .hero{
- width:100%;
- height:330px;
- background-image:url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/08f7b3bab0b771f434c2a55305785a71b557127e/file_00000000d0988210a6244be320905af9.png");
- background-position:center;
- background-size:contain;
- background-repeat:no-repeat;
- background-color:#06172d;
+ min-height:440px;display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,rgba(6,23,45,.94),rgba(6,23,45,.55)),
+ url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/08f7b3bab0b771f434c2a55305785a71b557127e/file_00000000d0988210a6244be320905af9.png")
+ center/cover no-repeat;
+ border-bottom:1px solid var(--line);
 }
-.hero-text{
- text-align:center;
- padding:22px 15px;
- background:linear-gradient(120deg,#0c2948,#06172d);
- border-bottom:1px solid var(--gold);
+.hero-content{padding:65px 0;max-width:720px}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:12px 0}
+.hero p{color:#d5deea;max-width:620px}
+.gold-btn{
+ display:inline-block;background:var(--gold);color:var(--navy);
+ padding:11px 22px;border:0;border-radius:7px;
+ font-weight:bold;margin-top:12px;
 }
-.hero-text h2{
- color:var(--gold);
- font-size:25px;
- margin:0 0 8px;
+.gold-btn:hover{background:var(--gold2)}
+section{padding:55px 0}
+.section-title{margin:0 0 8px;font-size:27px;color:var(--gold)}
+.section-subtitle{color:var(--muted);margin:0 0 25px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:-25px;position:relative;
 }
-.hero-text p{
- max-width:650px;
- margin:auto;
- color:#e9edf3;
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:17px;text-align:center;
 }
-main{
- max-width:1050px;
- margin:auto;
- padding:25px 15px 45px;
-}
-.section-title{
- color:var(--gold);
- text-align:center;
- margin:10px 0 25px;
- font-size:24px;
-}
+.stat strong{display:block;color:var(--gold);font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
 .cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:16px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px;
 }
 .card{
- background:linear-gradient(145deg,#102d4b,#091d34);
- border:1px solid #9b7938;
- border-radius:12px;
- padding:20px;
- text-align:center;
- cursor:pointer;
- transition:.2s;
+ background:linear-gradient(145deg,#102b47,#0a2038);
+ border:1px solid var(--line);border-radius:13px;
+ padding:20px;transition:.2s;min-height:150px;
 }
-.card:hover{
- transform:translateY(-4px);
- border-color:var(--gold);
- background:#163b5d;
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card h3{margin:0 0 8px;color:var(--gold);font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.card .small{display:block;margin-top:12px;color:var(--gold2);font-size:12px}
+.toolbar{
+ display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;
 }
-.card h3{color:var(--gold);margin:0 0 8px}
-.card p{color:var(--muted);margin:0;font-size:14px}
-.page{display:none}
-.page.active{display:block}
-.page-heading{
- color:var(--gold);
- border-bottom:1px solid #80652f;
- padding-bottom:10px;
+.toolbar input{
+ flex:1;min-width:220px;background:#0b2037;
+ color:white;border:1px solid var(--line);
+ border-radius:8px;padding:12px;
 }
-.lesson-list{
- display:grid;
- grid-template-columns:1fr;
- gap:12px;
+.toolbar button,.back-btn{
+ background:#173b5d;color:white;border:1px solid var(--line);
+ border-radius:8px;padding:10px 16px;
 }
-.lesson-item{
- display:block;
- width:100%;
- text-align:right;
- padding:16px;
- background:linear-gradient(145deg,#102d4b,#091d34);
- color:#fff;
- border:1px solid #80652f;
- border-radius:9px;
- cursor:pointer;
- font-size:16px;
- transition:.2s;
+.toolbar button:hover,.back-btn:hover{border-color:var(--gold)}
+#lessonView{display:none}
+.lesson-box{
+ background:#0d2742;border:1px solid var(--line);
+ border-radius:14px;padding:25px;margin-top:20px;
 }
-.lesson-item:hover{background:#17436a;border-color:var(--gold)}
-.lesson-item strong{
- display:block;
- color:var(--gold);
- font-size:17px;
- margin-bottom:5px;
-}
-.lesson-item small{
- display:block;
- color:var(--muted);
- font-size:14px;
- line-height:1.8;
-}
-.lesson-number{color:var(--gold);font-weight:bold;margin-left:5px}
-.content-box{
- background:linear-gradient(145deg,#102b49,#071a30);
- border:1px solid var(--gold);
- border-top:4px solid var(--gold);
- border-radius:12px;
- padding:22px;
- margin-top:18px;
- box-shadow:0 8px 25px rgba(0,0,0,.25);
-}
-.lesson-content h2{color:var(--gold);font-size:23px}
-.lesson-content h3,.content-box h3{
- color:var(--gold);
- border-bottom:1px solid #69562f;
- padding-bottom:7px;
- margin-top:22px;
-}
-.lesson-content p,.lesson-content li,.content-box p{color:#e4eaf1}
-.lesson-content ul,.lesson-content ol{padding-right:25px}
-.lesson-content li{margin-bottom:7px}
-.note{
- background:#173653;
+.lesson-box h2{color:var(--gold);margin-top:0}
+.lesson-content h3{color:var(--gold2);margin-top:25px}
+.lesson-content p,.lesson-content li{color:#d6dfeb}
+.lesson-content ul{padding-right:22px}
+.lesson-content .notice{
  border-right:4px solid var(--gold);
- padding:12px 15px;
- margin:18px 0;
- border-radius:5px;
- color:#fff;
+ background:#142f4b;padding:13px;margin:18px 0;
+ border-radius:6px;color:#f1dfb2;
 }
-.back{margin:15px 0}
-.book-item{
- background:#0c2948;
- border:1px solid #80652f;
- border-radius:9px;
- padding:15px;
- margin:15px 0;
+.lesson-content .question{
+ border:1px solid var(--line);padding:12px;
+ border-radius:8px;margin:10px 0;
 }
-.book-item h4{color:var(--gold);margin:0 0 8px}
+.library-item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;
+ background:var(--panel);border:1px solid var(--line);
+ padding:15px;border-radius:9px;margin:10px 0;
+}
+.library-item span{font-size:14px}
+.library-item a{color:var(--gold);font-size:13px}
+.about-box{
+ background:var(--panel);border:1px solid var(--line);
+ padding:25px;border-radius:12px;
+}
 footer{
- text-align:center;
- padding:22px 10px;
- background:#04101f;
- border-top:2px solid var(--gold);
- color:var(--muted);
- font-size:13px;
+ border-top:1px solid var(--line);padding:25px 0;
+ text-align:center;color:var(--muted);font-size:12px;
 }
-a{color:var(--gold)}
-.lesson-meta{color:var(--muted);font-size:13px;margin:8px 0}
-.search-box{
- width:100%;
- padding:13px;
- margin:12px 0 20px;
- border:1px solid var(--gold);
- border-radius:8px;
- background:#091e36;
- color:white;
- font-size:15px;
-}
-@media(max-width:500px){
- header h1{font-size:21px}
- .hero{height:240px}
- .hero-text h2{font-size:22px}
- main{padding:18px 12px 35px}
- .content-box{padding:15px}
- .lesson-item{padding:13px}
+.hidden{display:none!important}
+@media(max-width:650px){
+ .nav{padding:12px 0}
+ .nav-links{gap:10px}
+ .nav-links a{font-size:12px}
+ .hero{min-height:390px}
+ .stats{grid-template-columns:1fr}
+ section{padding:38px 0}
+ .lesson-box{padding:16px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>زكريا بدر بحرية</h1>
- <p>MARINE ENGINEERING</p>
+ <div class="container nav">
+  <div class="logo">⚓ زكريا بدر بحرية</div>
+  <nav class="nav-links">
+   <a href="#home">الرئيسية</a>
+   <a href="#departments">الأقسام التعليمية</a>
+   <a href="#library">المكتبة التقنية</a>
+   <a href="#about">من نحن</a>
+  </nav>
+ </div>
 </header>
 
-<nav>
- <button onclick="showPage('home')">الرئيسية</button>
- <button onclick="showPage('departments')">الأقسام</button>
- <button onclick="showPage('library')">المكتبة التقنية</button>
- <button onclick="showPage('about')">من نحن</button>
-</nav>
-
-<section id="home" class="page active">
- <div class="hero"></div>
- <div class="hero-text">
-  <h2>عالم الهندسة البحرية</h2>
-  <p>منصة تعليمية متخصصة في المحركات البحرية والمولدات وأنظمة السفن والصيانة الميكانيكية.</p>
-  <br>
-  <button class="btn" onclick="showPage('departments')">استكشف الأقسام</button>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div class="eyebrow">ZAKARIA MARINE ENGINEERING</div>
+  <h1>منصة تعليم الهندسة البحرية</h1>
+  <p>
+   مرجع تعليمي لفهم المحركات البحرية وأنظمتها ومعداتها،
+   من المبادئ الأساسية إلى التشغيل والصيانة وتحليل الأعطال.
+  </p>
+  <a class="gold-btn" href="#departments">استكشف الأقسام التعليمية</a>
  </div>
- <main>
+</section>
+
+<div class="container stats">
+ <div class="stat"><strong>08</strong><span>أقسام تعليمية رئيسية</span></div>
+ <div class="stat"><strong>01</strong><span>مكتبة تقنية</span></div>
+ <div class="stat"><strong>∞</strong><span>رحلة تعلم مستمرة</span></div>
+</div>
+
+<section id="departments">
+ <div class="container">
   <h2 class="section-title">الأقسام التعليمية</h2>
-  <div id="homeCards" class="cards"></div>
- </main>
-</section>
-
-<section id="departments" class="page">
- <main>
-  <h2 class="section-title">الأقسام التعليمية</h2>
-  <div id="departmentCards" class="cards"></div>
- </main>
-</section>
-
-<section id="departmentPage" class="page">
- <main>
-  <button class="btn back" onclick="showPage('departments')">العودة إلى الأقسام</button>
-  <h2 class="page-heading" id="departmentTitle"></h2>
-  <p id="departmentDescription"></p>
-  <h3 class="section-title">الدروس والأنظمة التعليمية</h3>
-  <input class="search-box" id="lessonSearch" placeholder="ابحث عن درس..." oninput="filterLessons()">
-  <div id="lessonList" class="lesson-list"></div>
- </main>
-</section>
-
-<section id="fuelLessonsPage" class="page">
- <main>
-  <button class="btn back" onclick="openDepartment('main')">العودة إلى المحرك الرئيسي</button>
-  <h2 class="page-heading">نظام الوقود البحري | Fuel Oil System</h2>
-  <div class="content-box">
-   <h3>تعريف النظام</h3>
-   <p>نظام الوقود البحري هو مجموعة الخزانات والمضخات وأجهزة المعالجة والتسخين والترشيح ومعدات الحقن، ويعمل على تجهيز الوقود ونقله إلى المحرك بالخصائص والظروف المناسبة للتشغيل.</p>
-   <p>يتناول هذا الكتاب دورة الوقود من التخزين وحتى الحقن، مع دراسة المكونات والتشغيل والمراقبة والصيانة والأعطال.</p>
+  <p class="section-subtitle">اختر القسم لعرض الدروس الخاصة به.</p>
+  <div class="toolbar">
+   <input id="searchInput" type="search" placeholder="ابحث عن قسم أو درس...">
   </div>
-  <h3 class="section-title">فهرس الدروس التعليمية</h3>
-  <input class="search-box" id="fuelSearch" placeholder="ابحث في دروس الوقود..." oninput="filterFuelLessons()">
-  <div id="fuelLessonList" class="lesson-list"></div>
- </main>
+  <div class="cards" id="departmentCards"></div>
+ </div>
 </section>
 
-<section id="lessonPage" class="page">
- <main>
-  <button class="btn back" onclick="backToDepartment()">العودة إلى الدروس</button>
-  <h2 class="page-heading" id="lessonTitle"></h2>
-  <div class="content-box">
-   <h3>تعريف الدرس</h3>
-   <p id="lessonDescription"></p>
-   <div id="lessonContent" class="lesson-content"></div>
-  </div>
- </main>
+<section id="lessonView">
+ <div class="container">
+  <button class="back-btn" onclick="showDepartments()">← العودة إلى الأقسام</button>
+  <div id="lessonArea"></div>
+ </div>
 </section>
 
-<section id="library" class="page">
- <main>
+<section id="library">
+ <div class="container">
   <h2 class="section-title">المكتبة التقنية</h2>
-  <div class="content-box">
-   <h3>الكتب والملفات التعليمية</h3>
-   <p>مكتبة زكريا بدر بحرية للكتب والمحركات البحرية.</p>
+  <p class="section-subtitle">المراجع والملفات التعليمية المتاحة للقراءة.</p>
 
-   <div class="book-item">
-    <h4>1. أساسيات المحرك الرئيسي</h4>
-    <p>كتاب تعليمي عن أساسيات المحرك الرئيسي.</p>
-    <a class="btn" href="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf" target="_blank">فتح الكتاب PDF</a>
-   </div>
-
-   <div class="book-item">
-    <h4>2. الدليل العملي للمحركات البحرية</h4>
-    <p>دليل تعليمي للمحركات البحرية من المبادئ الأساسية إلى التطبيقات العملية.</p>
-    <a class="btn" href="ZAKARIA_Marine_Engines_Practical_Guide_Volume1.pdf" target="_blank">فتح الدليل PDF</a>
-   </div>
-
-   <div class="book-item">
-    <h4>3. أجزاء المحرك الرئيسي ووظيفة كل جزء</h4>
-    <p>شرح أجزاء المحرك الرئيسي ووظيفة كل جزء باللغة العربية.</p>
-    <a class="btn" href="ZAKARIA_Main_Engine_Components_and_Functions_ArabicFixed.pdf" target="_blank">فتح الكتاب PDF</a>
-   </div>
+  <div class="library-item">
+   <span>الفصل الأول – أساسيات المحرك الرئيسي</span>
+   <a href="./ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf" target="_blank">فتح ملف PDF</a>
   </div>
- </main>
+  <div class="library-item">
+   <span>الدليل العملي للمحركات البحرية – المجلد الأول</span>
+   <a href="./ZAKARIA_Marine_Engines_Practical_Guide_Volume1.pdf" target="_blank">فتح ملف PDF</a>
+  </div>
+  <div class="library-item">
+   <span>أجزاء المحرك الرئيسي ووظائفها – النسخة العربية</span>
+   <a href="./ZAKARIA_Main_Engine_Components_and_Functions_ArabicFixed.pdf" target="_blank">فتح ملف PDF</a>
+  </div>
+ </div>
 </section>
 
-<section id="about" class="page">
- <main>
+<section id="about">
+ <div class="container">
   <h2 class="section-title">من نحن</h2>
-  <div class="content-box">
-   <h3>زكريا بدر بحرية</h3>
-   <p>منصة تعليمية تهتم بالهندسة البحرية، وتهدف إلى تقديم المعرفة الفنية والشرح العملي لأنظمة المحركات والمعدات البحرية.</p>
-   <p>نركز على تبسيط المعلومات الفنية باللغة العربية مع توضيح المصطلحات الإنجليزية.</p>
-   <p>المحتوى تعليمي، ويجب تنفيذ أعمال التشغيل والصيانة بالرجوع إلى أدلة المصنع وإجراءات السلامة المعتمدة على السفينة.</p>
+  <div class="about-box">
+   <h3 style="color:var(--gold)">زكريا بدر بحرية</h3>
+   <p>
+    منصة تعليمية تهدف إلى تقديم المعرفة المتعلقة بالهندسة البحرية
+    بطريقة منظمة وعملية، مع التركيز على فهم الأنظمة والمكونات
+    ومبادئ التشغيل والصيانة والسلامة.
+   </p>
+   <p style="color:var(--muted)">
+    المحتوى تعليمي، ويجب الرجوع دائماً إلى دليل المصنع وإجراءات
+    السفينة قبل تنفيذ أي عمل تشغيلي أو صيانة.
+   </p>
   </div>
- </main>
+ </div>
 </section>
+</main>
 
 <footer>
- زكريا بدر بحرية | MARINE ENGINEERING
- <br>جميع الحقوق محفوظة
+ <div class="container">© زكريا بدر بحرية – منصة تعليم الهندسة البحرية</div>
 </footer>
 
 <script>
-
-/* =====================================================
-   الأقسام التعليمية
-===================================================== */
-
-const departments=[
+const departments = [
 {
  id:"main",
  title:"المحرك الرئيسي",
- english:"Main Engine",
- description:"دراسة المحركات الرئيسية للسفن وأجزائها وأنظمة تشغيلها وصيانتها.",
+ desc:"دراسة المحرك البحري الرئيسي وأجزائه وأنظمة تشغيله وصيانته.",
  lessons:[
- ["intro","مقدمة عن المحرك الرئيسي","التعرف على وظيفة المحرك الرئيسي وأنواعه ومبادئ تشغيله."],
- ["parts","الأجزاء الرئيسية للمحرك","دراسة الأجزاء الميكانيكية ووظيفة كل جزء."],
- ["cycle","دورة عمل المحرك ثنائي الأشواط","شرح مراحل التشغيل والانضغاط والاحتراق والعادم والمسح."],
- ["fuel","نظام الوقود والحقن","دراسة مراحل تجهيز الوقود ومعالجته ونقله وحقنه."],
- ["lube","نظام زيت التزييت","التعرف على دورة الزيت ومضخاته ومرشحاته ومبرداته."],
- ["cooling","نظام التبريد","دراسة دوائر مياه التبريد ومكوناتها ووظائفها."],
- ["air","نظام الهواء والعادم","شرح نظام هواء الشحن والشاحن التوربيني والعادم."],
- ["starting","نظام بدء تشغيل المحرك","دراسة الهواء المضغوط وصمامات البدء وتسلسل التشغيل."],
- ["turning","جهاز تدوير المحرك","شرح Turning Gear والتشابكات الوقائية."],
- ["control","نظام التحكم والمراقبة","دراسة أجهزة التحكم والحساسات والإنذارات."],
- ["bearings","المحامل وعمود المرفق","دراسة المحامل الرئيسية ومحامل عمود المرفق."],
- ["piston","المكبس وحلقاته","شرح المكبس وحلقات الإحكام والتبريد."],
- ["liner","بطانة الأسطوانة","دراسة البطانة والتزييت والتآكل."],
- ["exhaust","صمام العادم","شرح أجزاء الصمام وآلية تشغيله وصيانته."],
- ["scavenge","نظام هواء المسح","دراسة مستقبل هواء المسح ومخاطر الحرائق."],
- ["scr","نظام SCR","كتاب مستقل عن الاختزال التحفيزي الانتقائي."],
- ["egr","نظام EGR","كتاب مستقل عن إعادة تدوير غاز العادم."],
- ["faults","الأعطال والفحص","التعرف على طرق الفحص وتشخيص الأعطال وقراءة الإنذارات."]
+  "مقدمة في المحركات البحرية الرئيسية",
+  "التركيب العام للمحرك الرئيسي",
+  "كتلة المحرك والهيكل الرئيسي",
+  "بطانة الأسطوانة Cylinder Liner",
+  "المكبس وحلقات المكبس Piston & Rings",
+  "ذراع التوصيل Connecting Rod",
+  "عمود المرفق Crankshaft",
+  "محامل عمود المرفق Main Bearings",
+  "رأس الأسطوانة Cylinder Cover",
+  "صمام العادم Exhaust Valve",
+  "آلية تشغيل صمام العادم",
+  "دورة العمل في المحرك ثنائي الأشواط",
+  "نظام هواء المسح Scavenge Air System",
+  "علبة هواء المسح ومخاطر الحريق",
+  "الشاحن التوربيني Turbocharger",
+  "نظام زيت التزييت",
+  "نظام تبريد المحرك",
+  "نظام الوقود في المحرك الرئيسي",
+  "نظام بدء تشغيل المحرك",
+  "نظام التحكم والمراقبة",
+  "نظام الدوران Ahead & Astern",
+  "Turning Gear ونظام تدوير المحرك",
+  "تحليل ضغط الأسطوانة ومخطط الأداء",
+  "الأعطال الشائعة والصيانة الدورية"
  ]
 },
 {
- id:"generators",
+ id:"fuel",
+ title:"نظام الوقود البحري",
+ desc:"من تخزين الوقود ومعالجته إلى ضخه وحقنه داخل المحرك.",
+ lessons:[
+  "مقدمة عن نظام الوقود البحري",
+  "أنواع الوقود البحري وخصائصه",
+  "خزانات الوقود البحرية",
+  "نظام نقل الوقود ومضخات النقل",
+  "خزان الترسيب Settling Tank",
+  "جهاز تنقية الوقود Purifier",
+  "خزان الخدمة اليومي Service Tank",
+  "مضخات تعزيز الوقود Booster Pumps",
+  "نظام تسخين الوقود",
+  "التحكم بلزوجة الوقود Viscosity Control",
+  "فلاتر الوقود",
+  "مضخة حقن الوقود Injection Pump",
+  "حاقن الوقود Fuel Injector",
+  "خطوط الوقود عالية الضغط",
+  "توقيت وكمية حقن الوقود",
+  "نظام الوقود الإلكتروني MAN B&W ME",
+  "نظام ELFI ومعزز الوقود",
+  "مراقبة ضغط الوقود وحرارته ولزوجته",
+  "الأعطال الشائعة في نظام الوقود",
+  "صيانة وفحص نظام الوقود",
+  "الاختبار الشامل لنظام الوقود"
+ ]
+},
+{
+ id:"generator",
  title:"مولدات الديزل",
- english:"Diesel Generators",
- description:"المولدات البحرية وأنظمة التبريد والتزييت والوقود والتحكم والتشغيل المتوازي.",
+ desc:"المحرك المساعد والمولد الكهربائي وأنظمة التحكم والحماية.",
  lessons:[
- ["g1","مقدمة عن مولدات الديزل","مبدأ عمل المولدات البحرية ومكوناتها."],
- ["g2","الأجزاء الميكانيكية","دراسة أجزاء المحرك المساعد."],
- ["g3","نظام التبريد","شرح دوائر HT وLT ومياه البحر."],
- ["g4","نظام زيت التزييت","المضخات والمرشحات والمبردات ومراقبة الضغط."],
- ["g5","نظام الوقود","التغذية والحقن والمرشحات."],
- ["g6","نظام الهواء والعادم","الشاحن التوربيني والعادم وهواء الاحتراق."],
- ["g7","منظم السرعة","Governor والتحكم بسرعة المحرك."],
- ["g8","نظام بدء التشغيل","بادئ الهواء أو المحرك الكهربائي."],
- ["g9","المولد الكهربائي","المكونات الأساسية للمولد ووظيفته."],
- ["g10","التشغيل المتوازي","مزامنة المولدات وتقاسم الحمل."],
- ["g11","الحماية والإنذارات","الحمايات والإيقاف التلقائي."],
- ["g12","أعطال المولدات","تشخيص الأعطال الميكانيكية والتشغيلية."]
+  "مقدمة عن مولدات الديزل البحرية",
+  "مبدأ عمل محرك الديزل المساعد",
+  "الأجزاء الرئيسية لمحرك المولد",
+  "نظام الوقود للمولد",
+  "نظام زيت التزييت",
+  "نظام التبريد",
+  "منظم السرعة Governor",
+  "المشغل Actuator",
+  "المولد الكهربائي Alternator",
+  "منظم الجهد AVR",
+  "لوحة التحكم والقياس",
+  "التزامن بين المولدات Synchronizing",
+  "تقاسم الأحمال Load Sharing",
+  "الحمايات والإنذارات",
+  "تشغيل وإيقاف المولد",
+  "الأعطال الشائعة والصيانة"
  ]
 },
 {
- id:"injection",
- title:"الحقن الإلكتروني",
- english:"Electronic Injection",
- description:"أنظمة الحقن الإلكتروني والتحكم في توقيت وكمية الوقود.",
+ id:"electronic",
+ title:"الحقن الإلكتروني وHPS",
+ desc:"أنظمة التحكم الإلكتروني والحقن الهيدروليكي في المحركات البحرية.",
  lessons:[
- ["e1","مقدمة عن الحقن الإلكتروني","مبادئ التحكم الإلكتروني في عملية الحقن."],
- ["e2","وحدة التحكم ECU","وظيفة وحدة التحكم وإشارات الحساسات."],
- ["e3","الحساسات والمشغلات","دراسة Sensors وActuators."],
- ["e4","نظام Common Rail","مبدأ عمل نظام السكة المشتركة."],
- ["e5","نظام HPS","التعرف على نظام الضغط الهيدروليكي."],
- ["e6","نظام ELFI","مبادئ الحقن الإلكتروني في التطبيقات التي تستخدمه."],
- ["e7","وحدة HCU","وظيفة وحدة التحكم الهيدروليكية بحسب التصميم."],
- ["e8","توقيت وكمية الحقن","تأثير التحكم في الحقن على الاحتراق."],
- ["e9","تشخيص أعطال الحقن","قراءة الإنذارات والبيانات وتحليل الأعطال."]
+  "مقدمة في المحركات ذات الحقن الإلكتروني",
+  "الفرق بين الحقن الميكانيكي والإلكتروني",
+  "وحدة التحكم ECU",
+  "الحساسات Sensors",
+  "المشغلات Actuators",
+  "نظام Common Rail",
+  "نظام MAN B&W ME",
+  "نظام HPS",
+  "مضخات الضغط الهيدروليكي",
+  "وحدة HCU",
+  "نظام ELFI",
+  "التحكم بتوقيت وكمية الحقن",
+  "تشخيص أعطال الحقن الإلكتروني",
+  "قراءة الإنذارات والبيانات",
+  "الصيانة والفحص والسلامة"
  ]
 },
 {
  id:"maintenance",
- title:"الصيانة البحرية",
- english:"Marine Maintenance",
- description:"الفحص الدوري وتشخيص الأعطال وإجراءات الصيانة.",
+ title:"الصيانة البحرية والسلامة",
+ desc:"أساليب الصيانة والفحص وقياس الأعطال والعمل الآمن.",
  lessons:[
- ["m1","أساسيات الصيانة","مبادئ الصيانة الوقائية والتصحيحية."],
- ["m2","الصيانة الوقائية","خطط الصيانة والفترات وسجلات التشغيل."],
- ["m3","الصيانة التصحيحية","معالجة الأعطال بعد اكتشافها."],
- ["m4","قراءة الإنذارات","فهم الإنذارات ومتابعة أسبابها."],
- ["m5","تشخيص الأعطال","خطوات الوصول إلى السبب الحقيقي للعطل."],
- ["m6","أجهزة القياس","استخدام أجهزة قياس الضغط والحرارة والاهتزاز."],
- ["m7","فحص المضخات","الفحص الميكانيكي والتشغيلي للمضخات."],
- ["m8","فحص المحامل","مراقبة الحرارة والاهتزاز والتزييت."],
- ["m9","إجراءات السلامة","العزل وتصاريح العمل ومعدات الوقاية."],
- ["m10","التوثيق الفني","تقارير الصيانة وسجل الأعطال."]
+  "مقدمة في الصيانة البحرية",
+  "الصيانة الوقائية Preventive Maintenance",
+  "الصيانة التصحيحية Corrective Maintenance",
+  "التخطيط وجدولة أعمال الصيانة",
+  "تصاريح العمل Permit to Work",
+  "العزل والقفل ووضع بطاقة التحذير LOTO",
+  "أجهزة القياس واستخدامها",
+  "قياس الخلوصات والتآكل",
+  "تحليل الأعطال Troubleshooting",
+  "إدارة قطع الغيار",
+  "تقارير الصيانة الفنية",
+  "السلامة في غرفة المحركات",
+  "العمل في الأماكن المغلقة",
+  "السلامة من الحرائق"
  ]
 },
 {
  id:"auxiliary",
  title:"الأنظمة المساعدة",
- english:"Auxiliary Systems",
- description:"المضخات والضواغط والغلايات وأنظمة معالجة المياه.",
+ desc:"المعدات المساعدة الضرورية لتشغيل السفينة وغرفة المحركات.",
  lessons:[
- ["a1","المضخات البحرية","أنواع المضخات ومبادئ عملها."],
- ["a2","مضخات الطرد المركزي","الأجزاء ومبدأ التشغيل والأعطال."],
- ["a3","المضخات الإزاحية","المضخات الترسية واللولبية والمكبسية."],
- ["a4","ضواغط الهواء","أنظمة الهواء المضغوط ومكوناتها."],
- ["a5","مجففات الهواء","إزالة الرطوبة من الهواء المضغوط."],
- ["a6","الغلايات البحرية","مبادئ تشغيل الغلايات ومكوناتها."],
- ["a7","معالجة المياه","أنظمة معالجة المياه ومراقبتها."],
- ["a8","محطات المياه العذبة","مبدأ إنتاج المياه العذبة."],
- ["a9","أنظمة الصرف","مبادئ أنظمة الصرف ومعالجة المخلفات."],
- ["a10","الفواصل الزيتية","مبادئ عمل Oily Water Separator."]
+  "مقدمة عن الأنظمة المساعدة",
+  "المضخات البحرية وأنواعها",
+  "مضخات الطرد المركزي",
+  "مضخات الإزاحة الموجبة",
+  "الضواغط الهوائية Air Compressors",
+  "نظام هواء الخدمة والبدء",
+  "الغلاية البحرية Boiler",
+  "معالجة المياه Water Treatment",
+  "جهاز فصل الزيت عن الماء OWS",
+  "نظام مياه البحر",
+  "نظام المياه العذبة",
+  "نظام نقل الزيوت",
+  "أنظمة الصرف والبلج Bilge",
+  "فحص وصيانة المعدات المساعدة"
  ]
 },
 {
- id:"refrigeration",
+ id:"cooling",
  title:"التبريد والتكييف",
- english:"Refrigeration & Air Conditioning",
- description:"أنظمة التبريد والتكييف البحرية ومكوناتها.",
+ desc:"دورة التبريد البحرية وأنظمة التكييف والتبريد المركزي.",
  lessons:[
- ["r1","مقدمة عن التبريد","مبادئ دورة التبريد الأساسية."],
- ["r2","الضاغط","وظيفة الضاغط وأنواعه."],
- ["r3","المكثف","طرد الحرارة وتحويل وسيط التبريد."],
- ["r4","صمام التمدد","خفض الضغط وتنظيم تدفق وسيط التبريد."],
- ["r5","المبخر","امتصاص الحرارة من الحيز المراد تبريده."],
- ["r6","وسائط التبريد","خصائص وسائط التبريد ومتطلبات السلامة."],
- ["r7","التبريد بمياه البحر","دور مياه البحر في تكثيف وسيط التبريد."],
- ["r8","التحكم الكهربائي","الثرموستات والضواغط والحمايات."],
- ["r9","قراءات الضغط والحرارة","تحليل ظروف دورة التبريد."],
- ["r10","أعطال التبريد","طرق الفحص وتشخيص الأعطال."]
+  "مقدمة في التبريد البحري",
+  "دورة التبريد Refrigeration Cycle",
+  "ضاغط التبريد Compressor",
+  "المكثف Condenser",
+  "المبخر Evaporator",
+  "صمام التمدد Expansion Valve",
+  "غازات التبريد وخصائصها",
+  "نظام مياه البحر للتبريد",
+  "التكييف المركزي على السفن",
+  "قراءة ضغوط ودرجات حرارة التبريد",
+  "شحن غاز التبريد",
+  "كشف التسربات",
+  "الأعطال الشائعة في التبريد والتكييف",
+  "الصيانة والسلامة"
+ ]
+},
+{
+ id:"emissions",
+ title:"أنظمة الانبعاثات البحرية",
+ desc:"أنظمة معالجة غازات العادم وتقليل الملوثات البحرية.",
+ lessons:[
+  "مقدمة عن الانبعاثات البحرية",
+  "مصادر الانبعاثات في محركات السفن",
+  "نظام SCR – الاختزال التحفيزي الانتقائي",
+  "مكونات نظام SCR",
+  "تشغيل ومراقبة نظام SCR",
+  "أعطال وصيانة نظام SCR",
+  "نظام EGR – إعادة تدوير غاز العادم",
+  "مكونات نظام EGR",
+  "تشغيل ومراقبة نظام EGR",
+  "أعطال وصيانة نظام EGR",
+  "مقارنة بين SCR وEGR",
+  "متطلبات السلامة والبيئة"
  ]
 }
 ];
 
-/* =====================================================
-   فهرس نظام الوقود - 21 درساً
-===================================================== */
+const lessonDetails = {
+"مقدمة عن نظام الوقود البحري":{
+ definition:"نظام الوقود هو مجموعة الخزانات والمضخات وأجهزة المعالجة والأنابيب التي تنقل الوقود من خزانات التخزين إلى المحرك، مع تهيئته بالضغط والحرارة واللزوجة المناسبة وفق تصميم المحرك.",
+ principle:"يُنقل الوقود من خزانات التخزين إلى خزان الترسيب، ثم تتم معالجته في جهاز التنقية، وبعدها يُرسل إلى خزان الخدمة ومنها إلى منظومة التغذية والحقن.",
+ components:["خزانات التخزين","مضخات النقل","خزان الترسيب","جهاز تنقية الوقود","خزان الخدمة","مضخات التعزيز","السخانات والفلاتر","منظومة الحقن"],
+ checks:["مستوى الخزانات","ضغط الوقود","درجة الحرارة","اللزوجة","فرق ضغط الفلاتر","وجود الماء أو الرواسب"]
+},
+"أنواع الوقود البحري وخصائصه":{
+ definition:"تختلف أنواع الوقود البحري في اللزوجة والكثافة ومحتوى الكبريت والماء والرواسب، ويؤثر اختيار الوقود ومعالجته في أداء المحرك وسلامة المنظومة.",
+ principle:"يُختار الوقود بما يتوافق مع مواصفات المحرك وتعليمات الشركة المصنعة، ثم تتم معالجته قبل وصوله إلى المحرك.",
+ components:["وقود الديزل البحري MGO","زيت الوقود الثقيل HFO","الوقود منخفض الكبريت","عينات الوقود","معدات قياس اللزوجة والكثافة"],
+ checks:["اللزوجة","الكثافة","محتوى الكبريت","الماء والرواسب","درجة حرارة الوقود"]
+},
+"جهاز تنقية الوقود Purifier":{
+ definition:"جهاز الطرد المركزي الذي يفصل الماء والمواد الصلبة عن الوقود اعتماداً على اختلاف الكثافة وقوة الطرد المركزي.",
+ principle:"يدخل الوقود إلى الوعاء الدوار، فتتحرك المكونات الأثقل باتجاه الخارج بينما يخرج الوقود المنقى من مسار منفصل.",
+ components:["وعاء الفصل Bowl","الأقراص Disc Stack","مضخة التغذية","مخرج الوقود النظيف","مخرج الماء","نظام التشغيل والتصريف"],
+ checks:["درجة حرارة التغذية","ضغط الدخول والخروج","تدفق الوقود","حالة التصريف","الاهتزاز والصوت","نظافة الوعاء"]
+},
+"خزان الترسيب Settling Tank":{
+ definition:"خزان وسيط يسمح بترسيب الماء والرواسب الثقيلة من الوقود قبل دخوله إلى جهاز التنقية.",
+ principle:"يُترك الوقود فترة مناسبة داخل الخزان، فتترسب المواد الأثقل إلى الأسفل ويمكن تصريف الماء والرواسب وفق إجراءات السفينة.",
+ components:["جسم الخزان","خط الدخول","خط السحب","خط التسخين عند وجوده","مصرف القاع","مؤشر المستوى"],
+ checks:["درجة الحرارة","مستوى الخزان","وجود الماء","حالة المصرف","نظافة الخزان"]
+},
+"مضخة حقن الوقود Injection Pump":{
+ definition:"مضخة مسؤولة في أنظمة الحقن الميكانيكية عن إيصال كمية محددة من الوقود إلى الحاقن بضغط وتوقيت مناسبين.",
+ principle:"تُحدد آلية تشغيل المضخة توقيت إرسال الوقود وكمية الحقن وفق تصميم المحرك ونظام التحكم.",
+ components:["جسم المضخة","عنصر الضخ Plunger","صمام التسليم Delivery Valve","آلية التحكم بالكمية","خط الضغط العالي"],
+ checks:["التسرب","حالة التوصيلات","انتظام التشغيل","مطابقة الضبط لدليل المصنع"]
+},
+"حاقن الوقود Fuel Injector":{
+ definition:"الحاقن هو الجزء الذي يستقبل الوقود عالي الضغط ويحوّله إلى رذاذ دقيق داخل غرفة الاحتراق.",
+ principle:"عند وصول ضغط الوقود إلى القيمة التصميمية يفتح الحاقن، ثم يوزع الوقود عبر ثقوب الرش وفق تصميمه.",
+ components:["جسم الحاقن","إبرة الحاقن","مقعد الإبرة","فوهة الرش","زنبرك وآلية الضبط حسب النوع"],
+ checks:["حالة الرش","التسريب","التنقيط","حالة الفوهة","نتائج الاختبار المعتمد"]
+},
+"نظام SCR – الاختزال التحفيزي الانتقائي":{
+ definition:"نظام معالجة للعادم يستخدم مادة مختزلة، غالباً محلول اليوريا المخصص، للمساعدة في تقليل أكاسيد النيتروجين NOx داخل وحدة محفز.",
+ principle:"تُحقن المادة المختزلة في مسار العادم وفق تحكم النظام، ثم تحدث تفاعلات كيميائية داخل المحفز لتحويل أكاسيد النيتروجين إلى نيتروجين وماء.",
+ components:["خزان المادة المختزلة","مضخة التغذية","وحدة الجرعات","حاقن المادة المختزلة","خلاط العادم","المحفز Catalyst","الحساسات ووحدة التحكم"],
+ checks:["مستوى المادة","ضغط التغذية","درجة حرارة العادم","فرق الضغط عبر المحفز","الإنذارات وقراءات NOx"]
+},
+"نظام EGR – إعادة تدوير غاز العادم":{
+ definition:"نظام يعيد جزءاً محسوباً من غاز العادم إلى هواء الشحن لتقليل تركيز الأكسجين ودرجة حرارة الاحتراق، مما يساعد على خفض تكوّن أكاسيد النيتروجين.",
+ principle:"يمر جزء من غاز العادم عبر مسار معالجة وتبريد بحسب التصميم، ثم يُعاد إلى مسار هواء الشحن تحت تحكم النظام.",
+ components:["خط إعادة تدوير العادم","صمام EGR","مبرد الغاز","فاصل أو منظومة تنظيف حسب التصميم","مراوح أو مضخات مساعدة حسب النظام","حساسات ووحدة تحكم"],
+ checks:["ضغط وحرارة الغاز","فرق الضغط","حالة المبرد","عمل الصمام","التسرب والترسبات"]
+}
+};
+</script>
 
-const fuelLessons=[
-["f1","مقدمة عن نظام الوقود","التعرف على وظيفة النظام ومراحله من التخزين حتى الحقن."],
-["f2","أنواع الوقود البحري وخصائصه","أنواع الوقود واللزوجة والكثافة والكبريت ونقطة الوميض."],
-["f3","خزانات الوقود البحرية","خزانات التخزين والترسيب والخدمة وتجهيزاتها."],
-["f4","نظام نقل الوقود ومضخات النقل","المضخات والأنابيب والصمامات ومسارات النقل."],
-["f5","خزان الترسيب","فصل الماء والرواسب بالجاذبية."],
-["f6","جهاز تنقية الوقود","الطرد المركزي والفرق بين Purifier وClarifier."],
-["f7","خزان الخدمة اليومي","تخزين الوقود المعالج وتغذية المحرك."],
-["f8","مضخات تعزيز الوقود","ضغط التغذية والتدوير ومراقبة المضخات."],
-["f9","نظام تسخين الوقود","السخانات ومصادر الحرارة والتحكم الحراري."],
-["f10","التحكم بلزوجة الوقود","Viscometer ووحدة التحكم وصمام التسخين."],
-["f11","فلاتر الوقود","أنواع المرشحات وفرق الضغط والتنظيف."],
-["f12","مضخة حقن الوقود","آلية توليد ضغط الحقن وقياس كمية الوقود."],
-["f13","حاقن الوقود","الإبرة والفوهة وجودة الرش والاختبار."],
-["f14","خطوط الوقود عالية الضغط","الأنابيب والوصلات والتثبيت ومخاطر التسرب."],
-["f15","توقيت وكمية حقن الوقود","تأثير التوقيت والكمية على الاحتراق."],
-["f16","نظام الوقود الإلكتروني في MAN B&W ME","التحكم الإلكتروني ومكونات التنفيذ بحسب الطراز."],
-["f17","نظام ELFI ومعزز الوقود","مبادئ الحقن الإلكتروني واختلافات التصميم."],
-["f18","مراقبة ضغط الوقود وحرارته ولزوجته","الحساسات وأجهزة القياس والإنذارات."],
-["f19","الأعطال الشائعة في نظام الوقود","تشخيص انخفاض الضغط وارتفاع الحرارة والانسداد."],
-["f20","صيانة وفحص نظام الوقود","الفحوصات الدورية والعزل والتوثيق."],
-["f21","الاختبار الشامل لنظام الوقود","مراجعة شاملة وأسئلة وحالات عملية."]
-].map(x=>({id:x[0],title:x[1],description:x[2]}));
-
-/* =====================================================
-   محتوى نظام الوقود
-===================================================== */
-
-const fuelContent={
-
-f1:`
-<h2>مقدمة عن نظام الوقود البحري</h2>
-<h3>1. تعريف النظام</h3>
-<p>نظام الوقود البحري (Marine Fuel Oil System) هو مجموعة الخزانات والمضخات والأنابيب وأجهزة المعالجة التي تستقبل الوقود وتخزنه وتجهزه وتوصله إلى المحرك بالظروف المناسبة.</p>
-<h3>2. الوظائف الأساسية</h3>
-<ol>
-<li>استقبال الوقود من سفينة التزويد.</li>
-<li>تخزين الوقود في خزانات التخزين.</li>
-<li>نقل الوقود إلى خزان الترسيب.</li>
-<li>إزالة الماء والرواسب بواسطة التنقية.</li>
-<li>تخزين الوقود المعالج في خزان الخدمة.</li>
-<li>ضبط الضغط والحرارة واللزوجة.</li>
-<li>إيصال الوقود إلى معدات الحقن.</li>
-</ol>
-<h3>3. المكونات الرئيسية</h3>
-<ul>
-<li>Storage Tanks: خزانات التخزين.</li>
-<li>Transfer Pumps: مضخات النقل.</li>
-<li>Settling Tank: خزان الترسيب.</li>
-<li>Purifier: جهاز التنقية.</li>
-<li>Service Tank: خزان الخدمة.</li>
-<li>Booster Pumps: مضخات التعزيز في الأنظمة التي تستخدمها.</li>
-<li>Fuel Heater: سخان الوقود.</li>
-<li>Viscosity Controller: متحكم اللزوجة.</li>
-<li>Filters: المرشحات.</li>
-<li>Injection Equipment: معدات الحقن.</li>
-</ul>
-<h3>4. مسار الوقود العام</h3>
-<p>خزانات التخزين ← مضخة النقل ← خزان الترسيب ← جهاز التنقية ← خزان الخدمة ← دائرة تهيئة الوقود ← معدات الحقن.</p>
-<h3>5. التشغيل والمراقبة</h3>
-<p>تتم متابعة مستوى الخزانات وحرارة الوقود وضغط المضخات وفرق ضغط المرشحات وحالة جهاز التنقية.</p>
-<h3>6. الأعطال المحتملة</h3>
-<ul>
-<li>انخفاض ضغط التغذية.</li>
-<li>وجود ماء في الوقود.</li>
-<li>انسداد المرشحات.</li>
-<li>ارتفاع اللزوجة.</li>
-<li>تسرب الوقود.</li>
-</ul>
-<div class="note">يختلف ترتيب المعدات من سفينة إلى أخرى. يجب اعتماد مخطط P&amp;ID ودليل المحرك الموجود على السفينة.</div>
-`,
-
-f2:`
-<h2>أنواع الوقود البحري وخصائصه</h2>
-<h3>1. أنواع الوقود</h3>
-<ul>
-<li>HFO: الوقود الثقيل، ذو لزوجة مرتفعة ويحتاج عادة إلى معالجة وتسخين.</li>
-<li>VLSFO: وقود منخفض الكبريت، وتختلف خصائصه حسب المنتج.</li>
-<li>MGO: زيت الغاز البحري، وهو وقود مقطر أخف.</li>
-<li>MDO: زيت الديزل البحري، وقد يكون مقطراً أو ممزوجاً حسب المواصفات.</li>
-</ul>
-<h3>2. الخصائص المهمة</h3>
-<ol>
-<li>Viscosity: اللزوجة ومقاومة السائل للجريان.</li>
-<li>Density: الكثافة وتؤثر في عملية الفصل بالطرد المركزي.</li>
-<li>Flash Point: نقطة الوميض المرتبطة بسلامة التخزين.</li>
-<li>Sulphur Content: محتوى الكبريت المرتبط بالمتطلبات البيئية.</li>
-<li>Water Content: محتوى الماء.</li>
-<li>Sediment: الرواسب والشوائب.</li>
-<li>Aluminium &amp; Silicon: جسيمات قد تسبب تآكل معدات الحقن.</li>
-</ol>
-<h3>3. تأثير اللزوجة</h3>
-<p>اللزوجة المرتفعة قد تسبب صعوبة الضخ وضعف التذرية، أما اللزوجة المنخفضة جداً فقد تؤثر في الإحكام والتزييت في بعض معدات الحقن.</p>
-<h3>4. تحليل الوقود</h3>
-<p>تتم مراجعة شهادة تسليم الوقود (Bunker Delivery Note) وتحليل المختبر (Fuel Analysis) لمعرفة خصائص الدفعة.</p>
-<h3>5. مشاكل الوقود</h3>
-<ul>
-<li>تلوث الوقود بالماء.</li>
-<li>عدم التوافق بين أنواع الوقود عند الخلط.</li>
-<li>ارتفاع الرواسب.</li>
-<li>وجود جسيمات صلبة.</li>
-</ul>
-<div class="note">لا تعتمد قيمة لزوجة أو حرارة موحدة لجميع المحركات. استخدم مواصفات الوقود ودليل المصنع.</div>
-`,
-
-f3:`
-<h2>خزانات الوقود البحرية</h2>
-<h3>1. أنواع الخزانات</h3>
-<ul>
-<li>Storage Tank: خزان التخزين.</li>
-<li>Settling Tank: خزان الترسيب.</li>
-<li>Service Tank: خزان الخدمة.</li>
-<li>Sludge Tank: خزان الحمأة والمخلفات.</li>
-</ul>
-<h3>2. التجهيزات</h3>
-<ul>
-<li>Filling Line: خط التعبئة.</li>
-<li>Suction Line: خط السحب.</li>
-<li>Air Vent: أنبوب التهوية.</li>
-<li>Sounding Pipe: أنبوب القياس.</li>
-<li>Level Indicator: مؤشر المستوى.</li>
-<li>Drain Valve: صمام التصريف.</li>
-<li>Heating Coil: ملف التسخين عند وجوده.</li>
-<li>Manhole: فتحة التفتيش.</li>
-</ul>
-<h3>3. مبدأ الترسيب</h3>
-<p>تتجمع المياه والرواسب الأثقل في الجزء السفلي من الخزان بفعل الجاذبية. ويساعد الوقت والتسخين المناسب على تحسين الفصل.</p>
-<h3>4. الفحص</h3>
-<ol>
-<li>مراقبة المستوى.</li>
-<li>فحص التسرب.</li>
-<li>مراقبة الحرارة.</li>
-<li>فحص أجهزة المستوى والإنذارات.</li>
-<li>تصريف المياه والرواسب وفق الإجراءات المعتمدة.</li>
-</ol>
-<div class="note">دخول خزانات الوقود يتطلب تصريح دخول مكان مغلق، وفحص الغازات والتهوية والعزل وخطة الإنقاذ.</div>
-`,
-
-f4:`
-<h2>نظام نقل الوقود ومضخات النقل</h2>
-<h3>1. الوظيفة</h3>
-<p>ينقل النظام الوقود بين خزانات السفينة ويوصله إلى خزان الترسيب أو الخزان المحدد في خطة التشغيل.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Transfer Pump: مضخة النقل.</li>
-<li>Suction Strainer: مصفاة السحب.</li>
-<li>Discharge Line: خط الطرد.</li>
-<li>Suction Line: خط السحب.</li>
-<li>Isolation Valves: صمامات العزل.</li>
-<li>Pressure Gauge: مقياس الضغط.</li>
-</ul>
-<h3>3. أنواع المضخات</h3>
-<p>تستخدم مضخات الإزاحة الموجبة مثل Gear Pump وScrew Pump وفق تصميم النظام.</p>
-<h3>4. مبدأ التشغيل</h3>
-<p>تسحب المضخة الوقود من الخزان المحدد، ثم تنقله عبر خط الطرد إلى الخزان المستهدف. يعتمد المسار على وضع الصمامات.</p>
-<h3>5. المراقبة</h3>
-<ol>
-<li>ضغط السحب.</li>
-<li>ضغط الطرد.</li>
-<li>الضوضاء والاهتزاز.</li>
-<li>حرارة جسم المضخة والمحرك.</li>
-<li>التسرب من الأختام والوصلات.</li>
-</ol>
-<h3>6. الأعطال</h3>
-<ul>
-<li>انسداد مصفاة السحب.</li>
-<li>دخول الهواء.</li>
-<li>تآكل الأجزاء الداخلية.</li>
-<li>خلل صمام الأمان.</li>
-<li>تلف مانع التسرب.</li>
-</ul>
-<div class="note">لا تشغل مضخة إزاحة موجبة مع خط طرد مغلق إلا إذا كانت الحماية المناسبة موجودة وكان ذلك مسموحاً وفق دليل المصنع.</div>
-`,
-
-f5:`
-<h2>خزان الترسيب Settling Tank</h2>
-<h3>1. الوظيفة</h3>
-<p>يستقبل الوقود القادم من خزانات التخزين، ويتيح للماء والرواسب الثقيلة الانفصال بفعل الجاذبية قبل دخول جهاز التنقية.</p>
-<h3>2. مبدأ العمل</h3>
-<p>تختلف كثافة الماء والرواسب عن كثافة الوقود، ولذلك تتجمع الملوثات الأثقل في قاع الخزان.</p>
-<h3>3. التجهيزات</h3>
-<ul>
-<li>خط دخول الوقود.</li>
-<li>خط خروج الوقود إلى جهاز التنقية.</li>
-<li>مصرف سفلي للماء والرواسب.</li>
-<li>مؤشر المستوى.</li>
-<li>حساس الحرارة.</li>
-<li>ملفات التسخين عند وجودها.</li>
-</ul>
-<h3>4. التشغيل</h3>
-<ol>
-<li>اختيار الخزان المناسب.</li>
-<li>مراقبة مستوى الوقود.</li>
-<li>متابعة درجة الحرارة.</li>
-<li>إتاحة وقت الترسيب المناسب.</li>
-<li>تصريف المياه والرواسب وفق الإجراءات.</li>
-<li>إرسال الوقود إلى جهاز التنقية.</li>
-</ol>
-<h3>5. الأعطال</h3>
-<ul>
-<li>وجود ماء في الوقود الخارج.</li>
-<li>تراكم الحمأة.</li>
-<li>خلل التسخين.</li>
-<li>خلل مؤشر المستوى.</li>
-</ul>
-<div class="note">تحدد درجة الحرارة ومدة الترسيب حسب الوقود وتعليمات السفينة والمصنع.</div>
-`,
-
-f6:`
-<h2>جهاز تنقية الوقود Purifier</h2>
-<h3>1. الوظيفة</h3>
-<p>يفصل جهاز التنقية الماء والجسيمات الصلبة عن الوقود باستخدام قوة الطرد المركزي.</p>
-<h3>2. الأجزاء الرئيسية</h3>
-<ul>
-<li>Bowl: الوعاء الدوار.</li>
-<li>Disc Stack: مجموعة الأقراص.</li>
-<li>Spindle: عمود الدوران.</li>
-<li>Drive Motor: محرك الإدارة.</li>
-<li>Feed Pump: مضخة التغذية.</li>
-<li>Water Outlet: مخرج الماء.</li>
-<li>Sludge Outlet: مخرج الحمأة في الأنواع المناسبة.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>يدور الوعاء بسرعة التصميم، فتتحرك المواد الأعلى كثافة إلى الخارج، بينما ينفصل الوقود الأخف في منطقة مختلفة. تساعد الأقراص المخروطية على تحسين الفصل.</p>
-<h3>4. الفرق بين Purifier وClarifier</h3>
-<p>Purifier مصمم لفصل الماء والجسيمات الصلبة، بينما Clarifier يركز أساساً على إزالة الجسيمات الصلبة وفق ترتيبه الداخلي.</p>
-<h3>5. العوامل المؤثرة</h3>
-<ul>
-<li>كثافة الوقود والماء.</li>
-<li>اللزوجة والحرارة.</li>
-<li>معدل التغذية.</li>
-<li>حالة الأقراص والوعاء.</li>
-<li>الإعداد الصحيح للجهاز.</li>
-</ul>
-<h3>6. الأعطال</h3>
-<ul>
-<li>وجود ماء في الوقود الخارج.</li>
-<li>اهتزاز غير طبيعي.</li>
-<li>فشل تفريغ الحمأة.</li>
-<li>ضعف كفاءة الفصل.</li>
-</ul>
-<div class="note">يجب إيقاف الجهاز وعزله والتأكد من توقف الوعاء تماماً قبل فتحه. لا تفتح جهازاً دواراً.</div>
-`,
-
-f7:`
-<h2>خزان الخدمة اليومي Service Tank</h2>
-<h3>1. الوظيفة</h3>
-<p>يخزن الوقود المعالج ويوفر إمداداً قريباً ومستقراً لمنظومة تغذية المحرك.</p>
-<h3>2. التجهيزات</h3>
-<ul>
-<li>خط دخول الوقود المنقى.</li>
-<li>خط السحب إلى منظومة التغذية.</li>
-<li>مؤشر المستوى.</li>
-<li>إنذارات المستوى العالي والمنخفض.</li>
-<li>أنبوب التهوية.</li>
-<li>مصرف المياه والرواسب.</li>
-</ul>
-<h3>3. الفرق عن خزان الترسيب</h3>
-<p>خزان الترسيب مرحلة تسبق التنقية، أما خزان الخدمة فيستقبل الوقود المعالج ويغذي المحرك.</p>
-<h3>4. المراقبة</h3>
-<ol>
-<li>مراقبة مستوى الوقود.</li>
-<li>التأكد من استمرار التغذية.</li>
-<li>متابعة وجود الماء والرواسب.</li>
-<li>فحص إنذارات المستوى.</li>
-<li>مراقبة درجة الحرارة إذا كان الخزان مجهزاً بالتسخين.</li>
-</ol>
-<h3>5. الأعطال</h3>
-<ul>
-<li>انخفاض المستوى بسبب نقص التغذية.</li>
-<li>ارتفاع المستوى بسبب خلل التحكم.</li>
-<li>وجود ماء نتيجة ضعف التنقية.</li>
-<li>خلل حساس المستوى.</li>
-</ul>
-`,
-
-f8:`
-<h2>مضخات تعزيز الوقود Booster Pumps</h2>
-<h3>1. الوظيفة</h3>
-<p>توفر مضخات التعزيز ضغط وتدفق التغذية المطلوبين لدائرة الوقود قبل وصوله إلى معدات الحقن.</p>
-<h3>2. المكونات المرتبطة</h3>
-<ul>
-<li>مضخة رئيسية واحتياطية حسب التصميم.</li>
-<li>مرشحات ومصافي.</li>
-<li>صمام تنظيم الضغط.</li>
-<li>مقياس ضغط السحب والطرد.</li>
-<li>خط رجوع أو تدوير عند وجوده.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>تسحب المضخة الوقود من نقطة التغذية المحددة وتوفر الضغط اللازم لبقية الدائرة. وقد يستمر تدوير الوقود في بعض الأنظمة.</p>
-<h3>4. المراقبة</h3>
-<ol>
-<li>ضغط السحب والطرد.</li>
-<li>الاهتزاز والضوضاء.</li>
-<li>حالة المحرك الكهربائي.</li>
-<li>التسرب.</li>
-<li>مقارنة أداء المضخة الاحتياطية.</li>
-</ol>
-<h3>5. الأعطال</h3>
-<ul>
-<li>انخفاض ضغط التغذية.</li>
-<li>انسداد خط السحب.</li>
-<li>دخول الهواء.</li>
-<li>تآكل المضخة.</li>
-<li>خلل صمام تنظيم الضغط.</li>
-</ul>
-<div class="note">مضخة التعزيز منخفضة الضغط ليست بالضرورة هي نفسها معدة توليد ضغط الحقن.</div>
-`,
-
-f9:`
-<h2>نظام تسخين الوقود Fuel Heating</h2>
-<h3>1. الهدف</h3>
-<p>يستخدم التسخين لتقليل لزوجة الوقود وتحسين قابليته للضخ والفصل والمرور عبر معدات الحقن.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Fuel Heater: سخان الوقود.</li>
-<li>Steam أو Thermal Medium: وسيط التسخين.</li>
-<li>Control Valve: صمام التحكم.</li>
-<li>Temperature Sensor: حساس الحرارة.</li>
-<li>Controller: وحدة التحكم.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>يمر الوقود عبر السخان وينتقل إليه مقدار من الحرارة. يقيس الحساس درجة الحرارة، ثم تعدل وحدة التحكم صمام التسخين حسب الحاجة.</p>
-<h3>4. أنواع السخانات</h3>
-<p>منها السخانات الأنبوبية والسخانات ذات الصفائح، ويعتمد النوع على تصميم المصنع.</p>
-<h3>5. الأعطال</h3>
-<ul>
-<li>انخفاض الحرارة: ضعف مصدر التسخين أو خلل الصمام.</li>
-<li>ارتفاع الحرارة: خلل الحساس أو التحكم.</li>
-<li>تذبذب الحرارة: عدم استقرار التحكم.</li>
-<li>ضعف انتقال الحرارة: ترسبات أو اتساخ.</li>
-</ul>
-<div class="note">يجب عدم تجاوز حدود الحرارة المسموح بها للوقود والمعدات.</div>
-`,
-
-f10:`
-<h2>التحكم بلزوجة الوقود Viscosity Control</h2>
-<h3>1. التعريف</h3>
-<p>نظام يقيس لزوجة الوقود ويعدل التسخين للمحافظة على قيمة مناسبة عند نقطة القياس المحددة.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Viscometer: مقياس اللزوجة.</li>
-<li>Controller: وحدة التحكم.</li>
-<li>Control Valve: صمام التحكم.</li>
-<li>Fuel Heater: سخان الوقود.</li>
-<li>Temperature Sensor: حساس الحرارة.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>يرسل مقياس اللزوجة إشارة إلى وحدة التحكم، وتقارن الوحدة القراءة بالقيمة المطلوبة ثم تعدل كمية التسخين.</p>
-<h3>4. العلاقة بين الحرارة واللزوجة</h3>
-<p>تنخفض لزوجة معظم أنواع الوقود السائل عند ارتفاع درجة الحرارة، لذلك يستخدم التسخين للوصول إلى نطاق التشغيل المطلوب.</p>
-<h3>5. الأعطال</h3>
-<ul>
-<li>قراءة ثابتة وغير منطقية: احتمال عطل الحساس.</li>
-<li>تذبذب القراءة: اضطراب التدفق أو التحكم.</li>
-<li>لزوجة مرتفعة: قصور التسخين أو تغير الوقود.</li>
-<li>لزوجة منخفضة: تسخين زائد أو تغير نوع الوقود.</li>
-</ul>
-`,
-
-f11:`
-<h2>فلاتر الوقود Fuel Oil Filters</h2>
-<h3>1. الوظيفة</h3>
-<p>تزيل المرشحات الجسيمات الصلبة لحماية المضخات والصمامات ومعدات الحقن.</p>
-<h3>2. الأنواع</h3>
-<ul>
-<li>Strainer: مصفاة خشنة.</li>
-<li>Fine Filter: فلتر دقيق.</li>
-<li>Duplex Filter: فلتر مزدوج.</li>
-<li>Automatic Filter: فلتر ذاتي التنظيف.</li>
-</ul>
-<h3>3. فرق الضغط</h3>
-<p>Differential Pressure هو الفرق بين ضغط مدخل الفلتر وضغط مخرجه. ارتفاعه قد يشير إلى تراكم الملوثات وانسداد العنصر.</p>
-<h3>4. الصيانة</h3>
-<ol>
-<li>مراقبة فرق الضغط.</li>
-<li>فحص التسربات.</li>
-<li>التحويل إلى وحدة أخرى في الفلاتر المزدوجة وفق الإجراء.</li>
-<li>عزل الضغط وتصريف الوقود قبل الفتح.</li>
-<li>تنظيف أو استبدال العنصر وفق دليل المصنع.</li>
-<li>فحص الحشيات وإحكام التجميع.</li>
-</ol>
-<h3>5. الأعطال</h3>
-<ul>
-<li>ارتفاع فرق الضغط: انسداد العنصر.</li>
-<li>فرق ضغط منخفض بصورة غير طبيعية: احتمال تلف العنصر أو خلل القياس.</li>
-<li>تسرب: تلف الحشية أو سوء التجميع.</li>
-</ul>
-`,
-
-f12:`
-<h2>مضخة حقن الوقود Fuel Injection Pump</h2>
-<h3>1. الوظيفة</h3>
-<p>في الأنظمة التي تستخدم مضخة الحقن التقليدية، تقوم بقياس كمية الوقود ورفع ضغطه وإرساله إلى الحاقن بالتوقيت المحدد.</p>
-<h3>2. الأجزاء</h3>
-<ul>
-<li>Pump Housing: جسم المضخة.</li>
-<li>Plunger: المكبس الداخلي.</li>
-<li>Barrel: أسطوانة المكبس.</li>
-<li>Delivery Valve: صمام التسليم في التصاميم التي تستخدمه.</li>
-<li>Control Mechanism: آلية التحكم بالكمية.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>تتحرك آلية الضخ وفق حركة المحرك. عند ضغط الوقود داخل حجرة الضخ يرتفع الضغط، وعندما يصل إلى المستوى اللازم يبدأ الحاقن بالفتح.</p>
-<h3>4. التحكم بالكمية</h3>
-<p>تختلف طريقة التحكم حسب تصميم المضخة، وقد تعتمد على وضع عنصر الضخ أو آلية تحكم أخرى.</p>
-<h3>5. الأعطال</h3>
-<ul>
-<li>تسرب الوقود.</li>
-<li>تآكل عناصر الضخ.</li>
-<li>خلل كمية الحقن.</li>
-<li>انخفاض ضغط الحقن.</li>
-<li>تلوث الأجزاء الدقيقة.</li>
-</ul>
-<div class="note">لا يجوز تعميم تصميم المضخة التقليدية على محركات الحقن الإلكتروني.</div>
-`,
-
-f13:`
-<h2>حاقن الوقود Fuel Injector</h2>
-<h3>1. الوظيفة</h3>
-<p>يدخل الحاقن الوقود إلى غرفة الاحتراق على هيئة رذاذ دقيق وباتجاه مناسب ليساعد على اختلاطه بالهواء والاحتراق.</p>
-<h3>2. الأجزاء</h3>
-<ul>
-<li>Injector Body: جسم الحاقن.</li>
-<li>Needle: إبرة الحاقن.</li>
-<li>Nozzle: فوهة الرش.</li>
-<li>Spray Holes: ثقوب الرش.</li>
-<li>Spring: النابض في بعض التصاميم.</li>
-<li>Fuel Passage: قنوات الوقود.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>عندما يصل ضغط الوقود إلى المستوى الذي يسمح برفع الإبرة، يمر الوقود عبر ثقوب الفوهة. وعند انخفاض الضغط تغلق الإبرة.</p>
-<h3>4. صفات الرش الجيد</h3>
-<ol>
-<li>توزيع مناسب للوقود.</li>
-<li>تذرية مناسبة لتصميم الفوهة.</li>
-<li>عدم وجود تقطير بعد انتهاء الحقن.</li>
-<li>إحكام الإبرة ومقعدها.</li>
-</ol>
-<h3>5. علامات الخلل</h3>
-<ul>
-<li>دخان غير طبيعي.</li>
-<li>ارتفاع حرارة العادم لأسطوانة محددة.</li>
-<li>ضعف القدرة.</li>
-<li>عدم انتظام الاحتراق.</li>
-<li>تسرب أو تقطير.</li>
-</ul>
-<div class="note">يتم الاختبار على جهاز مخصص. لا توجه الرش نحو الجسم ولا تلمس أي تسرب عالي الضغط.</div>
-`,
-
-f14:`
-<h2>خطوط الوقود عالية الضغط High Pressure Pipes</h2>
-<h3>1. الوظيفة</h3>
-<p>تنقل خطوط الضغط العالي الوقود من مضخة الحقن أو وحدة الضغط إلى الحاقن وفق بنية المحرك.</p>
-<h3>2. خصائص التصميم</h3>
-<p>تصمم لتحمل ضغط التشغيل والنبضات والاهتزاز والحرارة. تختلف الوصلات والتثبيتات حسب المحرك.</p>
-<h3>3. المكونات</h3>
-<ul>
-<li>أنبوب الضغط العالي.</li>
-<li>وصلات الإحكام.</li>
-<li>مشابك التثبيت.</li>
-<li>الدعامات.</li>
-<li>أغلفة الحماية عند وجودها.</li>
-</ul>
-<h3>4. الفحص</h3>
-<ol>
-<li>فحص التثبيت بصرياً.</li>
-<li>ملاحظة آثار الوقود دون لمس الخط.</li>
-<li>الانتباه إلى الاهتزاز والاحتكاك.</li>
-<li>مراجعة حالة الوصلات وفق تعليمات المصنع.</li>
-<li>استبدال الأنبوب المتضرر بالقطعة المعتمدة.</li>
-</ol>
-<h3>5. مخاطر التسرب</h3>
-<p>قد يؤدي تسرب الوقود عالي الضغط إلى حقن الوقود تحت الجلد، وهي حالة طبية طارئة حتى لو بدا الجرح صغيراً.</p>
-<div class="note">يمنع البحث عن التسرب باليد. عند الاشتباه بحقن الوقود تحت الجلد اطلب المساعدة الطبية الطارئة فوراً.</div>
-`,
-
-f15:`
-<h2>توقيت وكمية حقن الوقود</h2>
-<h3>1. توقيت الحقن</h3>
-<p>هو موضع بدء حقن الوقود بالنسبة إلى زاوية عمود المرفق أو مرحلة دورة المحرك.</p>
-<h3>2. كمية الحقن</h3>
-<p>هي كتلة الوقود التي تدخل الأسطوانة خلال دورة التشغيل، وترتبط بالحمل والقدرة المطلوبة وظروف الهواء والاحتراق.</p>
-<h3>3. العوامل المؤثرة</h3>
-<ul>
-<li>سرعة المحرك.</li>
-<li>حمل المحرك.</li>
-<li>ضغط وحرارة هواء الشحن.</li>
-<li>خصائص الوقود.</li>
-<li>حالة الحاقن ومعدات الحقن.</li>
-<li>إعدادات التحكم.</li>
-</ul>
-<h3>4. تأثير التوقيت</h3>
-<p>تغيير توقيت الحقن عن القيمة المصممة قد يؤثر في ضغط الاحتراق وحرارة العادم والانبعاثات والقدرة واستهلاك الوقود.</p>
-<h3>5. الأنظمة الإلكترونية</h3>
-<p>يمكن لنظام إدارة المحرك الإلكتروني التحكم في توقيت وكمية الحقن وفق خرائط التشغيل والحساسات وحدود الحماية.</p>
-<div class="note">لا تغير إعدادات الحقن عشوائياً. استخدم أدوات وإجراءات المصنع.</div>
-`,
-
-f16:`
-<h2>نظام الوقود الإلكتروني في MAN B&amp;W ME</h2>
-<h3>1. مقدمة</h3>
-<p>تستخدم محركات MAN B&amp;W ME أنظمة تحكم إلكترونية لإدارة وظائف المحرك ومنها توقيت وكمية الحقن، وتختلف البنية بحسب الجيل والطراز.</p>
-<h3>2. المكونات العامة</h3>
-<ul>
-<li>Engine Control System: نظام التحكم بالمحرك.</li>
-<li>Sensors: حساسات السرعة والموضع والضغط والحرارة.</li>
-<li>Cylinder Control Units: وحدات التحكم بالأسطوانات في التصاميم التي تستخدمها.</li>
-<li>Fuel Injection Actuation Components: عناصر تنفيذ الحقن.</li>
-<li>Hydraulic Control System: منظومة التحكم الهيدروليكي بحسب التصميم.</li>
-<li>Alarm and Monitoring System: نظام الإنذارات والمراقبة.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>تستقبل وحدة التحكم بيانات التشغيل، ثم تصدر أوامر الحقن وفق خرائط التشغيل وحدود المحرك. تنفذ وحدات الأسطوانات الأوامر عبر مكونات التنفيذ المخصصة للطراز.</p>
-<h3>4. الفرق عن النظام التقليدي</h3>
-<p>في النظام التقليدي ترتبط عملية الحقن بآليات ميكانيكية. أما النظام الإلكتروني فيتيح تحكماً مرناً أكبر، لكنه يعتمد على الحساسات ووحدات التحكم ومكونات التنفيذ.</p>
-<h3>5. تشخيص الأعطال</h3>
-<ol>
-<li>قراءة سجل الإنذارات.</li>
-<li>تحديد الأسطوانة أو الوحدة المتأثرة.</li>
-<li>مقارنة القيم المطلوبة والفعلية.</li>
-<li>فحص التغذية والاتصالات وفق الإجراء.</li>
-<li>الرجوع إلى دليل الطراز ورقم المحرك.</li>
-</ol>
-<div class="note">تختلف التفاصيل بين أجيال ME وME-C وغيرها. لا تعمم مخطط طراز على طراز آخر.</div>
-`,
-
-f17:`
-<h2>نظام ELFI ومعزز الوقود</h2>
-<h3>1. التعريف</h3>
-<p>ELFI تسمية مرتبطة بالحقن الإلكتروني للوقود في بعض تطبيقات المحركات البحرية. يجب تحديد جيل المحرك قبل شرح بنيته التفصيلية.</p>
-<h3>2. الفكرة العامة</h3>
-<p>تتحكم المنظومة الإلكترونية بعملية الحقن، بينما تحول مكونات التنفيذ أوامر التحكم إلى ضغط وحقن فعلي.</p>
-<h3>3. Fuel Booster</h3>
-<p>معزز الوقود مكون يستخدم في بعض التصاميم لتوليد ضغط الوقود اللازم للحقن. ولا يعني وجوده أن جميع المحركات تستخدم الترتيب نفسه.</p>
-<h3>4. التمييز بين الدوائر</h3>
-<ol>
-<li>دائرة تغذية الوقود منخفضة الضغط.</li>
-<li>دائرة توليد ضغط الحقن.</li>
-<li>دائرة التحكم الهيدروليكي في الأنظمة التي تستخدمها.</li>
-<li>دائرة التحكم الإلكتروني.</li>
-</ol>
-<h3>5. الفحص العام</h3>
-<ul>
-<li>مراجعة ضغط التغذية.</li>
-<li>مراجعة الإنذارات.</li>
-<li>مقارنة أوامر التحكم والاستجابة.</li>
-<li>فحص التسربات وفق إجراءات السلامة.</li>
-<li>مراجعة المرشحات وحالة الدوائر المرتبطة.</li>
-</ul>
-<div class="note">ELFI ليس مرادفاً لنظام Common Rail. يجب تحديد بنية النظام من وثائق المصنع.</div>
-`,
-
-f18:`
-<h2>مراقبة ضغط الوقود وحرارته ولزوجته</h2>
-<h3>1. أهمية المراقبة</h3>
-<p>تساعد المراقبة على التأكد من وصول الوقود بظروف مناسبة، وتكشف مبكراً عن الانسدادات وخلل المضخات والتسخين والتحكم.</p>
-<h3>2. أجهزة القياس</h3>
-<ul>
-<li>Pressure Gauge: مقياس الضغط.</li>
-<li>Pressure Transmitter: مرسل الضغط.</li>
-<li>Temperature Sensor: حساس الحرارة.</li>
-<li>Viscometer: مقياس اللزوجة.</li>
-<li>Differential Pressure Indicator: مؤشر فرق الضغط.</li>
-</ul>
-<h3>3. تحليل القراءات</h3>
-<ol>
-<li>ضغط السحب يساعد على تقييم خط السحب والمصفاة.</li>
-<li>ضغط الطرد يوضح أداء المضخة وظروف الدائرة.</li>
-<li>فرق ضغط الفلتر يساعد على اكتشاف الانسداد.</li>
-<li>الحرارة تؤثر في لزوجة الوقود.</li>
-<li>اللزوجة توضح مدى ملاءمة الوقود لمعدات الحقن.</li>
-</ol>
-<h3>4. أمثلة تشخيصية</h3>
-<ul>
-<li>انخفاض ضغط السحب قد يشير إلى انسداد أو نقص مستوى الوقود.</li>
-<li>ارتفاع فرق ضغط الفلتر قد يدل على تراكم الملوثات.</li>
-<li>ارتفاع اللزوجة مع انخفاض الحرارة قد يشير إلى ضعف التسخين.</li>
-<li>قراءة حرارة غير منطقية قد تشير إلى عطل حساس.</li>
-</ul>
-<div class="note">قارن القراءات ببيانات المحرك نفسه وتحت ظروف حمل مماثلة.</div>
-`,
-
-f19:`
-<h2>الأعطال الشائعة في نظام الوقود</h2>
-<h3>1. انخفاض ضغط الوقود</h3>
-<p>الأسباب المحتملة: انسداد المصفاة، دخول الهواء، نقص مستوى الخزان، خلل المضخة أو وضع غير صحيح للصمامات.</p>
-<h3>2. ارتفاع فرق ضغط الفلتر</h3>
-<p>قد ينتج عن تلوث الوقود أو تراكم الرواسب أو تلف عنصر الترشيح.</p>
-<h3>3. ارتفاع لزوجة الوقود</h3>
-<p>قد ينتج عن ضعف التسخين أو خلل صمام التحكم أو خطأ قياس الحرارة أو تغير خصائص الوقود.</p>
-<h3>4. وجود ماء في الوقود</h3>
-<p>قد ينتج عن ضعف الفصل أو سوء تصريف الخزان أو تلوث الوقود أثناء التخزين والنقل.</p>
-<h3>5. منهج التشخيص</h3>
-<ol>
-<li>تسجيل الإنذار ووقت ظهوره وحمل المحرك.</li>
-<li>مقارنة الضغط والحرارة واللزوجة بالقراءات السابقة.</li>
-<li>تحديد المرحلة التي يظهر عندها الخلل.</li>
-<li>فحص مستويات الخزانات وحالة المضخات والفلاتر من نقاط آمنة.</li>
-<li>مراجعة سجل جهاز التنقية وتحليل الوقود.</li>
-<li>الرجوع إلى مخطط الأعطال الخاص بالطراز.</li>
-<li>توثيق السبب والإجراء والنتيجة.</li>
-</ol>
-<div class="note">لا تفك خطوط الضغط العالي أو تفتح معدات ساخنة أو مضغوطة أثناء التشغيل.</div>
-`,
-
-f20:`
-<h2>صيانة وفحص نظام الوقود</h2>
-<h3>1. الهدف</h3>
-<p>المحافظة على جودة الوقود واستقرار التغذية وحماية معدات الحقن وتقليل التوقف غير المخطط.</p>
-<h3>2. الفحوصات التشغيلية</h3>
-<ul>
-<li>مراقبة مستويات الخزانات.</li>
-<li>تسجيل درجات الحرارة والضغوط.</li>
-<li>متابعة فرق ضغط الفلاتر.</li>
-<li>مراقبة أداء جهاز التنقية.</li>
-<li>الانتباه إلى التسرب والاهتزاز والضوضاء.</li>
-<li>مراجعة سجل الإنذارات.</li>
-</ul>
-<h3>3. الصيانة الدورية</h3>
-<ul>
-<li>تنظيف أو استبدال عناصر الفلاتر.</li>
-<li>فحص المضخات والأختام والقارنات.</li>
-<li>فحص السخانات وصمامات التحكم.</li>
-<li>صيانة جهاز التنقية وفق تعليمات المصنع.</li>
-<li>فحص أجهزة القياس ومعايرتها.</li>
-<li>فحص الخزانات بإجراءات الأماكن المغلقة.</li>
-</ul>
-<h3>4. التوثيق</h3>
-<p>يسجل تاريخ العمل وساعات التشغيل والقراءات والقطع المستبدلة وسبب الصيانة ونتيجة الاختبار.</p>
-<h3>5. السلامة قبل العمل</h3>
-<ol>
-<li>مراجعة تصريح العمل وتقييم المخاطر.</li>
-<li>تحديد مصادر الطاقة والضغط والحرارة.</li>
-<li>تنفيذ العزل ووضع علامات التحذير LOTO.</li>
-<li>التأكد من تفريغ الضغط والتبريد عند الحاجة.</li>
-<li>استخدام معدات الوقاية المناسبة.</li>
-<li>اختبار سلامة التجميع وفق الإجراء المعتمد.</li>
-</ol>
-<div class="note">فترات الصيانة وعزوم الربط والخلوصات تؤخذ من دليل المعدة المحدد.</div>
-`,
-
-f21:`
-<h2>الاختبار الشامل لنظام الوقود</h2>
-<h3>القسم الأول: أسئلة المعرفة</h3>
-<ol>
-<li>ما الوظيفة الأساسية لنظام الوقود البحري؟</li>
-<li>ما الفرق بين خزان الترسيب وخزان الخدمة؟</li>
-<li>ما وظيفة جهاز التنقية؟</li>
-<li>ما الفرق بين Purifier وClarifier؟</li>
-<li>لماذا تتم مراقبة فرق الضغط عبر الفلتر؟</li>
-<li>ما العلاقة العامة بين الحرارة واللزوجة؟</li>
-<li>ما وظيفة مضخات التعزيز؟</li>
-<li>ما وظيفة الحاقن؟</li>
-<li>لماذا تختلف الأنظمة الإلكترونية عن التقليدية؟</li>
-<li>لماذا لا يجوز تعميم بنية ELFI على جميع الطرازات؟</li>
-</ol>
-<h3>القسم الثاني: حالات عملية</h3>
-<p><b>الحالة الأولى:</b> ارتفع فرق الضغط عبر فلتر الوقود. ما القراءات والفحوصات التي تراجعها؟</p>
-<p><b>الحالة الثانية:</b> انخفض ضغط التغذية. ما الاحتمالات في الخزان وخط السحب والمصفاة والمضخة؟</p>
-<p><b>الحالة الثالثة:</b> ارتفعت لزوجة الوقود. كيف تتحقق من الحرارة ومقياس اللزوجة وصمام التحكم والسخان؟</p>
-<p><b>الحالة الرابعة:</b> ظهر ماء في خزان الخدمة. كيف تراجع سجل جهاز التنقية وخزان الترسيب؟</p>
-<p><b>الحالة الخامسة:</b> ظهر إنذار في نظام حقن إلكتروني. لماذا تبدأ بسجل الإنذارات وبيانات الوحدة المتأثرة؟</p>
-<h3>القسم الثالث: السلامة</h3>
-<ol>
-<li>لماذا يمنع البحث باليد عن تسرب الضغط العالي؟</li>
-<li>ما الإجراء الطبي عند الاشتباه بحقن الوقود تحت الجلد؟</li>
-<li>ما المتطلبات قبل فتح فلتر أو مضخة؟</li>
-<li>لماذا يعد دخول خزان الوقود عملاً داخل مكان مغلق؟</li>
-<li>ما أهمية العزل وتخفيف الضغط وتصريح العمل؟</li>
-</ol>
-<h3>معيار النجاح</h3>
-<p>يكون المتدرب مستعداً للانتقال عندما يستطيع شرح مسار الوقود ووظيفة كل معدة وقراءة المؤشرات وتحليل الأعطال الأولية وتحديد مخاطر العمل.</p>
-`
+const fuelDefinitions = {
+"مقدمة عن نظام الوقود البحري":"التعرف إلى المسار الكامل للوقود منذ استلامه وتخزينه وحتى وصوله إلى المحرك.",
+"أنواع الوقود البحري وخصائصه":"دراسة أنواع الوقود البحري وخصائص كل نوع وتأثير اللزوجة والكثافة والكبريت والماء والرواسب على التشغيل.",
+"خزانات الوقود البحرية":"التعرف إلى خزانات التخزين وخزانات الترسيب وخزانات الخدمة ووظيفة كل خزان.",
+"نظام نقل الوقود ومضخات النقل":"دراسة المضخات والخطوط والصمامات المستخدمة في نقل الوقود بين الخزانات.",
+"خزان الترسيب Settling Tank":"دراسة وظيفة خزان الترسيب في فصل الماء والرواسب قبل تنقية الوقود.",
+"جهاز تنقية الوقود Purifier":"فهم مبدأ الفصل بالطرد المركزي ومكونات جهاز التنقية ومراقبة أدائه.",
+"خزان الخدمة اليومي Service Tank":"دراسة خزان الوقود الذي يمد منظومة المحرك بالوقود المعالج والجاهز للاستخدام.",
+"مضخات تعزيز الوقود Booster Pumps":"دراسة المضخات التي توفر تدفق الوقود والضغط المطلوبين لمنظومة التغذية.",
+"نظام تسخين الوقود":"فهم استخدام البخار أو وسيلة التسخين المعتمدة للمحافظة على خصائص الوقود المناسبة.",
+"التحكم بلزوجة الوقود Viscosity Control":"دراسة جهاز قياس اللزوجة والتحكم بدرجة التسخين للمحافظة على اللزوجة المطلوبة.",
+"فلاتر الوقود":"التعرف إلى الفلاتر الرئيسية والاحتياطية وفرق الضغط وطرق مراقبة الانسداد.",
+"مضخة حقن الوقود Injection Pump":"دراسة طريقة ضغط الوقود وتحديد توقيت وكمية الحقن في الأنظمة الميكانيكية.",
+"حاقن الوقود Fuel Injector":"فهم كيفية تحويل الوقود إلى رذاذ دقيق داخل غرفة الاحتراق.",
+"خطوط الوقود عالية الضغط":"دراسة خطوط نقل الوقود عالي الضغط وتوصيلاتها ومخاطر التسرب.",
+"توقيت وكمية حقن الوقود":"فهم أثر توقيت الحقن وكمية الوقود على الاحتراق والقدرة واستهلاك الوقود.",
+"نظام الوقود الإلكتروني MAN B&W ME":"التعرف إلى مبدأ التحكم الإلكتروني بالحقن في محركات MAN B&W ME وفق طراز المحرك.",
+"نظام ELFI ومعزز الوقود":"دراسة نظام ELFI ووظيفة معزز الوقود في الطرازات التي تستخدم هذا الترتيب.",
+"مراقبة ضغط الوقود وحرارته ولزوجته":"فهم أجهزة القياس والإنذارات وكيفية تفسير القراءات ومقارنتها بدليل المصنع.",
+"الأعطال الشائعة في نظام الوقود":"تحليل انخفاض الضغط وارتفاع الحرارة وانسداد الفلاتر وضعف التنقية ومشكلات الحقن.",
+"صيانة وفحص نظام الوقود":"التعرف إلى الفحوصات الدورية والتنظيف واستبدال المرشحات وتوثيق أعمال الصيانة.",
+"الاختبار الشامل لنظام الوقود":"مراجعة مسار الوقود ومكوناته وتشغيله ومراقبته وتحليل أعطاله."
 };
 
-/* =====================================================
-   محتوى الدروس العامة
-===================================================== */
-
-const lessonData={
-
-intro:`
-<h2>مقدمة عن المحرك الرئيسي</h2>
-<h3>1. التعريف</h3>
-<p>المحرك الرئيسي (Main Engine) هو مصدر القدرة الميكانيكية الأساسي في السفينة. يحول الطاقة الكيميائية للوقود إلى طاقة حرارية ثم إلى حركة ميكانيكية تنتقل إلى عمود المروحة.</p>
-<h3>2. الأنواع</h3>
-<ul>
-<li>Two-Stroke Engine: محرك ثنائي الأشواط.</li>
-<li>Four-Stroke Engine: محرك رباعي الأشواط.</li>
-<li>Low Speed Engine: محرك منخفض السرعة.</li>
-<li>Medium Speed Engine: محرك متوسط السرعة.</li>
-</ul>
-<h3>3. الأنظمة المرتبطة</h3>
-<p>الوقود، زيت التزييت، التبريد، هواء الشحن، العادم، بدء التشغيل، التحكم والمراقبة.</p>
-<h3>4. مبدأ العمل</h3>
-<p>يدخل الهواء إلى الأسطوانة ويضغط، ثم يحقن الوقود ويحدث الاحتراق، فتنتج قوة تدفع المكبس وتحرك عمود المرفق.</p>
-<h3>5. المراقبة</h3>
-<p>تتم مراقبة السرعة والحمل وضغط الزيت ودرجات الحرارة وضغط هواء الشحن وحرارة العادم.</p>
-<div class="note">تختلف قيم التشغيل والصيانة حسب الشركة المصنعة وطراز المحرك.</div>
-`,
-
-parts:`
-<h2>الأجزاء الرئيسية للمحرك</h2>
-<p>تتكون المحركات البحرية من أجزاء ثابتة ومتحركة تعمل معاً لتحويل طاقة الاحتراق إلى قدرة ميكانيكية.</p>
-<h3>1. الأجزاء الثابتة</h3>
-<ul>
-<li>Engine Frame: هيكل المحرك.</li>
-<li>Cylinder Frame: هيكل الأسطوانات.</li>
-<li>Cylinder Liner: بطانة الأسطوانة.</li>
-<li>Cylinder Cover: غطاء الأسطوانة.</li>
-<li>Scavenge Receiver: مستقبل هواء المسح.</li>
-</ul>
-<h3>2. الأجزاء المتحركة</h3>
-<ul>
-<li>Piston: المكبس.</li>
-<li>Piston Rings: حلقات المكبس.</li>
-<li>Piston Rod: عمود المكبس في التصاميم التي تستخدمه.</li>
-<li>Connecting Rod: ذراع التوصيل.</li>
-<li>Crankshaft: عمود المرفق.</li>
-<li>Main Bearings: المحامل الرئيسية.</li>
-</ul>
-<h3>3. أجزاء الصمامات</h3>
-<ul>
-<li>Exhaust Valve: صمام العادم.</li>
-<li>Fuel Injector: حاقن الوقود.</li>
-<li>Starting Air Valve: صمام هواء البدء.</li>
-</ul>
-<h3>4. وظيفة المجموعة</h3>
-<p>تتحمل الأجزاء الثابتة قوى الاحتراق، بينما تنقل الأجزاء المتحركة القوة إلى عمود المرفق. وتعمل المحامل على دعم الأعمدة وتقليل الاحتكاك.</p>
-<a class="btn" href="ZAKARIA_Main_Engine_Components_and_Functions_ArabicFixed.pdf" target="_blank">فتح كتاب أجزاء المحرك PDF</a>
-`,
-
-cycle:`
-<h2>دورة عمل المحرك ثنائي الأشواط</h2>
-<h3>1. التعريف</h3>
-<p>ينفذ المحرك ثنائي الأشواط دورة تشغيل كاملة خلال لفة واحدة لعمود المرفق، ويستخدم في كثير من المحركات البحرية الرئيسية الكبيرة.</p>
-<h3>2. الانضغاط</h3>
-<p>يتحرك المكبس إلى أعلى، ويغلق منافذ المسح ويضغط الهواء داخل الأسطوانة. ترتفع حرارة الهواء نتيجة الانضغاط.</p>
-<h3>3. الحقن والاحتراق</h3>
-<p>قرب نهاية الانضغاط يحقن الوقود داخل الهواء الساخن، فيشتعل وفق مبدأ الاشتعال بالانضغاط.</p>
-<h3>4. شوط القدرة</h3>
-<p>تدفع غازات الاحتراق المكبس إلى أسفل، وتنتقل القوة عبر آلية التوصيل إلى عمود المرفق.</p>
-<h3>5. فتح العادم</h3>
-<p>يفتح صمام العادم قرب نهاية شوط القدرة، فيبدأ خروج غازات الاحتراق وانخفاض ضغط الأسطوانة.</p>
-<h3>6. المسح</h3>
-<p>يدخل هواء المسح المضغوط عبر المنافذ لطرد الغازات المتبقية وتجديد الهواء داخل الأسطوانة.</p>
-<div class="note">تختلف توقيتات فتح وإغلاق الصمامات والمنافذ حسب تصميم المحرك.</div>
-`,
-
-lube:`
-<h2>نظام زيت التزييت Lubricating Oil System</h2>
-<h3>1. الوظيفة</h3>
-<p>يقلل الزيت الاحتكاك والتآكل ويساعد في تبريد الأجزاء وتنظيفها وحماية الأسطح المتحركة.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>LO Pump: مضخة الزيت.</li>
-<li>LO Filter: مرشح الزيت.</li>
-<li>LO Cooler: مبرد الزيت.</li>
-<li>Pressure Regulating Valve: صمام تنظيم الضغط.</li>
-<li>Oil Sump أو Storage Tank: خزان أو حوض الزيت بحسب النظام.</li>
-<li>Pressure and Temperature Sensors: حساسات الضغط والحرارة.</li>
-</ul>
-<h3>3. مسار الزيت العام</h3>
-<p>خزان الزيت ← مضخة الزيت ← المرشح ← المبرد عند وجوده في هذا الموضع ← مجاري التوزيع ← المحامل والأجزاء المحتاجة للتزييت ← الرجوع إلى الخزان.</p>
-<h3>4. وظائف الزيت</h3>
-<ol>
-<li>تقليل الاحتكاك.</li>
-<li>تقليل التآكل.</li>
-<li>المساعدة في تبريد الأجزاء.</li>
-<li>حمل بعض الشوائب إلى المرشحات.</li>
-<li>حماية الأسطح من التآكل الكيميائي.</li>
-</ol>
-<h3>5. المراقبة</h3>
-<p>ضغط الزيت ودرجة حرارته ومستواه وفرق الضغط عبر المرشحات وحالة الزيت وتحليل عيناته.</p>
-<h3>6. الأعطال</h3>
-<ul>
-<li>انخفاض ضغط الزيت.</li>
-<li>ارتفاع حرارة الزيت.</li>
-<li>ارتفاع فرق ضغط الفلتر.</li>
-<li>تلوث الزيت بالماء أو الوقود.</li>
-<li>تسرب الزيت.</li>
-</ul>
-<div class="note">انخفاض ضغط الزيت قد يؤدي إلى تلف المحامل. اتبع إجراء المحرك ولا تتجاوز الحماية.</div>
-`,
-
-cooling:`
-<h2>نظام التبريد Cooling Water System</h2>
-<h3>1. الوظيفة</h3>
-<p>يحافظ نظام التبريد على درجات حرارة التشغيل المناسبة ويمنع ارتفاع حرارة أجزاء المحرك.</p>
-<h3>2. الدوائر الرئيسية</h3>
-<ul>
-<li>HT Cooling Water: دائرة المياه ذات الحرارة المرتفعة.</li>
-<li>LT Cooling Water: دائرة المياه ذات الحرارة المنخفضة.</li>
-<li>Sea Water: مياه البحر المستخدمة لتبريد المياه العذبة عبر المبادلات.</li>
-</ul>
-<h3>3. المكونات</h3>
-<ul>
-<li>Cooling Water Pumps: مضخات مياه التبريد.</li>
-<li>Heat Exchangers: المبادلات الحرارية.</li>
-<li>Thermostatic Valves: صمامات التحكم الحراري.</li>
-<li>Expansion Tank: خزان التمدد.</li>
-<li>Temperature Sensors: حساسات الحرارة.</li>
-</ul>
-<h3>4. مبدأ العمل</h3>
-<p>تدور المياه العذبة في دائرة المحرك، وتمتص الحرارة من الأجزاء الساخنة. ثم تنتقل الحرارة إلى دائرة أخرى أو إلى مياه البحر عبر مبادل حراري.</p>
-<h3>5. المراقبة</h3>
-<p>حرارة الدخول والخروج، ضغط المياه، مستوى خزان التمدد، حالة المضخات، فرق الحرارة عبر المبادل.</p>
-<h3>6. الأعطال</h3>
-<ul>
-<li>ارتفاع حرارة المياه.</li>
-<li>ضعف تدفق المياه.</li>
-<li>انسداد المبادل الحراري.</li>
-<li>خلل الثرموستات.</li>
-<li>وجود هواء في الدائرة.</li>
-<li>تسرب المياه.</li>
-</ul>
-`,
-
-air:`
-<h2>نظام الهواء والعادم</h2>
-<h3>1. الوظيفة</h3>
-<p>يوفر نظام الهواء الكمية اللازمة للاحتراق، بينما يخرج نظام العادم غازات الاحتراق من المحرك.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Turbocharger: الشاحن التوربيني.</li>
-<li>Charge Air Cooler: مبرد هواء الشحن.</li>
-<li>Scavenge Air Receiver: مستقبل هواء المسح.</li>
-<li>Exhaust Valve: صمام العادم.</li>
-<li>Exhaust Gas Receiver: مجمع غازات العادم بحسب التصميم.</li>
-</ul>
-<h3>3. الشاحن التوربيني</h3>
-<p>تدير غازات العادم التوربين، وينقل العمود الحركة إلى ضاغط الهواء الذي يرفع ضغط الهواء الداخل إلى المحرك.</p>
-<h3>4. مبرد هواء الشحن</h3>
-<p>يخفض حرارة الهواء المضغوط لزيادة كثافته وكتلة الهواء المتاحة للاحتراق.</p>
-<h3>5. المراقبة</h3>
-<ul>
-<li>ضغط هواء الشحن.</li>
-<li>حرارة الهواء قبل المبرد وبعده.</li>
-<li>سرعة الشاحن التوربيني.</li>
-<li>درجات حرارة العادم.</li>
-<li>فرق الضغط عبر المبرد.</li>
-</ul>
-<h3>6. الأعطال</h3>
-<p>اتساخ المبرد، تلوث الضاغط، ضعف تدفق الهواء، تسرب الهواء، ارتفاع حرارة العادم أو عدم اتزان الشاحن.</p>
-`,
-
-starting:`
-<h2>نظام بدء تشغيل المحرك Starting Air System</h2>
-<h3>1. الوظيفة</h3>
-<p>يوفر النظام طاقة أولية لتدوير المحرك حتى يصل إلى سرعة تسمح ببدء الاحتراق الذاتي.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Starting Air Compressors: ضواغط هواء البدء.</li>
-<li>Starting Air Receivers: خزانات هواء البدء.</li>
-<li>Main Starting Valve: صمام البدء الرئيسي.</li>
-<li>Starting Air Distributor: موزع هواء البدء في التصاميم التي تستخدمه.</li>
-<li>Cylinder Starting Valves: صمامات بدء الأسطوانات.</li>
-<li>Safety Devices: أجهزة الحماية.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>يخزن الهواء المضغوط في الخزانات. عند إصدار أمر البدء، يسمح النظام بمرور الهواء إلى الأسطوانات وفق ترتيب محدد لتدوير عمود المرفق.</p>
-<h3>4. المراقبة</h3>
-<p>ضغط الخزانات، عمل الضواغط، تصريف الماء، حالة الصمامات، وعدم وجود تسرب.</p>
-<h3>5. الأعطال</h3>
-<ul>
-<li>ضغط هواء غير كافٍ.</li>
-<li>تسرب في الأنابيب.</li>
-<li>خلل صمام البدء.</li>
-<li>خلل في تسلسل التحكم.</li>
-<li>وجود رطوبة أو زيت في الهواء.</li>
-</ul>
-<div class="note">هواء البدء عالي الطاقة والخطورة. لا تفتح خطوطه أو صماماته دون العزل والإجراء المعتمد.</div>
-`,
-
-turning:`
-<h2>جهاز تدوير المحرك Turning Gear</h2>
-<h3>1. الوظيفة</h3>
-<p>يستخدم جهاز التدوير لإدارة عمود المرفق ببطء أثناء الفحص والصيانة وبعض إجراءات التحضير، وفق تعليمات المصنع.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Turning Gear Motor: محرك جهاز التدوير.</li>
-<li>Reduction Gear: مجموعة التخفيض.</li>
-<li>Engagement Mechanism: آلية التعشيق.</li>
-<li>Interlock: نظام التشابك الوقائي.</li>
-<li>Position Indicator: مؤشر الوضع.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>ينقل الجهاز الحركة إلى عمود المرفق عبر مجموعة تخفيض، مما يسمح بتدويره بسرعة منخفضة ومتحكم بها.</p>
-<h3>4. الحماية</h3>
-<p>يجب أن يمنع نظام التشابك تشغيل المحرك الرئيسي في ظروف التعشيق غير المسموح بها، وفق تصميم المحرك.</p>
-<h3>5. الفحص</h3>
-<ul>
-<li>فحص التعشيق والفصل.</li>
-<li>مراقبة صوت واهتزاز مجموعة التروس.</li>
-<li>فحص الحمايات والتشابكات.</li>
-<li>التأكد من وضوح حالة الجهاز قبل بدء المحرك.</li>
-</ul>
-<div class="note">لا تتجاوز نظام التشابك ولا تحاول تدوير المحرك قبل التأكد من خلو منطقة العمل واتباع تعليمات المصنع.</div>
-`,
-
-control:`
-<h2>نظام التحكم والمراقبة Engine Control System</h2>
-<h3>1. الوظيفة</h3>
-<p>يراقب نظام التحكم ظروف تشغيل المحرك، ويصدر الأوامر اللازمة ويتعامل مع الإنذارات والحمايات.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Control Unit: وحدة التحكم.</li>
-<li>Sensors: الحساسات.</li>
-<li>Actuators: المشغلات.</li>
-<li>Alarm System: نظام الإنذار.</li>
-<li>Safety System: نظام الحماية.</li>
-<li>Operator Panel: لوحة التشغيل.</li>
-</ul>
-<h3>3. الحساسات</h3>
-<p>تقيس الضغط والحرارة والسرعة والموضع والتدفق وغيرها من المتغيرات.</p>
-<h3>4. الإنذار والحماية</h3>
-<p>الإنذار ينبه المشغل إلى حالة غير طبيعية، أما الحماية فقد تقلل الحمل أو توقف المحرك حسب خطورة الحالة وتصميم النظام.</p>
-<h3>5. تشخيص الأعطال</h3>
-<ol>
-<li>تسجيل نص الإنذار ورقمه.</li>
-<li>تحديد وقت ظهوره وظروف الحمل.</li>
-<li>مراجعة القراءة الفعلية.</li>
-<li>مقارنة الحساس بقراءات أخرى عند الإمكان.</li>
-<li>فحص التوصيلات وفق تعليمات المصنع.</li>
-</ol>
-`,
-
-bearings:`
-<h2>المحامل وعمود المرفق Bearings & Crankshaft</h2>
-<h3>1. الوظيفة</h3>
-<p>تدعم المحامل الأعمدة الدوارة وتقلل الاحتكاك وتسمح بنقل الأحمال إلى هيكل المحرك.</p>
-<h3>2. الأنواع</h3>
-<ul>
-<li>Main Bearings: المحامل الرئيسية.</li>
-<li>Crankpin Bearings: محامل مسامير عمود المرفق.</li>
-<li>Thrust Bearing: محمل الدفع.</li>
-</ul>
-<h3>3. التزييت</h3>
-<p>تتكون طبقة زيتية تفصل الأسطح المعدنية وتقلل الاحتكاك المباشر. تعتمد سلامة الطبقة على الضغط والتدفق واللزوجة والخلوص وحالة السطح.</p>
-<h3>4. المراقبة</h3>
-<ul>
-<li>ضغط الزيت.</li>
-<li>درجة حرارة المحامل.</li>
-<li>تحليل الزيت.</li>
-<li>الاهتزاز.</li>
-<li>حالة السطح عند الفحص المعتمد.</li>
-</ul>
-<h3>5. علامات الخلل</h3>
-<p>ارتفاع الحرارة أو تغير الضغط أو وجود معدن في الزيت أو اهتزاز غير طبيعي قد يشير إلى مشكلة تحتاج إلى تحقيق فني.</p>
-<div class="note">تؤخذ الخلوصات وطرق القياس وحدود الحرارة من دليل المصنع.</div>
-`,
-
-piston:`
-<h2>المكبس وحلقاته Piston & Piston Rings</h2>
-<h3>1. الوظيفة</h3>
-<p>يستقبل المكبس ضغط غازات الاحتراق وينقل القوة إلى آلية الحركة. وتساعد الحلقات على إحكام الغازات وتنظيم طبقة الزيت.</p>
-<h3>2. الأجزاء</h3>
-<ul>
-<li>Piston Crown: تاج المكبس.</li>
-<li>Piston Skirt: جسم المكبس أو الجزء الموجه.</li>
-<li>Piston Rings: حلقات المكبس.</li>
-<li>Ring Grooves: مجاري الحلقات.</li>
-<li>Piston Rod: عمود المكبس في بعض المحركات الكبيرة.</li>
-</ul>
-<h3>3. وظائف الحلقات</h3>
-<ol>
-<li>إحكام غازات الاحتراق.</li>
-<li>تنظيم الزيت على سطح البطانة.</li>
-<li>المساعدة في نقل الحرارة إلى البطانة.</li>
-</ol>
-<h3>4. علامات التآكل</h3>
-<p>زيادة استهلاك الزيت، تغير حالة غازات علبة المرفق، ارتفاع حرارة أجزاء المكبس، أو تغير نتائج الفحص.</p>
-<h3>5. الفحص</h3>
-<p>يتم فحص الخلوص والتآكل والتشققات وحالة المجاري وفق دليل المحرك وإجراءات السلامة.</p>
-`,
-
-liner:`
-<h2>بطانة الأسطوانة Cylinder Liner</h2>
-<h3>1. الوظيفة</h3>
-<p>توفر البطانة سطحاً أسطوانياً يعمل داخله المكبس وحلقاته، وتتحمل الضغط والحرارة والتآكل.</p>
-<h3>2. الخصائص</h3>
-<ul>
-<li>سطح داخلي مصمم لحركة الحلقات.</li>
-<li>مجاري تبريد في بعض التصاميم.</li>
-<li>فتحات هواء المسح في المحركات ثنائية الأشواط ذات المسح عبر المنافذ.</li>
-<li>سطح مناسب للاحتفاظ بطبقة الزيت.</li>
-</ul>
-<h3>3. التزييت</h3>
-<p>يجب أن تتوفر طبقة زيت مناسبة لتقليل الاحتكاك والتآكل، وفق نظام التزييت وتصميم الأسطوانة.</p>
-<h3>4. الأعطال</h3>
-<ul>
-<li>التآكل غير الطبيعي.</li>
-<li>الخدوش.</li>
-<li>التلميع الزائد للسطح.</li>
-<li>التآكل الكيميائي.</li>
-<li>ارتفاع استهلاك زيت الأسطوانة.</li>
-</ul>
-<h3>5. الفحص</h3>
-<p>يشمل قياس القطر والتآكل وفحص السطح ومراجعة استهلاك الزيت ونتائج فحص المكبس والحلقات.</p>
-`,
-
-exhaust:`
-<h2>صمام العادم Exhaust Valve</h2>
-<h3>1. الوظيفة</h3>
-<p>يسمح بخروج غازات الاحتراق من الأسطوانة في التوقيت المحدد، ثم يغلق لإحكام غرفة الاحتراق.</p>
-<h3>2. الأجزاء</h3>
-<ul>
-<li>Valve Spindle: ساق أو عمود الصمام.</li>
-<li>Valve Seat: مقعد الصمام.</li>
-<li>Valve Housing: جسم الصمام.</li>
-<li>Actuation System: منظومة التشغيل.</li>
-<li>Cooling Arrangement: نظام التبريد بحسب التصميم.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>تفتح آلية التشغيل الصمام في توقيت محدد، ثم يعاد إغلاقه لضمان الإحكام خلال مراحل الانضغاط والاحتراق.</p>
-<h3>4. المراقبة</h3>
-<p>درجة حرارة العادم، أداء الأسطوانة، الإنذارات، حالة منظومة التشغيل والتسرب.</p>
-<h3>5. الأعطال</h3>
-<ul>
-<li>تسرب من مقعد الصمام.</li>
-<li>تآكل أو احتراق سطح الصمام.</li>
-<li>خلل آلية التشغيل.</li>
-<li>ضعف التبريد.</li>
-</ul>
-`,
-
-scavenge:`
-<h2>نظام هواء المسح Scavenge Air System</h2>
-<h3>1. الوظيفة</h3>
-<p>يوصل الهواء المضغوط إلى الأسطوانات لطرد غازات الاحتراق المتبقية وتجديد الهواء اللازم للدورة التالية.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Turbocharger: الشاحن التوربيني.</li>
-<li>Charge Air Cooler: مبرد هواء الشحن.</li>
-<li>Scavenge Receiver: مستقبل هواء المسح.</li>
-<li>Scavenge Ports: منافذ المسح.</li>
-<li>Drain System: نظام تصريف المكثفات والزيوت.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>ضغط هواء المسح وحرارته وفرق الضغط عبر المبرد وحالة المصارف ودرجة حرارة المناطق المعرضة للسخونة.</p>
-<h3>4. مخاطر الحريق</h3>
-<p>قد يؤدي تراكم الزيت والرواسب وارتفاع الحرارة إلى نشوء حريق في حيز هواء المسح. يجب التعامل مع أي إنذار وفق إجراءات الطوارئ الخاصة بالسفينة والمحرك.</p>
-<h3>5. الصيانة</h3>
-<p>فحص المصارف والمبردات والسطوح الداخلية وفق فترات المصنع وإجراءات العزل.</p>
-`,
-
-scr:`
-<h2>نظام SCR - Selective Catalytic Reduction</h2>
-<h3>1. التعريف</h3>
-<p>نظام الاختزال التحفيزي الانتقائي (SCR) هو نظام لمعالجة غازات العادم بهدف تقليل أكاسيد النيتروجين NOx باستخدام مادة مختزلة ومحفز.</p>
-<h3>2. الهدف البيئي</h3>
-<p>يساعد النظام على تحقيق متطلبات انبعاثات أكاسيد النيتروجين عند تطبيقه وفق متطلبات المحرك والسفينة واللوائح البحرية المعتمدة.</p>
-<h3>3. المكونات الرئيسية</h3>
-<ul>
-<li>Reducing Agent Storage: خزان المادة المختزلة.</li>
-<li>Dosing Unit: وحدة تحديد الجرعة.</li>
-<li>Injection Equipment: معدات الحقن.</li>
-<li>Mixer: وحدة الخلط.</li>
-<li>Reactor: المفاعل التحفيزي.</li>
-<li>Catalyst: المحفز.</li>
-<li>NOx Sensors: حساسات أكاسيد النيتروجين عند وجودها.</li>
-<li>Temperature Sensors: حساسات الحرارة.</li>
-<li>Control System: نظام التحكم.</li>
-</ul>
-<h3>4. مبدأ العمل</h3>
-<p>تُحقن المادة المختزلة في مسار العادم، وتمتزج بالغازات، ثم تمر عبر المحفز حيث تحدث تفاعلات كيميائية تحول أكاسيد النيتروجين إلى نيتروجين وماء وفق ظروف التشغيل المناسبة.</p>
-<h3>5. المراقبة</h3>
-<ul>
-<li>درجة حرارة غازات العادم.</li>
-<li>ضغط النظام.</li>
-<li>معدل جرعة المادة المختزلة.</li>
-<li>حالة المضخات والصمامات.</li>
-<li>الإنذارات وقراءات الحساسات.</li>
-<li>فرق الضغط عبر المحفز إذا كان مقاساً.</li>
-</ul>
-<h3>6. الأعطال المحتملة</h3>
-<ul>
-<li>عدم توفر المادة المختزلة.</li>
-<li>انسداد خط الجرعة.</li>
-<li>خلل مضخة الجرعات.</li>
-<li>درجة حرارة غير مناسبة للتفاعل.</li>
-<li>تلوث أو تدهور المحفز.</li>
-<li>خلل الحساسات أو التحكم.</li>
-</ul>
-<h3>7. الصيانة والسلامة</h3>
-<p>تتم مراجعة جودة المادة المختزلة وخطوط الجرعة والمضخات والحساسات والمحفز وفق دليل المصنع. يجب مراعاة مخاطر المواد الكيميائية وحرارة العادم والضغط.</p>
-<div class="note">هذا درس مستقل. تختلف تفاصيل SCR ودرجة حرارة التشغيل ومادة الجرعات وترتيب المعدات بحسب الشركة المصنعة والطراز.</div>
-`,
-
-egr:`
-<h2>نظام EGR - Exhaust Gas Recirculation</h2>
-<h3>1. التعريف</h3>
-<p>نظام إعادة تدوير غاز العادم (EGR) يعيد جزءاً محسوباً من غازات العادم إلى هواء الشحن لتقليل تركيز الأكسجين ودرجة حرارة الاحتراق القصوى، مما يساعد على تقليل تكوّن NOx.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>EGR Gas Inlet: مدخل غاز العادم.</li>
-<li>EGR Cooler: مبرد غاز إعادة التدوير.</li>
-<li>EGR Blower: منفاخ الغاز في الأنظمة التي تستخدمه.</li>
-<li>Water Mist Catcher: فاصل الرذاذ عند وجوده.</li>
-<li>Control Valves: صمامات التحكم.</li>
-<li>Scrubber أو Cleaning Unit: وحدة تنظيف الغاز في التصاميم التي تستخدمها.</li>
-<li>Control System: نظام التحكم.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>يسحب النظام جزءاً من غاز العادم، ويعالجه ويبرده حسب التصميم، ثم يعيده إلى مسار هواء الشحن بنسبة يتحكم بها النظام.</p>
-<h3>4. المراقبة</h3>
-<ul>
-<li>ضغط وحرارة الغاز.</li>
-<li>فرق الضغط عبر المبرد.</li>
-<li>حالة المنفاخ والصمامات.</li>
-<li>مستوى التلوث والترسبات.</li>
-<li>قراءات الحساسات والإنذارات.</li>
-</ul>
-<h3>5. الأعطال</h3>
-<ul>
-<li>انسداد أو اتساخ المبرد.</li>
-<li>خلل صمام التحكم.</li>
-<li>ضعف المنفاخ.</li>
-<li>تراكم الرواسب.</li>
-<li>خلل أجهزة القياس.</li>
-</ul>
-<h3>6. الصيانة</h3>
-<p>تتم مراجعة معدات التنظيف والمبرد والصمامات والمنفاخ والحساسات وفق إجراءات المصنع. يجب الانتباه إلى الغازات الساخنة والمواد الملوثة ومصادر الطاقة.</p>
-<div class="note">EGR وSCR نظامان مختلفان ويجب دراسة كل منهما بصورة مستقلة. لا ينطبق تصميم واحد على جميع المحركات.</div>
-`,
-
-faults:`
-<h2>الأعطال والفحص في المحرك الرئيسي</h2>
-<h3>1. منهج التشخيص</h3>
-<ol>
-<li>قراءة الإنذار وتحديد وقت ظهوره.</li>
-<li>تسجيل حمل المحرك وسرعته.</li>
-<li>مراجعة القراءات الحالية والسابقة.</li>
-<li>تحديد النظام المرتبط بالعطل.</li>
-<li>فحص الأسباب المحتملة بالترتيب.</li>
-<li>الرجوع إلى دليل الأعطال الخاص بالطراز.</li>
-<li>توثيق السبب والإجراء والنتيجة.</li>
-</ol>
-<h3>2. أمثلة على الإنذارات</h3>
-<ul>
-<li>Low Lubricating Oil Pressure: انخفاض ضغط زيت التزييت.</li>
-<li>High Cooling Water Temperature: ارتفاع حرارة مياه التبريد.</li>
-<li>High Exhaust Gas Temperature: ارتفاع حرارة العادم.</li>
-<li>Low Scavenge Air Pressure: انخفاض ضغط هواء المسح.</li>
-<li>High Differential Pressure: ارتفاع فرق الضغط عبر فلتر أو مبرد.</li>
-</ul>
-<h3>3. قواعد مهمة</h3>
-<p>لا تستبدل الأجزاء دون دليل على وجود خلل، ولا تتجاوز الحمايات، ولا تعِد تشغيل المحرك قبل معرفة سبب الإيقاف واتباع إجراء السفينة.</p>
-<div class="note">عند وجود خطر على الأشخاص أو المحرك أو السفينة، اتبع تعليمات الطوارئ والربان وكبير المهندسين وإجراءات الشركة.</div>
-`,
-
-g1:`
-<h2>مقدمة عن مولدات الديزل البحرية</h2>
-<h3>1. الوظيفة</h3>
-<p>توفر مولدات الديزل الطاقة الكهربائية اللازمة لتشغيل معدات السفينة وأنظمتها.</p>
-<h3>2. المكونات الرئيسية</h3>
-<ul>
-<li>Diesel Engine: محرك الديزل.</li>
-<li>Alternator: المولد الكهربائي.</li>
-<li>Governor: منظم السرعة.</li>
-<li>AVR: منظم الجهد التلقائي.</li>
-<li>Cooling System: نظام التبريد.</li>
-<li>Lubrication System: نظام التزييت.</li>
-<li>Fuel System: نظام الوقود.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>يحرق المحرك الوقود وينتج قدرة دورانية تدير المولد الكهربائي، فينتج المولد الطاقة الكهربائية.</p>
-<h3>4. المراقبة</h3>
-<p>سرعة المحرك، ضغط الزيت، حرارة المياه، حرارة العادم، الجهد، التردد، التيار والحمل.</p>
-`,
-
-g2:`
-<h2>الأجزاء الميكانيكية للمولد</h2>
-<ul>
-<li>Cylinder Block: كتلة الأسطوانات.</li>
-<li>Cylinder Head: رأس الأسطوانة.</li>
-<li>Piston: المكبس.</li>
-<li>Piston Rings: حلقات المكبس.</li>
-<li>Connecting Rod: ذراع التوصيل.</li>
-<li>Crankshaft: عمود المرفق.</li>
-<li>Camshaft: عمود الكامات في المحركات التي تستخدمه.</li>
-<li>Valves: صمامات السحب والعادم.</li>
-<li>Bearings: المحامل.</li>
-</ul>
-<h3>مبدأ العمل</h3>
-<p>تتحرك المكابس نتيجة ضغط الاحتراق، وتنقل أذرع التوصيل القوة إلى عمود المرفق الذي يحول الحركة الترددية إلى حركة دورانية.</p>
-<h3>الفحص</h3>
-<p>يشمل مراقبة الأصوات والاهتزاز والحرارة وضغط الزيت واستهلاك الزيت ونتائج الفحوصات الدورية.</p>
-`,
-
-g3:`
-<h2>نظام تبريد مولد الديزل</h2>
-<h3>1. الوظيفة</h3>
-<p>يحافظ على حرارة المحرك ضمن نطاق التشغيل المعتمد.</p>
-<h3>2. الدوائر</h3>
-<ul>
-<li>HT Circuit: دائرة الحرارة المرتفعة.</li>
-<li>LT Circuit: دائرة الحرارة المنخفضة.</li>
-<li>Sea Water Circuit: دائرة مياه البحر في التصميمات التي تستخدمها.</li>
-</ul>
-<h3>3. المكونات</h3>
-<p>مضخات المياه، المبرد، الثرموستات، خزان التمدد، الأنابيب والحساسات.</p>
-<h3>4. الأعطال</h3>
-<ul>
-<li>انسداد المبرد.</li>
-<li>ضعف تدفق المياه.</li>
-<li>خلل المضخة.</li>
-<li>خلل الثرموستات.</li>
-<li>وجود هواء في الدائرة.</li>
-</ul>
-<h3>5. التشخيص</h3>
-<p>قارن حرارة الدخول والخروج، وافحص الضغط والتدفق ومستوى المياه وحالة المبرد وفق دليل المصنع.</p>
-`,
-
-g4:`
-<h2>نظام زيت التزييت للمولد</h2>
-<h3>المكونات</h3>
-<p>مضخة الزيت، مرشح الزيت، مبرد الزيت، صمام تنظيم الضغط، مجاري الزيت وأجهزة القياس.</p>
-<h3>مسار الزيت</h3>
-<p>تسحب المضخة الزيت من الحوض أو الخزان، وتدفعه عبر المرشحات والمبرد حسب ترتيب المحرك، ثم يتوزع على المحامل والأجزاء المتحركة.</p>
-<h3>المراقبة</h3>
-<ul>
-<li>ضغط الزيت.</li>
-<li>حرارة الزيت.</li>
-<li>مستوى الزيت.</li>
-<li>فرق ضغط المرشح.</li>
-<li>حالة الزيت وتحليل العينات.</li>
-</ul>
-<h3>الأعطال</h3>
-<p>انخفاض الضغط، ارتفاع الحرارة، انسداد الفلتر، تسرب الزيت أو تلوثه بالماء والوقود.</p>
-`,
-
-g5:`
-<h2>نظام الوقود في مولدات الديزل</h2>
-<h3>1. الوظيفة</h3>
-<p>يوصل الوقود النظيف إلى مضخة الحقن أو منظومة الحقن الإلكترونية.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Fuel Tank: خزان الوقود.</li>
-<li>Transfer Pump: مضخة التغذية.</li>
-<li>Fuel Filter: مرشح الوقود.</li>
-<li>Injection Pump: مضخة الحقن في الأنظمة التقليدية.</li>
-<li>Injector: الحاقن.</li>
-</ul>
-<h3>3. الأعطال</h3>
-<p>انسداد الفلتر، دخول الهواء، انخفاض ضغط التغذية، تسرب الوقود، خلل الحاقن أو المضخة.</p>
-<h3>4. التشخيص</h3>
-<p>راجع مستوى الوقود والمرشحات والضغط وسجل الإنذارات وحالة الحقن وفق دليل المحرك.</p>
-<div class="note">تختلف منظومة الوقود بين المحركات الميكانيكية والإلكترونية.</div>
-`,
-
-g6:`
-<h2>نظام الهواء والعادم للمولد</h2>
-<h3>المكونات</h3>
-<ul>
-<li>Air Filter: فلتر الهواء.</li>
-<li>Turbocharger: الشاحن التوربيني.</li>
-<li>Charge Air Cooler: مبرد هواء الشحن.</li>
-<li>Intake Manifold: مجمع السحب.</li>
-<li>Exhaust Manifold: مجمع العادم.</li>
-</ul>
-<h3>مبدأ العمل</h3>
-<p>يدخل الهواء إلى المحرك، ويضغط في الشاحن التوربيني عند وجوده، ثم يبرد ويدخل الأسطوانات. تخرج غازات الاحتراق عبر مجمع العادم.</p>
-<h3>الأعطال</h3>
-<p>اتساخ فلتر الهواء، انسداد المبرد، تسرب هواء الشحن، خلل الشاحن، أو ارتفاع حرارة العادم.</p>
-`,
-
-g7:`
-<h2>منظم السرعة Governor</h2>
-<h3>1. الوظيفة</h3>
-<p>ينظم سرعة المحرك ويحافظ عليها عند تغير الحمل الكهربائي ضمن حدود التصميم.</p>
-<h3>2. الأنواع</h3>
-<p>قد يكون ميكانيكياً أو هيدروليكياً أو إلكترونياً حسب المحرك.</p>
-<h3>3. مبدأ العمل</h3>
-<p>يقارن المنظم السرعة الفعلية بالقيمة المطلوبة، ثم يعدل كمية الوقود لتحقيق الاستجابة المطلوبة.</p>
-<h3>4. الأعطال</h3>
-<ul>
-<li>تذبذب السرعة.</li>
-<li>ارتفاع السرعة.</li>
-<li>ضعف الاستجابة للحمل.</li>
-<li>خلل حساس السرعة.</li>
-<li>خلل المشغل أو التغذية.</li>
-</ul>
-<div class="note">لا تعدل إعدادات Governor أو Overspeed Protection دون إجراء المصنع.</div>
-`,
-
-g8:`
-<h2>نظام بدء تشغيل المولد</h2>
-<p>قد يستخدم المحرك بادئاً كهربائياً أو نظام هواء مضغوط حسب تصميمه.</p>
-<h3>المكونات</h3>
-<ul>
-<li>Starting Motor: محرك البدء.</li>
-<li>Battery: البطارية في الأنظمة الكهربائية.</li>
-<li>Starting Air Receiver: خزان هواء البدء في الأنظمة الهوائية.</li>
-<li>Starting Valve: صمام البدء.</li>
-<li>Control Circuit: دائرة التحكم.</li>
-</ul>
-<h3>تسلسل البدء العام</h3>
-<ol>
-<li>التحقق من جاهزية المحرك.</li>
-<li>التأكد من توافر أنظمة الزيت والتبريد والوقود.</li>
-<li>التحقق من عدم وجود مانع تشغيل.</li>
-<li>إصدار أمر البدء وفق تعليمات المصنع.</li>
-<li>مراقبة السرعة والضغط والحرارة بعد التشغيل.</li>
-</ol>
-`,
-
-g9:`
-<h2>المولد الكهربائي Alternator</h2>
-<h3>1. الوظيفة</h3>
-<p>يحول الطاقة الميكانيكية القادمة من محرك الديزل إلى طاقة كهربائية.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Stator: الجزء الثابت.</li>
-<li>Rotor: الجزء الدوار.</li>
-<li>Excitation System: نظام الإثارة.</li>
-<li>AVR: منظم الجهد التلقائي.</li>
-<li>Bearings: المحامل.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>الجهد، التردد، التيار، معامل القدرة، حرارة الملفات، حرارة المحامل والاهتزاز.</p>
-<div class="note">أعمال الفحص الكهربائي تتطلب العزل والتأكد من انعدام الجهد واتباع إجراءات السلامة الكهربائية.</div>
-`,
-
-g10:`
-<h2>التشغيل المتوازي للمولدات</h2>
-<h3>1. التعريف</h3>
-<p>التشغيل المتوازي هو ربط مولدين أو أكثر على قضبان التوزيع للعمل معاً وتقاسم الحمل.</p>
-<h3>2. شروط المزامنة</h3>
-<ul>
-<li>توافق الجهد.</li>
-<li>توافق التردد.</li>
-<li>توافق تسلسل الأطوار.</li>
-<li>تقارب زاوية الطور.</li>
-</ul>
-<h3>3. تقاسم الحمل</h3>
-<p>يتحكم Governor في تقاسم الحمل الفعال kW، بينما يؤثر نظام الإثارة AVR في تقاسم القدرة غير الفعالة kVAr.</p>
-<h3>4. المشاكل</h3>
-<p>تقاسم غير متوازن للحمل، تذبذب التردد، اختلاف الجهد أو فشل المزامنة.</p>
-<div class="note">تتم المزامنة وفق إجراءات السفينة ونظام الحماية المعتمد.</div>
-`,
-
-g11:`
-<h2>الحماية والإنذارات في المولدات</h2>
-<h3>أمثلة على الحمايات</h3>
-<ul>
-<li>Low Lubricating Oil Pressure: انخفاض ضغط الزيت.</li>
-<li>High Jacket Water Temperature: ارتفاع حرارة مياه التبريد.</li>
-<li>Overspeed: زيادة السرعة.</li>
-<li>High Exhaust Temperature: ارتفاع حرارة العادم.</li>
-<li>Overload: زيادة الحمل الكهربائي.</li>
-<li>Short Circuit: قصر كهربائي.</li>
-<li>Reverse Power: القدرة العكسية في ظروف التشغيل المتوازي.</li>
-</ul>
-<h3>منهج التعامل</h3>
-<p>حدد نوع الإنذار، وافحص ظروف ظهوره، وراجع القراءات وسجل الأحداث ودليل الحماية. لا تتجاوز نظام الإيقاف أو الحماية.</p>
-`,
-
-g12:`
-<h2>أعطال مولدات الديزل</h2>
-<h3>1. ارتفاع حرارة مياه التبريد</h3>
-<p>احتمالات: ضعف التدفق، انسداد المبرد، خلل المضخة، الثرموستات أو وجود هواء في الدائرة.</p>
-<h3>2. انخفاض ضغط الزيت</h3>
-<p>احتمالات: نقص المستوى، انسداد السحب، تآكل المضخة، تسرب داخلي أو خلل حساس.</p>
-<h3>3. ارتفاع السرعة</h3>
-<p>احتمالات: خلل Governor أو المشغل أو إشارة السرعة أو نظام التحكم.</p>
-<h3>4. صعوبة البدء</h3>
-<p>احتمالات: ضعف البطارية أو هواء البدء، نقص الوقود، وجود مانع تشغيل أو مشكلة ميكانيكية.</p>
-<h3>5. منهج التشخيص</h3>
-<ol>
-<li>تسجيل الإنذار.</li>
-<li>مراجعة القراءات.</li>
-<li>تحديد ظروف الحمل.</li>
-<li>فحص الأنظمة المرتبطة.</li>
-<li>الرجوع إلى دليل المصنع.</li>
-<li>توثيق النتيجة.</li>
-</ol>
-`,
-
-e1:`
-<h2>مقدمة عن الحقن الإلكتروني</h2>
-<p>الحقن الإلكتروني (Electronic Fuel Injection) هو نظام يستخدم وحدة تحكم إلكترونية لإدارة عملية حقن الوقود وفق بيانات الحساسات وخرائط التشغيل.</p>
-<h3>المكونات</h3>
-<ul>
-<li>ECU: وحدة التحكم الإلكترونية.</li>
-<li>Sensors: الحساسات.</li>
-<li>Actuators: المشغلات.</li>
-<li>Fuel Injection Equipment: معدات الحقن.</li>
-<li>Power Supply: مصدر التغذية.</li>
-</ul>
-<h3>الفوائد</h3>
-<p>تحسين التحكم في توقيت وكمية الحقن، ومراقبة التشغيل، وإمكانية تسجيل الأعطال وتحليل البيانات.</p>
-<h3>الاختلافات</h3>
-<p>تختلف بنية النظام البحري بحسب المصنع والطراز، ولا يصح افتراض أن جميع المحركات تستخدم Common Rail.</p>
-`,
-
-e2:`
-<h2>وحدة التحكم ECU</h2>
-<h3>1. الوظيفة</h3>
-<p>تستقبل وحدة التحكم إشارات الحساسات، وتعالج البيانات، ثم تصدر أوامر إلى المشغلات وفق برنامج التشغيل.</p>
-<h3>2. المدخلات</h3>
-<ul>
-<li>Engine Speed: سرعة المحرك.</li>
-<li>Crankshaft Position: موضع عمود المرفق.</li>
-<li>Pressure Signals: إشارات الضغط.</li>
-<li>Temperature Signals: إشارات الحرارة.</li>
-<li>Load Signal: إشارة الحمل.</li>
-</ul>
-<h3>3. المخرجات</h3>
-<p>أوامر تشغيل الصمامات والمشغلات ومعدات الحقن بحسب بنية المحرك.</p>
-<h3>4. الأعطال</h3>
-<p>فقد التغذية، خلل الاتصال، إشارة حساس غير منطقية أو خلل وحدة التحكم.</p>
-`,
-
-e3:`
-<h2>الحساسات والمشغلات Sensors & Actuators</h2>
-<h3>1. الحساسات</h3>
-<p>تحول المتغيرات الفيزيائية إلى إشارات يمكن لوحدة التحكم قراءتها.</p>
-<ul>
-<li>Pressure Sensor: حساس الضغط.</li>
-<li>Temperature Sensor: حساس الحرارة.</li>
-<li>Speed Sensor: حساس السرعة.</li>
-<li>Position Sensor: حساس الموضع.</li>
-</ul>
-<h3>2. المشغلات</h3>
-<p>تنفذ أوامر وحدة التحكم، وقد تكون صمامات كهربائية أو هيدروليكية أو آليات تحكم أخرى.</p>
-<h3>3. التشخيص</h3>
-<p>قارن القراءة الفعلية بالقراءة المتوقعة، وافحص التغذية والتوصيلات والمعايرة وفق دليل المصنع.</p>
-`,
-
-e4:`
-<h2>نظام Common Rail</h2>
-<h3>1. التعريف</h3>
-<p>نظام السكة المشتركة يخزن الوقود المضغوط في مجمع مشترك (Rail)، ثم يوزعه إلى الحاقنات التي تتحكم بها منظومة إلكترونية.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>High Pressure Pump: مضخة الضغط العالي.</li>
-<li>Common Rail: مجمع الضغط المشترك.</li>
-<li>Injectors: الحاقنات.</li>
-<li>Pressure Sensor: حساس الضغط.</li>
-<li>Control Valve: صمام التحكم.</li>
-<li>ECU: وحدة التحكم.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>تولد المضخة ضغط الوقود وتخزنه السكة، ثم تصدر وحدة التحكم أوامر فتح الحاقنات وفق التوقيت والكمية المطلوبة.</p>
-<h3>4. الأعطال</h3>
-<p>انخفاض ضغط السكة، تسرب، خلل حساس الضغط، خلل المضخة أو الحاقن.</p>
-<div class="note">ليس كل محرك بحري إلكتروني يستخدم Common Rail. يجب تحديد تصميم المحرك.</div>
-`,
-
-e5:`
-<h2>نظام HPS الهيدروليكي</h2>
-<h3>1. التعريف</h3>
-<p>يشير HPS إلى نظام ضغط هيدروليكي في بعض تطبيقات المحركات البحرية، ويستخدم طاقة الزيت المضغوط لتشغيل عناصر تحكم أو تنفيذ محددة.</p>
-<h3>2. المكونات العامة</h3>
-<ul>
-<li>Hydraulic Pump: المضخة الهيدروليكية.</li>
-<li>Hydraulic Oil Tank: خزان الزيت.</li>
-<li>Filters: المرشحات.</li>
-<li>Accumulator: المركم عند وجوده.</li>
-<li>Control Valves: صمامات التحكم.</li>
-<li>Actuators: المشغلات.</li>
-<li>Pressure Sensors: حساسات الضغط.</li>
-</ul>
-<h3>3. مبدأ العمل</h3>
-<p>تولد المضخة ضغط الزيت، ثم توزع الصمامات الزيت إلى المشغل المطلوب. وتتحكم المنظومة في الضغط والتوقيت وفق تصميم المحرك.</p>
-<h3>4. المراقبة</h3>
-<p>ضغط الزيت وحرارته ومستواه وفرق ضغط الفلاتر وحالة المضخة والإنذارات.</p>
-<h3>5. الأعطال</h3>
-<p>انخفاض الضغط، دخول الهواء، تلوث الزيت، انسداد الفلتر، تسرب أو خلل صمام.</p>
-`,
-
-e6:`
-<h2>نظام ELFI</h2>
-<h3>1. المفهوم</h3>
-<p>ELFI تسمية مرتبطة بالحقن الإلكتروني للوقود في بعض تطبيقات المحركات البحرية.</p>
-<h3>2. المبدأ</h3>
-<p>تحدد وحدة التحكم توقيت وكمية الحقن، وتنفذ معدات الحقن الأمر وفق بنية النظام.</p>
-<h3>3. نقاط الدراسة</h3>
-<ul>
-<li>أوامر التحكم.</li>
-<li>إشارات الحساسات.</li>
-<li>معدات تنفيذ الحقن.</li>
-<li>ضغط الوقود.</li>
-<li>مراقبة استجابة النظام.</li>
-</ul>
-<h3>4. الأعطال</h3>
-<p>خلل إشارة، عدم استجابة عنصر التنفيذ، ضغط غير مناسب أو خلل في الاتصال والتحكم.</p>
-<div class="note">يجب استخدام وثائق المصنع الخاصة بالطراز لتحديد مكونات ELFI الفعلية.</div>
-`,
-
-e7:`
-<h2>وحدة HCU</h2>
-<h3>1. التعريف</h3>
-<p>Hydraulic Control Unit هي وحدة تحكم هيدروليكية في الأنظمة التي تستخدم هذا الترتيب، وتوفر أو تنظم الطاقة الهيدروليكية اللازمة لعناصر التنفيذ.</p>
-<h3>2. المكونات العامة</h3>
-<ul>
-<li>Hydraulic Supply: مصدر الزيت المضغوط.</li>
-<li>Control Valves: صمامات التحكم.</li>
-<li>Filters: المرشحات.</li>
-<li>Pressure Sensors: حساسات الضغط.</li>
-<li>Actuation Lines: خطوط التشغيل.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>ضغط الزيت، درجة الحرارة، حالة المرشحات، الإنذارات واستجابة عناصر التنفيذ.</p>
-<h3>4. الأعطال</h3>
-<p>انخفاض الضغط، خلل الصمام، تلوث الزيت، تسرب أو خلل حساس.</p>
-<div class="note">ليست كل المحركات مجهزة بوحدة HCU بالشكل نفسه.</div>
-`,
-
-e8:`
-<h2>توقيت وكمية الحقن الإلكتروني</h2>
-<h3>1. توقيت الحقن</h3>
-<p>يحدد بداية الحقن بالنسبة إلى موضع المكبس وزاوية عمود المرفق.</p>
-<h3>2. كمية الحقن</h3>
-<p>تحدد كمية الوقود اللازمة لتحقيق القدرة المطلوبة مع مراعاة حدود المحرك.</p>
-<h3>3. المدخلات</h3>
-<p>السرعة والحمل وموضع عمود المرفق وضغط هواء الشحن وحرارة المحرك وبيانات الحساسات.</p>
-<h3>4. التأثير على الاحتراق</h3>
-<p>يؤثر التوقيت والكمية في ضغط الاحتراق وحرارة العادم واستهلاك الوقود والانبعاثات.</p>
-<div class="note">لا تغير خرائط الحقن أو حدود التحكم دون موافقة وإجراءات المصنع.</div>
-`,
-
-e9:`
-<h2>تشخيص أعطال الحقن الإلكتروني</h2>
-<h3>1. خطوات التشخيص</h3>
-<ol>
-<li>قراءة نص الإنذار ورقمه.</li>
-<li>تحديد الأسطوانة أو الوحدة المتأثرة.</li>
-<li>مراجعة سجل الأحداث.</li>
-<li>مقارنة الإشارات المطلوبة والفعلية.</li>
-<li>فحص التغذية والاتصال.</li>
-<li>مراجعة بيانات الضغط والحرارة.</li>
-<li>اتباع مخطط الأعطال الخاص بالطراز.</li>
-</ol>
-<h3>2. أعطال محتملة</h3>
-<ul>
-<li>حساس يعطي قراءة غير صحيحة.</li>
-<li>فقد إشارة أو اتصال.</li>
-<li>خلل في صمام التحكم.</li>
-<li>ضغط هيدروليكي غير كافٍ.</li>
-<li>خلل في عنصر تنفيذ الحقن.</li>
-</ul>
-`,
-
-m1:`
-<h2>أساسيات الصيانة البحرية</h2>
-<h3>1. تعريف الصيانة</h3>
-<p>الصيانة هي مجموعة الأعمال المنظمة للمحافظة على المعدات وإعادتها إلى حالة تشغيل آمنة وموثوقة.</p>
-<h3>2. أنواع الصيانة</h3>
-<ul>
-<li>Preventive Maintenance: الصيانة الوقائية.</li>
-<li>Corrective Maintenance: الصيانة التصحيحية.</li>
-<li>Condition Based Maintenance: الصيانة حسب الحالة.</li>
-<li>Predictive Maintenance: الصيانة التنبؤية.</li>
-</ul>
-<h3>3. أهداف الصيانة</h3>
-<p>تقليل الأعطال، زيادة الاعتمادية، المحافظة على السلامة، تقليل التوقف غير المخطط وإطالة عمر المعدات.</p>
-`,
-
-m2:`
-<h2>الصيانة الوقائية Preventive Maintenance</h2>
-<p>تعتمد على تنفيذ الفحص والخدمة والاستبدال وفق فترات زمنية أو ساعات تشغيل أو توصيات المصنع.</p>
-<h3>أمثلة</h3>
-<ul>
-<li>تغيير المرشحات.</li>
-<li>فحص المضخات.</li>
-<li>مراقبة المحامل.</li>
-<li>فحص التوصيلات.</li>
-<li>تحليل الزيوت.</li>
-<li>اختبار أجهزة الحماية.</li>
-</ul>
-<h3>التوثيق</h3>
-<p>يجب تسجيل ساعات التشغيل والقراءات والقطع المستبدلة ونتائج الاختبار.</p>
-`,
-
-m3:`
-<h2>الصيانة التصحيحية Corrective Maintenance</h2>
-<p>هي الأعمال التي تنفذ لإزالة عطل ظهر في المعدة وإعادتها إلى حالة تشغيل مناسبة.</p>
-<h3>مراحل العمل</h3>
-<ol>
-<li>تحديد العطل وتأثيره.</li>
-<li>تقييم المخاطر.</li>
-<li>عزل مصادر الطاقة.</li>
-<li>تحديد السبب الجذري.</li>
-<li>إصلاح الخلل أو استبدال الجزء.</li>
-<li>إجراء الاختبارات المعتمدة.</li>
-<li>توثيق العمل والنتيجة.</li>
-</ol>
-`,
-
-m4:`
-<h2>قراءة الإنذارات Alarm Monitoring</h2>
-<h3>1. أنواع الإنذارات</h3>
-<ul>
-<li>Warning: تحذير.</li>
-<li>Alarm: إنذار.</li>
-<li>Shutdown: إيقاف حماية.</li>
-<li>Trip: فصل أو إيقاف تلقائي حسب النظام.</li>
-</ul>
-<h3>2. طريقة القراءة</h3>
-<p>اقرأ اسم الإنذار وقيمته ووقت ظهوره وحالة المعدة والإنذارات السابقة واللاحقة.</p>
-<h3>3. مبدأ التشخيص</h3>
-<p>الإنذار يوضح متغيراً خرج عن حد معين، لكنه لا يحدد دائماً السبب الجذري. يجب فحص النظام المرتبط به.</p>
-`,
-
-m5:`
-<h2>تشخيص الأعطال Troubleshooting</h2>
-<h3>المنهج المنظم</h3>
-<ol>
-<li>تحديد المشكلة بدقة.</li>
-<li>جمع القراءات والبيانات.</li>
-<li>تحديد الظروف التي يظهر فيها العطل.</li>
-<li>وضع قائمة بالأسباب المحتملة.</li>
-<li>اختبار الاحتمالات بطريقة آمنة.</li>
-<li>تحديد السبب الجذري.</li>
-<li>تنفيذ الإصلاح والتحقق من النتيجة.</li>
-</ol>
-<h3>قاعدة مهمة</h3>
-<p>لا تستبدل الأجزاء عشوائياً. يجب أن يستند القرار إلى دليل فني أو نتيجة اختبار.</p>
-`,
-
-m6:`
-<h2>أجهزة القياس البحرية</h2>
-<ul>
-<li>Pressure Gauge: مقياس الضغط.</li>
-<li>Thermometer: مقياس الحرارة.</li>
-<li>Multimeter: جهاز القياس الكهربائي المتعدد.</li>
-<li>Vibration Meter: جهاز قياس الاهتزاز.</li>
-<li>Vernier Caliper: القدمة ذات الورنية.</li>
-<li>Micrometer: الميكرومتر.</li>
-<li>Dial Gauge: ساعة القياس.</li>
-</ul>
-<h3>الاستخدام الصحيح</h3>
-<p>يجب اختيار الجهاز المناسب ومدى القياس الصحيح، والتحقق من المعايرة وحالة الجهاز قبل الاعتماد على القراءة.</p>
-`,
-
-m7:`
-<h2>فحص المضخات البحرية</h2>
-<h3>الفحوصات التشغيلية</h3>
-<ul>
-<li>ضغط السحب والطرد.</li>
-<li>التدفق.</li>
-<li>الضوضاء والاهتزاز.</li>
-<li>حرارة المحامل.</li>
-<li>التسرب من الأختام.</li>
-<li>حالة المحرك والقارنة.</li>
-</ul>
-<h3>الأعطال المحتملة</h3>
-<p>Cavitation، انسداد السحب، دخول الهواء، تآكل الدفاعة، خلل المحامل أو تلف مانع التسرب.</p>
-`,
-
-m8:`
-<h2>فحص المحامل Bearings Inspection</h2>
-<p>تدعم المحامل الأعمدة الدوارة وتقلل الاحتكاك.</p>
-<h3>علامات الخلل</h3>
-<ul>
-<li>ارتفاع الحرارة.</li>
-<li>زيادة الاهتزاز.</li>
-<li>ضوضاء غير طبيعية.</li>
-<li>تلوث الزيت بجزيئات معدنية.</li>
-<li>انخفاض ضغط أو تدفق التزييت.</li>
-</ul>
-<p>يجب مقارنة النتائج بحدود المصنع وعدم تفكيك المحمل دون تصريح وعزل مناسب.</p>
-`,
-
-m9:`
-<h2>إجراءات السلامة Safety Procedures</h2>
-<h3>قبل العمل</h3>
-<ol>
-<li>تحديد المخاطر.</li>
-<li>الحصول على تصريح العمل.</li>
-<li>عزل مصادر الطاقة.</li>
-<li>تطبيق Lock Out / Tag Out.</li>
-<li>التأكد من انعدام الضغط أو الحرارة أو الجهد عند الحاجة.</li>
-<li>استخدام معدات الوقاية.</li>
-<li>تأمين منطقة العمل.</li>
-</ol>
-<h3>الأعمال الخاصة</h3>
-<p>الأماكن المغلقة والعمل الساخن والكهرباء والضغط العالي والمواد الكيميائية تحتاج إلى إجراءات وتصاريح خاصة.</p>
-`,
-
-m10:`
-<h2>التوثيق الفني وتقارير الصيانة</h2>
-<p>يساعد التوثيق على معرفة تاريخ المعدات ومتابعة الأعطال المتكررة وتقييم أداء الصيانة.</p>
-<h3>محتويات التقرير</h3>
-<ul>
-<li>اسم المعدة ورقمها.</li>
-<li>تاريخ العمل وساعات التشغيل.</li>
-<li>وصف العطل أو المهمة.</li>
-<li>القراءات قبل العمل وبعده.</li>
-<li>القطع المستبدلة.</li>
-<li>سبب العطل.</li>
-<li>نتيجة الاختبار.</li>
-<li>اسم المنفذ والمراجع وفق نظام السفينة.</li>
-</ul>
-`,
-
-a1:`
-<h2>المضخات البحرية Marine Pumps</h2>
-<h3>1. الوظيفة</h3>
-<p>تنقل المضخات السوائل من مكان إلى آخر أو ترفع ضغطها لتغذية المعدات والأنظمة.</p>
-<h3>2. الأنواع</h3>
-<ul>
-<li>Centrifugal Pump: مضخة طرد مركزي.</li>
-<li>Gear Pump: مضخة تروس.</li>
-<li>Screw Pump: مضخة لولبية.</li>
-<li>Piston Pump: مضخة مكبسية.</li>
-<li>Diaphragm Pump: مضخة غشائية.</li>
-</ul>
-<h3>3. الاختيار</h3>
-<p>يعتمد على نوع السائل والتدفق والضغط والحرارة واللزوجة وطبيعة الخدمة.</p>
-`,
-
-a2:`
-<h2>مضخات الطرد المركزي Centrifugal Pumps</h2>
-<h3>1. الأجزاء</h3>
-<ul>
-<li>Impeller: الدفاعة.</li>
-<li>Casing: جسم المضخة.</li>
-<li>Shaft: العمود.</li>
-<li>Mechanical Seal: مانع التسرب الميكانيكي.</li>
-<li>Bearings: المحامل.</li>
-</ul>
-<h3>2. مبدأ العمل</h3>
-<p>تدخل المياه إلى مركز الدفاعة، ثم تكتسب سرعة بفعل الدوران، ويحول جسم المضخة جزءاً من طاقة السرعة إلى ضغط.</p>
-<h3>3. الأعطال</h3>
-<p>عدم التحضير، التجويف، انسداد السحب، دوران عكسي، تلف الدفاعة أو مانع التسرب.</p>
-`,
-
-a3:`
-<h2>مضخات الإزاحة الموجبة Positive Displacement Pumps</h2>
-<h3>الأنواع</h3>
-<ul>
-<li>Gear Pump: مضخة تروس.</li>
-<li>Screw Pump: مضخة لولبية.</li>
-<li>Piston Pump: مضخة مكبسية.</li>
-<li>Diaphragm Pump: مضخة غشائية.</li>
-</ul>
-<h3>المبدأ</h3>
-<p>تحبس كمية من السائل داخل حجرة، ثم تنقلها من جهة السحب إلى جهة الطرد.</p>
-<h3>الحماية</h3>
-<p>تحتاج هذه المضخات إلى حماية مناسبة من ارتفاع الضغط، مثل صمام أمان وفق تصميم النظام.</p>
-`,
-
-a4:`
-<h2>ضواغط الهواء Air Compressors</h2>
-<h3>1. الوظيفة</h3>
-<p>تضغط الهواء لتوفير الطاقة الهوائية اللازمة لبدء تشغيل المحركات وتشغيل المعدات.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Air Filter: فلتر الهواء.</li>
-<li>Cylinder: الأسطوانة.</li>
-<li>Piston: المكبس في الضواغط المكبسية.</li>
-<li>Intercooler: مبرد بيني.</li>
-<li>Aftercooler: مبرد نهائي.</li>
-<li>Air Receiver: خزان الهواء.</li>
-<li>Safety Valve: صمام الأمان.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>ضغط الطرد وحرارة المراحل ومستوى الزيت والتسرب والتصريف وحالة صمام الأمان.</p>
-`,
-
-a5:`
-<h2>مجففات الهواء Air Dryers</h2>
-<h3>1. الوظيفة</h3>
-<p>تزيل الرطوبة من الهواء المضغوط لتقليل التآكل والتجمد ومشاكل الصمامات والأجهزة الهوائية.</p>
-<h3>2. الأنواع</h3>
-<ul>
-<li>Refrigerant Dryer: مجفف بالتبريد.</li>
-<li>Desiccant Dryer: مجفف بمادة مجففة.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>درجة نقطة الندى، ضغط الهواء، فرق الضغط، حالة التصريف ومؤشرات التجديد في المجففات الامتزازية.</p>
-`,
-
-a6:`
-<h2>الغلايات البحرية Marine Boilers</h2>
-<h3>1. الوظيفة</h3>
-<p>تنتج الغلاية البخار أو الماء الساخن لاستخدامه في التسخين والخدمات البحرية المختلفة.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Burner: الموقد.</li>
-<li>Furnace: غرفة الاحتراق.</li>
-<li>Water Drum: أسطوانة المياه في التصاميم التي تستخدمها.</li>
-<li>Feed Water Pump: مضخة مياه التغذية.</li>
-<li>Safety Valve: صمام الأمان.</li>
-<li>Level Controller: متحكم المستوى.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>مستوى المياه وضغط البخار وحرارة العادم وجودة مياه التغذية وعمل الحمايات.</p>
-<h3>4. السلامة</h3>
-<p>يجب عدم تجاوز ضغط التصميم أو تعطيل حمايات انخفاض مستوى المياه.</p>
-`,
-
-a7:`
-<h2>معالجة المياه Water Treatment</h2>
-<p>تهدف معالجة المياه إلى تقليل الأملاح والعسر والتآكل والترسبات حسب نوع النظام.</p>
-<h3>المكونات الممكنة</h3>
-<ul>
-<li>Filters: المرشحات.</li>
-<li>Softener: جهاز تليين المياه.</li>
-<li>Resin: الراتنج.</li>
-<li>Brine Tank: خزان المحلول الملحي.</li>
-<li>Dosing Unit: وحدة الجرعات الكيميائية.</li>
-</ul>
-<h3>المراقبة</h3>
-<p>العسر والملوحة ودرجة الحموضة والتوصيلية ونتائج التحليل وفق نوع المعالجة.</p>
-`,
-
-a8:`
-<h2>محطات إنتاج المياه العذبة Fresh Water Generator</h2>
-<h3>1. الوظيفة</h3>
-<p>تنتج المياه العذبة من مياه البحر باستخدام التبخير والتكثيف أو تقنية الأغشية وفق تصميم السفينة.</p>
-<h3>2. المكونات في المحطات التبخيرية</h3>
-<ul>
-<li>Evaporator: المبخر.</li>
-<li>Condenser: المكثف.</li>
-<li>Vacuum Ejector: قاذف التفريغ.</li>
-<li>Brine Ejector: قاذف الرجيع الملحي.</li>
-<li>Salinometer: مقياس الملوحة.</li>
-<li>Distillate Pump: مضخة المياه المنتجة.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>التفريغ والحرارة والملوحة ومعدل الإنتاج والتسربات.</p>
-`,
-
-a9:`
-<h2>أنظمة الصرف البحري Sewage Systems</h2>
-<p>تجمع أنظمة الصرف المياه المستعملة وتعالجها أو تخزنها وفق متطلبات السفينة واللوائح البحرية.</p>
-<h3>المكونات</h3>
-<ul>
-<li>Sewage Tank: خزان الصرف.</li>
-<li>Sewage Treatment Plant: محطة المعالجة.</li>
-<li>Transfer Pump: مضخة النقل.</li>
-<li>Discharge Arrangement: نظام التصريف.</li>
-</ul>
-<h3>المراقبة</h3>
-<p>المستوى والروائح والتدفق وحالة المضخات والإنذارات ونتائج المعالجة.</p>
-<div class="note">يجب الالتزام بمتطلبات MARPOL وإجراءات السفينة قبل أي تصريف.</div>
-`,
-
-a10:`
-<h2>الفاصل الزيتي Oily Water Separator</h2>
-<h3>1. الوظيفة</h3>
-<p>يعالج المياه الزيتية الناتجة عن بعض عمليات السفينة بهدف فصل الزيت عن الماء قبل التصريف المسموح به.</p>
-<h3>2. المكونات</h3>
-<ul>
-<li>Separator: وحدة الفصل.</li>
-<li>Oil Content Monitor: جهاز قياس محتوى الزيت.</li>
-<li>Alarm: الإنذار.</li>
-<li>Automatic Stop Valve: صمام الإيقاف الآلي.</li>
-<li>Sludge Arrangement: نظام تجميع الزيت المفصول.</li>
-</ul>
-<h3>3. المراقبة</h3>
-<p>قراءة محتوى الزيت وحالة الجهاز والإنذارات وسجل التشغيل.</p>
-<div class="note">يجب الالتزام الصارم بمتطلبات MARPOL وإجراءات منع التلوث. يمنع تجاوز جهاز المراقبة أو التحايل على نظام الحماية.</div>
-`,
-
-r1:`
-<h2>مقدمة عن التبريد Refrigeration</h2>
-<p>التبريد هو نقل الحرارة من حيز منخفض الحرارة إلى وسط أعلى حرارة باستخدام دورة تبريد ووسيط تبريد مناسب.</p>
-<h3>المكونات الرئيسية</h3>
-<ol>
-<li>Compressor: الضاغط.</li>
-<li>Condenser: المكثف.</li>
-<li>Expansion Valve: صمام التمدد.</li>
-<li>Evaporator: المبخر.</li>
-<li>Refrigerant: وسيط التبريد.</li>
-</ol>
-<h3>مراحل الدورة</h3>
-<p>ضغط البخار، طرد الحرارة والتكثيف، خفض الضغط، ثم امتصاص الحرارة والتبخر.</p>
-`,
-
-r2:`
-<h2>الضاغط Compressor</h2>
-<h3>الوظيفة</h3>
-<p>يسحب بخار وسيط التبريد من المبخر ويرفع ضغطه ودرجة حرارته لتمكين طرد الحرارة في المكثف.</p>
-<h3>الأنواع</h3>
-<ul>
-<li>Reciprocating: ترددي.</li>
-<li>Scroll: حلزوني.</li>
-<li>Screw: لولبي.</li>
-</ul>
-<h3>المراقبة</h3>
-<p>ضغط السحب والطرد وحرارة الطرد ومستوى الزيت والتيار والاهتزاز.</p>
-<h3>الأعطال</h3>
-<p>ارتفاع ضغط الطرد، انخفاض ضغط السحب، نقص التبريد، ضعف التزييت أو ارتفاع حرارة الضاغط.</p>
-`,
-
-r3:`
-<h2>المكثف Condenser</h2>
-<p>يستقبل المكثف بخار وسيط التبريد الساخن من الضاغط، ويطرد الحرارة إلى مياه البحر أو الهواء حتى يتكثف الوسيط.</p>
-<h3>الأنواع</h3>
-<ul>
-<li>Water Cooled Condenser: مكثف مبرد بالماء.</li>
-<li>Air Cooled Condenser: مكثف مبرد بالهواء.</li>
-</ul>
-<h3>المراقبة</h3>
-<p>ضغط التكثيف ودرجة حرارة وسيط التبريد ومياه الدخول والخروج والتدفق وفرق الحرارة.</p>
-<h3>الأعطال</h3>
-<p>اتساخ السطح، ضعف تدفق مياه البحر، وجود غازات غير قابلة للتكثف أو زيادة الحمل الحراري.</p>
-`,
-
-r4:`
-<h2>صمام التمدد Expansion Valve</h2>
-<h3>الوظيفة</h3>
-<p>يخفض ضغط وسيط التبريد وينظم تدفقه إلى المبخر.</p>
-<h3>الأنواع</h3>
-<ul>
-<li>Thermostatic Expansion Valve: صمام تمدد حراري.</li>
-<li>Electronic Expansion Valve: صمام تمدد إلكتروني.</li>
-<li>Capillary Tube: أنبوب شعري في بعض الأنظمة الصغيرة.</li>
-</ul>
-<h3>الأعطال</h3>
-<p>انسداد، تغذية زائدة، تغذية ناقصة، خلل حساس أو ضبط غير مناسب.</p>
-`,
-
-r5:`
-<h2>المبخر Evaporator</h2>
-<p>يمتص المبخر الحرارة من الهواء أو الماء المراد تبريده، فيتبخر وسيط التبريد داخله.</p>
-<h3>المكونات</h3>
-<p>ملفات التبريد أو الصفائح، مدخل وسيط التبريد، مخرج البخار، ومجاري الهواء أو الماء.</p>
-<h3>المراقبة</h3>
-<p>درجة حرارة الدخول والخروج، ضغط التبخر، حالة التجميد وتدفق الهواء أو الماء.</p>
-<h3>الأعطال</h3>
-<p>تراكم الثلج، اتساخ السطح، ضعف تدفق الهواء، أو نقص وسيط التبريد.</p>
-`,
-
-r6:`
-<h2>وسائط التبريد Refrigerants</h2>
-<p>وسيط التبريد هو المادة التي تمتص الحرارة وتطردها خلال دورة التبريد.</p>
-<h3>الخصائص</h3>
-<ul>
-<li>ضغط التشغيل.</li>
-<li>درجة الغليان.</li>
-<li>القدرة على نقل الحرارة.</li>
-<li>التوافق مع مواد النظام والزيت.</li>
-<li>التأثير البيئي ومتطلبات السلامة.</li>
-</ul>
-<h3>السلامة</h3>
-<p>قد تسبب بعض وسائط التبريد الاختناق أو الحروق الباردة أو مخاطر أخرى. يجب استخدام معدات الوقاية وأجهزة الكشف وإجراءات المصنع.</p>
-`,
-
-r7:`
-<h2>التبريد بمياه البحر Sea Water Cooling</h2>
-<p>تستخدم مياه البحر في بعض الأنظمة لطرد الحرارة من المكثف أو المبادلات الحرارية.</p>
-<h3>المكونات</h3>
-<ul>
-<li>Sea Water Pump: مضخة مياه البحر.</li>
-<li>Strainer: مصفاة.</li>
-<li>Condenser: المكثف.</li>
-<li>Cooling Pipes: الأنابيب.</li>
-<li>Outlet Valve: صمام الخروج.</li>
-</ul>
-<h3>الأعطال</h3>
-<p>انسداد المصفاة، ضعف المضخة، تراكم الترسبات، التآكل أو ضعف التدفق.</p>
-`,
-
-r8:`
-<h2>التحكم الكهربائي في التبريد</h2>
-<h3>المكونات</h3>
-<ul>
-<li>Thermostat: منظم الحرارة.</li>
-<li>Pressure Switch: مفتاح الضغط.</li>
-<li>Contactor: الكونتاكتور.</li>
-<li>Overload Relay: مرحل زيادة الحمل.</li>
-<li>Solenoid Valve: صمام كهربائي.</li>
-</ul>
-<h3>الوظيفة</h3>
-<p>تتحكم الدائرة في تشغيل الضاغط والمراوح والصمامات وتوقفها عند تحقق شروط التشغيل أو الحماية.</p>
-<h3>الأعطال</h3>
-<p>فشل حساس الحرارة، خلل مفتاح الضغط، احتراق ملف الكونتاكتور أو انقطاع التغذية.</p>
-`,
-
-r9:`
-<h2>قراءات الضغط والحرارة في التبريد</h2>
-<h3>القراءات المهمة</h3>
-<ul>
-<li>Suction Pressure: ضغط السحب.</li>
-<li>Discharge Pressure: ضغط الطرد.</li>
-<li>Evaporating Temperature: حرارة التبخر.</li>
-<li>Condensing Temperature: حرارة التكثيف.</li>
-<li>Superheat: فرط التسخين.</li>
-<li>Subcooling: التبريد دون التشبع.</li>
-</ul>
-<h3>التحليل</h3>
-<p>يجب تحليل الضغط والحرارة معاً ومعرفة نوع وسيط التبريد وحمل النظام وتدفق مياه البحر أو الهواء.</p>
-<div class="note">لا تشخص نقص الشحنة أو زيادة الشحنة من قراءة ضغط واحدة فقط.</div>
-`,
-
-r10:`
-<h2>أعطال أنظمة التبريد</h2>
-<h3>1. ضعف التبريد</h3>
-<p>قد ينتج عن اتساخ المكثف أو المبخر، ضعف تدفق الهواء أو الماء، خلل صمام التمدد أو مشكلة في شحنة وسيط التبريد.</p>
-<h3>2. ارتفاع ضغط الطرد</h3>
-<p>قد ينتج عن ضعف التبريد في المكثف أو وجود غازات غير قابلة للتكثف أو ظروف تشغيل غير مناسبة.</p>
-<h3>3. انخفاض ضغط السحب</h3>
-<p>قد ينتج عن نقص التغذية إلى المبخر أو انسداد أو انخفاض الحمل أو نقص وسيط التبريد.</p>
-<h3>4. منهج التشخيص</h3>
-<ol>
-<li>سجل درجات الحرارة والضغوط.</li>
-<li>افحص تدفق مياه البحر أو الهواء.</li>
-<li>راجع حالة المرشحات والمبادلات.</li>
-<li>افحص التحكم والحمايات.</li>
-<li>اتبع دليل المصنع.</li>
-</ol>
-<div class="note">لا تفتح دائرة وسيط التبريد أو تطلق الغاز إلى الجو. استخدم إجراءات الاسترجاع والصيانة المعتمدة.</div>
-`
-
-};
-
-/* =====================================================
-   أدوات إنشاء محتوى الدروس
-===================================================== */
-
-function genericLesson(title,description,department){
-
-return `
-<h2>${title}</h2>
-
-<h3>1. التعريف والوظيفة</h3>
-<p>${description}</p>
-<p>تعد هذه المعدة أو المنظومة جزءاً من أنظمة التشغيل البحري، وتعمل بالتكامل مع بقية المعدات لضمان استمرار عمل السفينة بصورة آمنة وموثوقة.</p>
-
-<h3>2. المكونات الرئيسية</h3>
-<ul>
-<li>جسم المعدة أو الوحدة الرئيسية (Main Body).</li>
-<li>خطوط الدخول والخروج (Inlet & Outlet Lines).</li>
-<li>صمامات العزل والتحكم (Isolation & Control Valves).</li>
-<li>أجهزة القياس والمراقبة (Measuring Instruments).</li>
-<li>الحساسات ووحدات التحكم عند وجودها (Sensors & Controllers).</li>
-<li>وسائل الحماية والتشغيل (Safety Devices).</li>
-</ul>
-
-<h3>3. مبدأ العمل</h3>
-<p>تستقبل المنظومة المادة أو الطاقة من مصدرها، ثم تعالجها أو تنقلها أو تتحكم بها وفق مبدأ تصميم المعدة. بعد ذلك تخرج النتيجة إلى النظام المرتبط بها.</p>
-
-<h3>4. مسار التشغيل والتوصيلات</h3>
-<ol>
-<li>تحديد مصدر التغذية أو السائل أو الهواء.</li>
-<li>مرور التدفق عبر خط الدخول.</li>
-<li>مروره عبر الوحدة الرئيسية أو عنصر المعالجة.</li>
-<li>مراقبة الضغط والحرارة والتدفق.</li>
-<li>خروج التدفق إلى المعدة أو النظام المستفيد.</li>
-</ol>
-
-<h3>5. المراقبة التشغيلية</h3>
-<ul>
-<li>ضغط الدخول والخروج.</li>
-<li>درجة الحرارة.</li>
-<li>معدل التدفق.</li>
-<li>الضوضاء والاهتزاز.</li>
-<li>التسربات.</li>
-<li>الإنذارات وحالة أجهزة الحماية.</li>
-</ul>
-
-<h3>6. الأعطال المحتملة</h3>
-<ul>
-<li>انخفاض التدفق أو الضغط.</li>
-<li>انسداد المرشح أو خط الأنابيب.</li>
-<li>تسرب من الوصلات أو الأختام.</li>
-<li>خلل في الحساسات أو التحكم.</li>
-<li>ارتفاع الحرارة أو الاهتزاز.</li>
-</ul>
-
-<h3>7. منهج التشخيص</h3>
-<ol>
-<li>تسجيل الإنذار وظروف ظهوره.</li>
-<li>مقارنة القراءات بالقيم الطبيعية للمعدة.</li>
-<li>فحص مصدر التغذية وخطوط الدخول.</li>
-<li>فحص المرشحات والصمامات من نقاط آمنة.</li>
-<li>مراجعة الحساسات وسجل الأعطال.</li>
-<li>الرجوع إلى دليل المصنع قبل اتخاذ إجراء إصلاحي.</li>
-</ol>
-
-<h3>8. الصيانة</h3>
-<p>تشمل الفحص الدوري والتنظيف واستبدال العناصر المستهلكة وفحص الأختام والتوصيلات ومعايرة أجهزة القياس وفق جدول المصنع.</p>
-
-<h3>9. السلامة</h3>
-<p>قبل أي عمل يجب تقييم المخاطر والحصول على التصريح المناسب وعزل مصادر الطاقة والضغط والحرارة وتطبيق إجراءات القفل ووضع العلامات واستخدام معدات الوقاية.</p>
-
-<h3>10. أسئلة المراجعة</h3>
-<ol>
-<li>ما الوظيفة الأساسية لهذه المنظومة؟</li>
-<li>ما المكونات الرئيسية؟</li>
-<li>كيف يسير التدفق داخل النظام؟</li>
-<li>ما أهم القراءات التشغيلية؟</li>
-<li>ما أسباب انخفاض الأداء؟</li>
-<li>ما إجراءات السلامة قبل الصيانة؟</li>
-</ol>
-
-<div class="note">هذا شرح تعليمي تأسيسي. يجب استكمال تفاصيل القيم وحدود التشغيل والخلوصات وفترات الصيانة من دليل المعدة ورقم الطراز الموجود على السفينة.</div>
-`;
+function makeLessonContent(department, title, index){
+ const special = lessonDetails[title] || {};
+ const definition = special.definition ||
+  fuelDefinitions[title] ||
+  "يتناول هذا الدرس "+title+" ضمن منظومة "+department.title+
+  "، مع شرح الوظيفة ومبدأ العمل والمكونات والتشغيل والمراقبة والصيانة.";
+
+ const principle = special.principle ||
+  "يعتمد هذا الجزء على مبدأ هندسي محدد ضمن النظام. يجب فهم علاقته بالمعدات الأخرى ومسار الطاقة أو السائل أو الهواء، ثم متابعة عمله وفق تعليمات المصنع.";
+
+ const components = special.components || [
+  "الجسم أو الوحدة الرئيسية",
+  "خطوط الدخول والخروج والتوصيلات",
+  "الصمامات وأجهزة التحكم",
+  "الحساسات وأجهزة القياس عند وجودها",
+  "وسائل الحماية والإنذار"
+ ];
+
+ const checks = special.checks || [
+  "حالة التشغيل والقراءات الطبيعية وفق دليل المصنع",
+  "وجود تسرب أو اهتزاز أو ضوضاء غير طبيعية",
+  "حالة الفلاتر والتوصيلات والصمامات",
+  "الإنذارات المسجلة في لوحة التحكم",
+  "مقارنة النتائج بسجل التشغيل السابق"
+ ];
+
+ return `
+ <div class="lesson-content">
+  <h3>1. التعريف بالدرس</h3>
+  <p>${definition}</p>
+
+  <h3>2. مبدأ العمل</h3>
+  <p>${principle}</p>
+
+  <h3>3. المكونات الرئيسية ووظائفها</h3>
+  <ul>
+   ${components.map(x=>`<li>${x}</li>`).join("")}
+  </ul>
+
+  <h3>4. مسار العمل والتوصيلات</h3>
+  <p>
+   ابدأ بتحديد نقطة دخول الوسط أو الطاقة إلى الوحدة، ثم تتبع مساره
+   عبر المكونات والصمامات وأجهزة التحكم حتى نقطة الخروج أو الاستخدام.
+   يجب مراجعة مخطط الأنابيب والمخطط الوظيفي الخاص بطراز المعدة.
+  </p>
+
+  <h3>5. التشغيل والمراقبة</h3>
+  <ul>
+   <li>التأكد من جاهزية المعدة والأنظمة المرتبطة بها.</li>
+   <li>مراجعة الصمامات وخطوط الدخول والخروج حسب إجراءات السفينة.</li>
+   <li>متابعة القراءات أثناء التشغيل وملاحظة أي تغير غير طبيعي.</li>
+   <li>تسجيل القراءات والإنذارات في سجل غرفة المحركات.</li>
+  </ul>
+
+  <h3>6. القراءات والمؤشرات المهمة</h3>
+  <ul>
+   ${checks.map(x=>`<li>${x}</li>`).join("")}
+  </ul>
+
+  <h3>7. الأعطال وتحليل الأسباب</h3>
+  <ul>
+   <li>ضعف الأداء: افحص ظروف التشغيل والتغذية والانسداد المحتمل.</li>
+   <li>ارتفاع أو انخفاض القراءة: تحقق من أجهزة القياس والحساسات وظروف النظام.</li>
+   <li>التسرب: حدد مصدره واتبع إجراءات العزل والإبلاغ المعتمدة.</li>
+   <li>الإنذار المتكرر: راجع سجل الإنذارات والسبب الفعلي قبل إعادة الضبط.</li>
+  </ul>
+
+  <h3>8. الصيانة الدورية</h3>
+  <ul>
+   <li>تنفيذ الفحوصات حسب جدول الصيانة وتعليمات المصنع.</li>
+   <li>فحص حالة المكونات والتوصيلات وأجهزة القياس.</li>
+   <li>تسجيل الأعمال والقطع المستبدلة والنتائج.</li>
+   <li>عدم تغيير إعدادات الحماية دون تصريح وموافقة المسؤول المختص.</li>
+  </ul>
+
+  <h3>9. السلامة</h3>
+  <div class="notice">
+   لا تبدأ أعمال الصيانة قبل تطبيق العزل والقفل ووضع بطاقة التحذير
+   LOTO، والحصول على تصريح العمل عند الحاجة، واتباع تعليمات المصنع
+   وإجراءات السفينة.
+   <br><br>
+   في أنظمة الوقود عالي الضغط، يمنع البحث عن التسرب باليد.
+   قد يسبب الوقود المحقون تحت الجلد إصابة خطيرة تستدعي علاجاً طبياً
+   طارئاً. يجب عزل الضغط بالطريقة المعتمدة قبل أي تدخل.
+  </div>
+
+  <h3>10. التطبيق العملي</h3>
+  <p>
+   حدد المعدة على السفينة، واقرأ لوحة بياناتها، ثم ابحث عن موقعها
+   في مخطط النظام. سجل وظيفة كل وصلة وصمام ومؤشر، وقارن قراءات
+   التشغيل بدليل المصنع وسجل المعدة.
+  </p>
+
+  <h3>11. أسئلة المراجعة</h3>
+  <div class="question">1. ما الوظيفة الأساسية لهذا الجزء من النظام؟</div>
+  <div class="question">2. ما المكونات الرئيسية وما وظيفة كل مكون؟</div>
+  <div class="question">3. ما القراءات التي يجب مراقبتها أثناء التشغيل؟</div>
+  <div class="question">4. ما الأسباب المحتملة لضعف الأداء؟</div>
+  <div class="question">5. ما احتياطات السلامة قبل إجراء الصيانة؟</div>
+
+  <div class="notice">
+   ملاحظة فنية: لا توجد قيمة ضغط أو حرارة أو خلوص أو فترة صيانة
+   واحدة تصلح لجميع المحركات. تؤخذ القيم من دليل المصنع والطراز
+   وإجراءات السفينة المعتمدة.
+  </div>
+ </div>`;
 }
 
-/* =====================================================
-   إدارة التنقل والصفحات
-===================================================== */
+const cards = document.getElementById("departmentCards");
+const lessonArea = document.getElementById("lessonArea");
+const lessonView = document.getElementById("lessonView");
+const departmentSection = document.getElementById("departments");
 
-let currentDepartment="main";
-let currentLessonType="department";
-let currentLessonItems=[];
+function renderDepartments(filter=""){
+ cards.innerHTML="";
+ const term=filter.trim().toLowerCase();
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);
- if(page)page.classList.add("active");
- window.scrollTo(0,0);
-}
+ departments.forEach(dep=>{
+  const matchingLessons=dep.lessons.filter(x=>x.toLowerCase().includes(term));
+  const matchesDepartment=dep.title.toLowerCase().includes(term) ||
+   dep.desc.toLowerCase().includes(term);
 
-function makeCards(target){
- const container=document.getElementById(target);
- container.innerHTML="";
- departments.forEach(d=>{
-  const card=document.createElement("div");
+  if(term && !matchesDepartment && matchingLessons.length===0) return;
+
+  const shownLessons=term && !matchesDepartment ? matchingLessons.length : dep.lessons.length;
+
+  const card=document.createElement("button");
   card.className="card";
+  card.style.textAlign="right";
+  card.style.color="inherit";
+  card.style.cursor="pointer";
   card.innerHTML=`
-   <h3>${d.title}</h3>
-   <p>${d.english}</p>
-   <p>${d.description}</p>
-   <p style="color:var(--gold);margin-top:10px">${d.lessons.length} درساً</p>
+   <h3>${dep.title}</h3>
+   <p>${dep.desc}</p>
+   <span class="small">${shownLessons} درساً — اضغط لفتح القسم ←</span>
   `;
-  card.onclick=()=>openDepartment(d.id);
-  container.appendChild(card);
+  card.addEventListener("click",()=>openDepartment(dep.id,term));
+  cards.appendChild(card);
  });
 }
 
-function openDepartment(id){
- const d=departments.find(item=>item.id===id);
- if(!d)return;
+function openDepartment(id,filter=""){
+ const dep=departments.find(x=>x.id===id);
+ if(!dep)return;
 
- currentDepartment=id;
- currentLessonType="department";
- currentLessonItems=d.lessons;
+ const lessons=dep.lessons
+  .map((name,index)=>({name,index}))
+  .filter(item=>!filter || item.name.toLowerCase().includes(filter.toLowerCase()) ||
+    dep.title.toLowerCase().includes(filter.toLowerCase()));
 
- document.getElementById("departmentTitle").textContent=d.title+" | "+d.english;
- document.getElementById("departmentDescription").textContent=d.description;
- document.getElementById("lessonSearch").value="";
+ lessonArea.innerHTML=`
+  <h2 class="section-title">${dep.title}</h2>
+  <p class="section-subtitle">${dep.desc}</p>
+  <div class="cards" id="lessonCards"></div>
+ `;
+ const list=document.getElementById("lessonCards");
 
- renderDepartmentLessons(d.lessons);
- showPage("departmentPage");
-}
-
-function renderDepartmentLessons(items){
- const list=document.getElementById("lessonList");
- list.innerHTML="";
-
- items.forEach((lesson,index)=>{
-  const button=document.createElement("button");
-  button.className="lesson-item";
-  button.innerHTML=`
-   <strong>
-    <span class="lesson-number">${String(index+1).padStart(2,"0")}.</span>
-    ${lesson[1]}
-   </strong>
-   <small>${lesson[2] || "درس تعليمي مستقل ضمن هذا القسم."}</small>
+ lessons.forEach(item=>{
+  const card=document.createElement("button");
+  card.className="card";
+  card.style.textAlign="right";
+  card.style.color="inherit";
+  card.innerHTML=`
+   <h3>${String(item.index+1).padStart(2,"0")} — ${item.name}</h3>
+   <p>تعريف الدرس ومبدأ العمل والمكونات والتشغيل والأعطال والصيانة والسلامة.</p>
+   <span class="small">فتح الدرس ←</span>
   `;
-
-  if(currentDepartment==="main" && lesson[0]==="fuel"){
-   button.onclick=()=>openFuelLessons();
-  }else{
-   button.onclick=()=>openLesson(lesson[0],lesson[1],lesson[2]||"");
-  }
-
-  list.appendChild(button);
+  card.addEventListener("click",()=>openLesson(id,item.index));
+  list.appendChild(card);
  });
+
+ departmentSection.style.display="none";
+ lessonView.style.display="block";
+ lessonView.scrollIntoView({behavior:"smooth"});
 }
 
-function filterLessons(){
- const q=document.getElementById("lessonSearch").value.trim().toLowerCase();
- const filtered=currentLessonItems.filter(x=>
-  x[1].toLowerCase().includes(q) || x[2].toLowerCase().includes(q)
- );
- renderDepartmentLessons(filtered);
-}
+function openLesson(id,index){
+ const dep=departments.find(x=>x.id===id);
+ if(!dep)return;
 
-/* =====================================================
-   دروس الوقود
-===================================================== */
-
-function openFuelLessons(){
- currentLessonType="fuel";
- document.getElementById("fuelSearch").value="";
- renderFuelLessons(fuelLessons);
- showPage("fuelLessonsPage");
-}
-
-function renderFuelLessons(items){
- const list=document.getElementById("fuelLessonList");
- list.innerHTML="";
-
- items.forEach((lesson,index)=>{
-  const originalIndex=fuelLessons.findIndex(x=>x.id===lesson.id);
-  const button=document.createElement("button");
-  button.className="lesson-item";
-  button.innerHTML=`
-   <strong>
-    <span class="lesson-number">${String(originalIndex+1).padStart(2,"0")}.</span>
-    ${lesson.title}
-   </strong>
-   <small>${lesson.description}</small>
-  `;
-  button.onclick=()=>openFuelLesson(lesson.id);
-  list.appendChild(button);
- });
-}
-
-function filterFuelLessons(){
- const q=document.getElementById("fuelSearch").value.trim().toLowerCase();
- const filtered=fuelLessons.filter(x=>
-  x.title.toLowerCase().includes(q) || x.description.toLowerCase().includes(q)
- );
- renderFuelLessons(filtered);
-}
-
-function openFuelLesson(id){
- const lesson=fuelLessons.find(item=>item.id===id);
- if(!lesson)return;
-
- currentLessonType="fuel";
-
- const number=Number(id.replace("f",""));
- document.getElementById("lessonTitle").textContent=lesson.title;
- document.getElementById("lessonDescription").textContent=lesson.description;
-
- document.getElementById("lessonContent").innerHTML=`
-  <div class="lesson-meta">كتاب نظام الوقود البحري | الدرس ${number} من 21</div>
-  ${fuelContent[id] || ""}
-  <div class="note">
-   هذا الدرس جزء من كتاب نظام الوقود البحري.
-   تعتمد قيم الضغط والحرارة واللزوجة وحدود الصيانة على دليل المصنع وطراز المحرك.
+ const title=dep.lessons[index];
+ lessonArea.innerHTML=`
+  <button class="back-btn" onclick="openDepartment('${id}')">← العودة إلى دروس القسم</button>
+  <div class="lesson-box">
+   <div class="eyebrow">${dep.title}</div>
+   <h2>${title}</h2>
+   <p style="color:var(--muted)">الدرس ${index+1} من ${dep.lessons.length}</p>
+   ${makeLessonContent(dep,title,index)}
+   <div class="toolbar">
+    <button onclick="previousLesson('${id}',${index})">الدرس السابق</button>
+    <button onclick="nextLesson('${id}',${index})">الدرس التالي</button>
+   </div>
   </div>
  `;
-
- showPage("lessonPage");
+ lessonView.scrollIntoView({behavior:"smooth"});
 }
 
-/* =====================================================
-   فتح الدروس العامة
-===================================================== */
-
-function openLesson(id,title,description){
- currentLessonType="department";
-
- document.getElementById("lessonTitle").textContent=title;
- document.getElementById("lessonDescription").textContent=
- description || "درس تعليمي ضمن برنامج الهندسة البحرية.";
-
- let content=lessonData[id];
-
- if(!content){
-  content=genericLesson(title,description,currentDepartment);
- }
-
- document.getElementById("lessonContent").innerHTML=`
-  <div class="lesson-meta">القسم: ${departments.find(d=>d.id===currentDepartment)?.title || ""}</div>
-  ${content}
- `;
-
- showPage("lessonPage");
+function previousLesson(id,index){
+ if(index>0)openLesson(id,index-1);
+}
+function nextLesson(id,index){
+ const dep=departments.find(x=>x.id===id);
+ if(dep && index<dep.lessons.length-1)openLesson(id,index+1);
 }
 
-/* =====================================================
-   زر العودة
-===================================================== */
-
-function backToDepartment(){
- if(currentLessonType==="fuel"){
-  showPage("fuelLessonsPage");
- }else{
-  openDepartment(currentDepartment);
- }
+function showDepartments(){
+ lessonView.style.display="none";
+ departmentSection.style.display="block";
+ departmentSection.scrollIntoView({behavior:"smooth"});
 }
 
-/* =====================================================
-   تشغيل الموقع
-===================================================== */
+document.getElementById("searchInput").addEventListener("input",e=>{
+ renderDepartments(e.target.value);
+});
 
-makeCards("homeCards");
-makeCards("departmentCards");
-
+renderDepartments();
 </script>
+
 </body>
 </html>
