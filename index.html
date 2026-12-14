@@ -8,7 +8,7 @@
 <title>ZAKARIA SHIKH HOSIN | Marine Engineering</title>
 
 <style>
-:root {
+:root{
  --navy:#06172d;
  --blue:#0c2948;
  --blue2:#123b60;
@@ -75,7 +75,6 @@ nav button:hover,.btn:hover{
  color:#06172d;
 }
 
-/* صورة الغلاف الأصلية التي حددها زكريا */
 .hero{
  width:100%;
  height:330px;
@@ -160,24 +159,49 @@ main{
  padding-bottom:10px;
 }
 
-.lesson-list{display:grid;gap:12px}
+.lesson-list{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:12px;
+}
 
 .lesson-item{
  display:block;
  width:100%;
  text-align:right;
- padding:15px;
- background:#102d4b;
+ padding:16px;
+ background:linear-gradient(145deg,#102d4b,#091d34);
  color:#fff;
  border:1px solid #80652f;
- border-radius:8px;
+ border-radius:9px;
  cursor:pointer;
  font-size:16px;
+ transition:.2s;
 }
 
 .lesson-item:hover{
  background:#17436a;
+ border-color:var(--gold);
+}
+
+.lesson-item strong{
+ display:block;
  color:var(--gold);
+ font-size:17px;
+ margin-bottom:5px;
+}
+
+.lesson-item small{
+ display:block;
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+}
+
+.lesson-number{
+ color:var(--gold);
+ font-weight:bold;
+ margin-left:5px;
 }
 
 .content-box{
@@ -246,6 +270,7 @@ a{color:var(--gold)}
  .hero-text h2{font-size:22px}
  main{padding:18px 12px 35px}
  .content-box{padding:15px}
+ .lesson-item{padding:13px}
 }
 </style>
 </head>
@@ -292,16 +317,49 @@ a{color:var(--gold)}
   <button class="btn back" onclick="showPage('departments')">العودة إلى الأقسام</button>
   <h2 class="page-heading" id="departmentTitle"></h2>
   <p id="departmentDescription"></p>
-  <h3 class="section-title">الدروس التعليمية</h3>
+  <h3 class="section-title">الدروس والأنظمة التعليمية</h3>
   <div id="lessonList" class="lesson-list"></div>
  </main>
 </section>
 
+<!-- صفحة دروس نظام الوقود المستقلة -->
+<section id="fuelLessonsPage" class="page">
+ <main>
+  <button class="btn back" onclick="openDepartment('main')">العودة إلى المحرك الرئيسي</button>
+
+  <h2 class="page-heading">نظام الوقود البحري | Fuel Oil System</h2>
+
+  <div class="content-box">
+   <h3>تعريف النظام</h3>
+   <p>
+    نظام الوقود البحري هو مجموعة من الخزانات والمضخات وأجهزة المعالجة
+    والتسخين والترشيح ومعدات الحقن، ويعمل على تجهيز الوقود ونقله
+    إلى المحرك بالخصائص والظروف المناسبة للتشغيل.
+   </p>
+  </div>
+
+  <h3 class="section-title">فهرس الدروس التعليمية</h3>
+  <p style="color:var(--muted);text-align:center">
+   اختر أي درس لفتح صفحته المستقلة وقراءة محتواه.
+  </p>
+
+  <div id="fuelLessonList" class="lesson-list"></div>
+ </main>
+</section>
+
+<!-- صفحة الدرس المستقل -->
 <section id="lessonPage" class="page">
  <main>
   <button class="btn back" onclick="backToDepartment()">العودة إلى الدروس</button>
+
   <h2 class="page-heading" id="lessonTitle"></h2>
-  <div id="lessonContent" class="content-box lesson-content"></div>
+
+  <div class="content-box">
+   <h3>تعريف الدرس</h3>
+   <p id="lessonDescription"></p>
+
+   <div id="lessonContent" class="lesson-content"></div>
+  </div>
  </main>
 </section>
 
@@ -366,14 +424,14 @@ const departments=[
   english:"Main Engine",
   description:"دراسة المحركات الرئيسية للسفن وأجزائها وأنظمة تشغيلها وصيانتها.",
   lessons:[
-   ["intro","مقدمة عن المحرك الرئيسي"],
-   ["parts","الأجزاء الرئيسية للمحرك"],
-   ["cycle","دورة عمل المحرك ثنائي الأشواط"],
-   ["fuel","نظام الوقود والحقن"],
-   ["lube","نظام زيت التزييت"],
-   ["cooling","نظام التبريد"],
-   ["air","نظام الهواء والعادم"],
-   ["faults","الأعطال والفحص"]
+   ["intro","مقدمة عن المحرك الرئيسي","التعرف على وظيفة المحرك الرئيسي وأنواعه ومبادئ تشغيله."],
+   ["parts","الأجزاء الرئيسية للمحرك","دراسة الأجزاء الميكانيكية ووظيفة كل جزء."],
+   ["cycle","دورة عمل المحرك ثنائي الأشواط","شرح مراحل التشغيل والانضغاط والاحتراق والعادم والمسح."],
+   ["fuel","نظام الوقود والحقن","دراسة جميع مراحل تجهيز الوقود ومعالجته ونقله وحقنه في المحرك."],
+   ["lube","نظام زيت التزييت","التعرف على دورة الزيت ومضخاته ومرشحاته ومبرداته."],
+   ["cooling","نظام التبريد","دراسة دوائر مياه التبريد ومكوناتها ووظائفها."],
+   ["air","نظام الهواء والعادم","شرح نظام هواء الشحن والشاحن التوربيني والعادم."],
+   ["faults","الأعطال والفحص","التعرف على طرق الفحص وتشخيص الأعطال وقراءة الإنذارات."]
   ]
  },
  {
@@ -382,11 +440,11 @@ const departments=[
   english:"Diesel Generators",
   description:"المولدات البحرية وأنظمة التبريد والتزييت والتحكم.",
   lessons:[
-   ["g1","مقدمة عن مولدات الديزل"],
-   ["g2","الأجزاء الميكانيكية"],
-   ["g3","نظام التبريد"],
-   ["g4","نظام الوقود"],
-   ["g5","أعطال المولد"]
+   ["g1","مقدمة عن مولدات الديزل","مبدأ عمل المولدات البحرية ومكوناتها."],
+   ["g2","الأجزاء الميكانيكية","التعرف على الأجزاء الداخلية للمحرك المساعد."],
+   ["g3","نظام التبريد","شرح دورة التبريد ومكوناتها."],
+   ["g4","نظام الوقود","دراسة تجهيز الوقود وحقنه في المولد."],
+   ["g5","أعطال المولد","طرق تشخيص الأعطال ومتابعة التشغيل."]
   ]
  },
  {
@@ -395,11 +453,11 @@ const departments=[
   english:"Electronic Injection",
   description:"أنظمة الحقن الإلكتروني والتحكم في توقيت وكمية الوقود.",
   lessons:[
-   ["e1","مقدمة عن الحقن الإلكتروني"],
-   ["e2","وحدة التحكم ECU"],
-   ["e3","نظام Common Rail"],
-   ["e4","نظام HPS"],
-   ["e5","أنظمة ELFI و HCU"]
+   ["e1","مقدمة عن الحقن الإلكتروني","مبادئ التحكم الإلكتروني في عملية الحقن."],
+   ["e2","وحدة التحكم ECU","وظيفة وحدة التحكم وإشارات الحساسات."],
+   ["e3","نظام Common Rail","مبدأ عمل نظام الوقود ذي السكة المشتركة."],
+   ["e4","نظام HPS","التعرف على نظام الضغط الهيدروليكي ووظائفه."],
+   ["e5","أنظمة ELFI و HCU","شرح مبادئ التحكم الإلكتروني والهيدروليكي."]
   ]
  },
  {
@@ -408,10 +466,10 @@ const departments=[
   english:"Marine Maintenance",
   description:"الفحص الدوري وتشخيص الأعطال وإجراءات الصيانة.",
   lessons:[
-   ["m1","أساسيات الصيانة"],
-   ["m2","قراءة الإنذارات"],
-   ["m3","تشخيص الأعطال"],
-   ["m4","إجراءات السلامة"]
+   ["m1","أساسيات الصيانة","مبادئ الصيانة الوقائية والتصحيحية."],
+   ["m2","قراءة الإنذارات","فهم الإنذارات ومتابعة أسبابها."],
+   ["m3","تشخيص الأعطال","خطوات الوصول إلى السبب الحقيقي للعطل."],
+   ["m4","إجراءات السلامة","قواعد السلامة قبل وأثناء أعمال الصيانة."]
   ]
  },
  {
@@ -420,10 +478,10 @@ const departments=[
   english:"Auxiliary Systems",
   description:"المضخات والضواغط والغلايات وأنظمة معالجة المياه.",
   lessons:[
-   ["a1","المضخات البحرية"],
-   ["a2","ضواغط الهواء"],
-   ["a3","الغلايات"],
-   ["a4","معالجة المياه"]
+   ["a1","المضخات البحرية","أنواع المضخات ومبادئ عملها."],
+   ["a2","ضواغط الهواء","أنظمة الهواء المضغوط ومكوناتها."],
+   ["a3","الغلايات","مبادئ تشغيل الغلايات البحرية."],
+   ["a4","معالجة المياه","أنظمة معالجة المياه ومراقبتها."]
   ]
  },
  {
@@ -432,56 +490,297 @@ const departments=[
   english:"Refrigeration",
   description:"أنظمة التبريد والتكييف البحرية ومكوناتها.",
   lessons:[
-   ["r1","مقدمة عن التبريد"],
-   ["r2","الضاغط والمكثف"],
-   ["r3","صمام التمدد والمبخر"],
-   ["r4","أعطال التبريد"]
+   ["r1","مقدمة عن التبريد","مبادئ دورة التبريد الأساسية."],
+   ["r2","الضاغط والمكثف","وظيفة الضاغط والمكثف في دورة التبريد."],
+   ["r3","صمام التمدد والمبخر","شرح خفض الضغط وامتصاص الحرارة."],
+   ["r4","أعطال التبريد","طرق الفحص وتشخيص الأعطال."]
   ]
  }
 ];
 
+/* دروس نظام الوقود: كل درس مستقل وله تعريف خارجي */
+
+const fuelLessons=[
+ {
+  id:"f1",
+  title:"مقدمة عن نظام الوقود",
+  description:"التعرف على وظيفة نظام الوقود البحري ومراحل تخزين الوقود ونقله ومعالجته حتى وصوله إلى المحرك.",
+  topics:[
+   "الوظيفة الأساسية لنظام الوقود.",
+   "المراحل الرئيسية لدورة الوقود.",
+   "العلاقة بين خزانات الوقود ومعدات المعالجة والمحرك.",
+   "أهمية جودة الوقود في سلامة التشغيل."
+  ]
+ },
+ {
+  id:"f2",
+  title:"أنواع الوقود البحري وخصائصه",
+  description:"شرح أنواع الوقود المستخدم في السفن وخصائصه الفيزيائية والكيميائية وتأثيرها على تشغيل المحرك.",
+  topics:[
+   "أنواع الوقود البحري.",
+   "الكثافة (Density).",
+   "اللزوجة (Viscosity).",
+   "درجة الوميض (Flash Point).",
+   "محتوى الكبريت والماء والشوائب."
+  ]
+ },
+ {
+  id:"f3",
+  title:"خزانات الوقود البحرية",
+  description:"التعرف على أنواع خزانات الوقود ووظائفها ومواقعها وطرق قياس المستوى والتصريف والتسخين.",
+  topics:[
+   "خزانات التخزين (Storage Tanks).",
+   "خزانات الترسيب (Settling Tanks).",
+   "خزانات الخدمة (Service Tanks).",
+   "قياس مستوى الوقود.",
+   "التصريف والتهوية والتسخين."
+  ]
+ },
+ {
+  id:"f4",
+  title:"نظام نقل الوقود ومضخات النقل",
+  description:"دراسة طريقة نقل الوقود بين الخزانات والتعرف على مضخات النقل والصمامات وخطوط الأنابيب.",
+  topics:[
+   "مضخات نقل الوقود (Transfer Pumps).",
+   "خطوط النقل والصمامات.",
+   "مسارات نقل الوقود.",
+   "فحص المضخات والتسريبات.",
+   "متابعة ضغط النقل."
+  ]
+ },
+ {
+  id:"f5",
+  title:"خزان الترسيب",
+  description:"شرح وظيفة خزان الترسيب وكيفية فصل الماء والشوائب الثقيلة عن الوقود قبل دخوله إلى جهاز التنقية.",
+  topics:[
+   "وظيفة خزان الترسيب (Settling Tank).",
+   "مبدأ الترسيب بالجاذبية.",
+   "تسخين الوقود داخل الخزان.",
+   "تصريف الماء والرواسب.",
+   "متابعة درجة الحرارة والمستوى."
+  ]
+ },
+ {
+  id:"f6",
+  title:"جهاز تنقية الوقود",
+  description:"التعرف على جهاز التنقية بالطرد المركزي وكيفية فصل الماء والرواسب عن الوقود.",
+  topics:[
+   "مبدأ عمل جهاز التنقية (Purifier).",
+   "الفرق بين Purifier وClarifier.",
+   "الأجزاء الرئيسية للجهاز.",
+   "مسار الوقود والماء والرواسب.",
+   "المراقبة والتنظيف والصيانة."
+  ]
+ },
+ {
+  id:"f7",
+  title:"خزان الخدمة اليومي",
+  description:"شرح وظيفة خزان الخدمة اليومي الذي يوفر الوقود المعالج للمحرك مع مراقبة المستوى والحرارة والتصريف.",
+  topics:[
+   "وظيفة خزان الخدمة (Service Tank).",
+   "تغذية المحرك بالوقود.",
+   "مراقبة مستوى الخزان.",
+   "تصريف الماء والرواسب.",
+   "إجراءات التحويل بين الخزانات."
+  ]
+ },
+ {
+  id:"f8",
+  title:"مضخات تعزيز الوقود",
+  description:"دراسة مضخات تعزيز الوقود التي توفر التدفق والضغط المطلوبين لدائرة تغذية المحرك.",
+  topics:[
+   "مضخات التعزيز (Booster Pumps).",
+   "ضغط التغذية.",
+   "المضخة العاملة والاحتياطية.",
+   "صمامات الأمان والتحكم.",
+   "أعراض انخفاض ضغط الوقود."
+  ]
+ },
+ {
+  id:"f9",
+  title:"نظام تسخين الوقود",
+  description:"التعرف على معدات تسخين الوقود وأهمية ضبط درجة الحرارة لتسهيل الضخ والمعالجة والحقن.",
+  topics:[
+   "سخانات الوقود (Fuel Heaters).",
+   "البخار أو وسيط التسخين المستخدم.",
+   "صمامات التحكم.",
+   "مراقبة درجة الحرارة.",
+   "مخاطر التسخين الزائد."
+  ]
+ },
+ {
+  id:"f10",
+  title:"التحكم بلزوجة الوقود",
+  description:"شرح نظام قياس وضبط لزوجة الوقود للمحافظة على خصائص الحقن المناسبة حسب متطلبات المحرك.",
+  topics:[
+   "اللزوجة (Viscosity).",
+   "جهاز قياس اللزوجة (Viscometer).",
+   "وحدة التحكم باللزوجة.",
+   "العلاقة بين الحرارة واللزوجة.",
+   "أعراض عدم استقرار التحكم."
+  ]
+ },
+ {
+  id:"f11",
+  title:"فلاتر الوقود",
+  description:"دراسة أنواع مرشحات الوقود ووظائفها وطرق تنظيفها ومراقبة فرق الضغط عبرها.",
+  topics:[
+   "الفلاتر الأولية والنهائية.",
+   "المرشح الآلي (Automatic Filter).",
+   "فرق الضغط (Differential Pressure).",
+   "التنظيف والغسيل العكسي.",
+   "علامات انسداد الفلتر."
+  ]
+ },
+ {
+  id:"f12",
+  title:"مضخة حقن الوقود",
+  description:"التعرف على وظيفة مضخة الحقن ومكوناتها ودورها في إيصال الوقود إلى الحاقن بالضغط والكمية المطلوبة.",
+  topics:[
+   "مضخة الحقن (Fuel Injection Pump).",
+   "مبدأ توليد ضغط الحقن.",
+   "التحكم بكمية الوقود.",
+   "الأجزاء الداخلية للمضخة.",
+   "الفحص والصيانة."
+  ]
+ },
+ {
+  id:"f13",
+  title:"حاقن الوقود",
+  description:"شرح تركيب حاقن الوقود وطريقة عمله وكيفية تحويل الوقود إلى رذاذ مناسب للاحتراق داخل الأسطوانة.",
+  topics:[
+   "حاقن الوقود (Fuel Injector).",
+   "فوهة الحاقن (Nozzle).",
+   "الإبرة ومقعد الإبرة.",
+   "جودة الرش والتذرية.",
+   "الفحص والاختبار."
+  ]
+ },
+ {
+  id:"f14",
+  title:"خطوط الوقود عالية الضغط",
+  description:"دراسة خطوط نقل الوقود عالي الضغط ومتطلبات تركيبها وفحصها وإجراءات السلامة المتعلقة بها.",
+  topics:[
+   "خطوط الضغط العالي (High Pressure Pipes).",
+   "التوصيلات والوصلات.",
+   "الاهتزاز والتثبيت.",
+   "فحص التسرب.",
+   "مخاطر حقن الوقود تحت الجلد."
+  ]
+ },
+ {
+  id:"f15",
+  title:"توقيت وكمية حقن الوقود",
+  description:"شرح تأثير توقيت الحقن وكمية الوقود على الاحتراق والقدرة واستهلاك الوقود ودرجات الحرارة.",
+  topics:[
+   "توقيت الحقن (Injection Timing).",
+   "كمية الوقود المحقونة.",
+   "بداية ونهاية الحقن.",
+   "تأثير التوقيت على الاحتراق.",
+   "مراقبة ضغط الاحتراق وحرارة العادم."
+  ]
+ },
+ {
+  id:"f16",
+  title:"نظام الوقود الإلكتروني في MAN B&W ME",
+  description:"التعرف على المبادئ العامة للتحكم الإلكتروني في حقن الوقود في محركات MAN B&W ME والاختلافات بين التصاميم.",
+  topics:[
+   "مبدأ التحكم الإلكتروني.",
+   "وحدة التحكم والمحركات التنفيذية.",
+   "تحديد توقيت وكمية الحقن.",
+   "مراقبة إشارات التشغيل.",
+   "الرجوع إلى دليل طراز المحرك."
+  ]
+ },
+ {
+  id:"f17",
+  title:"نظام ELFI ومعزز الوقود",
+  description:"شرح المبادئ العامة لأنظمة الحقن الإلكتروني ومعدات تعزيز الوقود، مع توضيح اختلاف الترتيب حسب طراز المحرك.",
+  topics:[
+   "مفهوم ELFI.",
+   "التحكم الإلكتروني بالحقن.",
+   "معزز الوقود (Fuel Booster).",
+   "العلاقة بين الضغط والتحكم.",
+   "اختلافات التصميم بين الطرازات."
+  ]
+ },
+ {
+  id:"f18",
+  title:"مراقبة ضغط الوقود وحرارته ولزوجته",
+  description:"التعرف على أجهزة القياس والحساسات المستخدمة لمراقبة ظروف الوقود واكتشاف الانحرافات أثناء التشغيل.",
+  topics:[
+   "حساسات الضغط.",
+   "حساسات الحرارة.",
+   "قياس اللزوجة.",
+   "الإنذارات وحدود التشغيل.",
+   "مقارنة القراءات بالقيم المعتمدة."
+  ]
+ },
+ {
+  id:"f19",
+  title:"الأعطال الشائعة في نظام الوقود",
+  description:"دراسة الأعراض والأسباب المحتملة للأعطال مثل انخفاض الضغط وارتفاع الحرارة وانسداد الفلاتر وعدم استقرار الحقن.",
+  topics:[
+   "انخفاض ضغط الوقود.",
+   "ارتفاع أو انخفاض درجة الحرارة.",
+   "انسداد الفلاتر.",
+   "وجود الماء في الوقود.",
+   "عدم انتظام الاحتراق.",
+   "خطوات التشخيص المنظم."
+  ]
+ },
+ {
+  id:"f20",
+  title:"صيانة وفحص نظام الوقود",
+  description:"شرح أعمال الفحص والصيانة الدورية لمعدات الوقود وطرق توثيق النتائج وتنفيذ إجراءات السلامة.",
+  topics:[
+   "الفحص اليومي والدوري.",
+   "تنظيف الفلاتر والمعدات.",
+   "فحص المضخات والصمامات.",
+   "فحص التسريبات.",
+   "توثيق أعمال الصيانة.",
+   "إجراءات العزل والسلامة."
+  ]
+ },
+ {
+  id:"f21",
+  title:"الاختبار الشامل لنظام الوقود",
+  description:"مراجعة شاملة لمكونات نظام الوقود ومساراته وتشغيله وصيانته وتشخيص أعطاله من خلال أسئلة تطبيقية.",
+  topics:[
+   "مراجعة مسار الوقود كاملاً.",
+   "تحديد وظيفة كل معدة.",
+   "أسئلة عن أجهزة التنقية والتسخين.",
+   "تحليل حالات الأعطال.",
+   "تقييم المعرفة الفنية."
+  ]
+ }
+];
+
+/* محتوى الدروس العامة الموجودة سابقاً */
+
 const lessonData={
 
  intro:`
- <h3>1. ما هو المحرك الرئيسي؟</h3>
+ <h3>ما هو المحرك الرئيسي؟</h3>
  <p>المحرك الرئيسي (Main Engine) هو مصدر القدرة الميكانيكية الأساسي في السفينة. يحول طاقة احتراق الوقود إلى حركة دورانية تنتقل إلى عمود المروحة.</p>
-
- <h3>2. وظيفة المحرك</h3>
+ <h3>وظيفة المحرك</h3>
  <p>إنتاج القدرة اللازمة لدفع السفينة وتحريكها خلال الماء.</p>
-
- <h3>3. الأنواع الرئيسية</h3>
+ <h3>الأنواع الرئيسية</h3>
  <ul>
   <li>محركات ثنائية الأشواط (Two-Stroke Engines).</li>
   <li>محركات رباعية الأشواط (Four-Stroke Engines).</li>
  </ul>
-
  <div class="note">تختلف قيم التشغيل والصيانة حسب الشركة المصنعة وطراز المحرك.</div>
-
- <h3>الكتب التعليمية للمحرك الرئيسي</h3>
-
- <div class="book-item">
-  <h4>1. أساسيات المحرك الرئيسي</h4>
-  <p>كتاب تعليمي عن أساسيات المحرك الرئيسي.</p>
-  <a class="btn" href="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf" target="_blank">فتح الكتاب PDF</a>
- </div>
-
- <div class="book-item">
-  <h4>2. الدليل العملي للمحركات البحرية</h4>
-  <p>دليل تعليمي للمحركات البحرية من المبادئ الأساسية إلى التطبيقات العملية.</p>
-  <a class="btn" href="ZAKARIA_Marine_Engines_Practical_Guide_Volume1.pdf" target="_blank">فتح الدليل PDF</a>
- </div>
  `,
 
  parts:`
  <h3>الأجزاء الرئيسية للمحرك (Main Engine Components)</h3>
  <p>تتعرف في هذا الدرس على الأجزاء الرئيسية للمحرك ووظيفة كل جزء.</p>
-
  <div class="book-item">
   <h4>كتاب أجزاء المحرك الرئيسي ووظيفة كل جزء</h4>
   <p>شرح تعليمي باللغة العربية لأجزاء المحرك الرئيسي ووظائفها.</p>
   <a class="btn" href="ZAKARIA_Main_Engine_Components_and_Functions_ArabicFixed.pdf" target="_blank">فتح الكتاب PDF</a>
  </div>
-
  <h3>أهم الأجزاء</h3>
  <ol>
   <li>كتلة الأسطوانات (Cylinder Frame).</li>
@@ -494,67 +793,43 @@ const lessonData={
  `,
 
  cycle:`
- <h3>1. مقدمة</h3>
+ <h3>مقدمة</h3>
  <p>المحرك ثنائي الأشواط (Two-Stroke Engine) ينفذ دورة تشغيل كاملة خلال لفة واحدة لعمود المرفق (Crankshaft Revolution).</p>
-
- <h3>2. شوط الانضغاط والاحتراق</h3>
+ <h3>شوط الانضغاط والاحتراق</h3>
  <p>يتحرك المكبس إلى أعلى ويُضغط الهواء داخل الأسطوانة. قرب نهاية الانضغاط يتم حقن الوقود ويحدث الاحتراق.</p>
-
- <h3>3. شوط القدرة</h3>
+ <h3>شوط القدرة</h3>
  <p>تدفع غازات الاحتراق المكبس إلى أسفل وينتج عن ذلك شغل ميكانيكي ينتقل إلى عمود المرفق.</p>
-
- <h3>4. العادم والمسح</h3>
+ <h3>العادم والمسح</h3>
  <p>يفتح صمام العادم قرب نهاية شوط القدرة، ثم يدخل هواء المسح (Scavenge Air) لطرد الغازات المتبقية وتجديد الهواء.</p>
-
  <div class="note">تختلف تفاصيل التوقيت وطريقة المسح حسب تصميم المحرك.</div>
- `,
-
- fuel:`
- <h3>نظام الوقود والحقن (Fuel Oil System)</h3>
- <p>يوصل الوقود إلى الأسطوانات بالضغط والكمية والتوقيت المناسبين.</p>
-
- <ul>
-  <li>خزانات الوقود (Fuel Tanks).</li>
-  <li>مضخات نقل الوقود (Transfer Pumps).</li>
-  <li>مرشحات الوقود (Fuel Filters).</li>
-  <li>مضخات الحقن.</li>
-  <li>حاقن الوقود (Fuel Injector).</li>
- </ul>
-
- <div class="note">لا تفك خطوط الوقود عالية الضغط أثناء التشغيل. اتبع تعليمات السلامة الخاصة بالمحرك.</div>
  `,
 
  lube:`
  <h3>نظام زيت التزييت (Lubricating Oil System)</h3>
  <p>يقلل الزيت الاحتكاك والتآكل ويساعد في تبريد الأجزاء المتحركة وتنظيفها.</p>
-
  <ul>
   <li>مضخة الزيت (LO Pump).</li>
   <li>مرشح الزيت (LO Filter).</li>
   <li>مبرد الزيت (LO Cooler).</li>
   <li>صمامات تنظيم الضغط.</li>
  </ul>
-
  <p>راقب ضغط الزيت ودرجة حرارته ومستواه وفرق الضغط عبر المرشحات.</p>
  `,
 
  cooling:`
  <h3>نظام التبريد (Cooling Water System)</h3>
  <p>يحافظ على درجات حرارة التشغيل المناسبة ويمنع ارتفاع حرارة أجزاء المحرك.</p>
-
  <ul>
   <li>HT Cooling Water: مياه التبريد ذات الحرارة المرتفعة.</li>
   <li>LT Cooling Water: مياه التبريد ذات الحرارة المنخفضة.</li>
   <li>Sea Water: مياه البحر المستخدمة في التبريد عبر المبادلات.</li>
  </ul>
-
  <p>من الأجزاء المهمة: المضخات والمبادلات الحرارية والثرموستات وصمامات التحكم.</p>
  `,
 
  air:`
  <h3>نظام الهواء والعادم</h3>
  <p>يؤمن نظام الهواء الكمية اللازمة للاحتراق، بينما يتولى نظام العادم إخراج غازات الاحتراق.</p>
-
  <ul>
   <li>الشاحن التوربيني (Turbocharger).</li>
   <li>مبرد هواء الشحن (Charge Air Cooler).</li>
@@ -572,18 +847,22 @@ const lessonData={
   <li>فحص النظام الميكانيكي وفق تعليمات الصيانة.</li>
   <li>توثيق السبب والإجراء والنتيجة.</li>
  </ol>
-
  <div class="note">لا تتجاوز أنظمة الحماية ولا تعِد تشغيل المحرك قبل التأكد من سبب العطل.</div>
  `
 };
 
 let currentDepartment="main";
+let currentLessonType="department";
+
+/* التنقل بين صفحات الموقع */
 
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
+
+/* إنشاء بطاقات الأقسام */
 
 function makeCards(target){
  const container=document.getElementById(target);
@@ -592,11 +871,17 @@ function makeCards(target){
  departments.forEach(d=>{
   const card=document.createElement("div");
   card.className="card";
-  card.innerHTML=`<h3>${d.title}</h3><p>${d.english}</p><p>${d.description}</p>`;
+  card.innerHTML=`
+   <h3>${d.title}</h3>
+   <p>${d.english}</p>
+   <p>${d.description}</p>
+  `;
   card.onclick=()=>openDepartment(d.id);
   container.appendChild(card);
  });
 }
+
+/* فتح القسم */
 
 function openDepartment(id){
  const d=departments.find(item=>item.id===id);
@@ -613,29 +898,108 @@ function openDepartment(id){
  d.lessons.forEach(lesson=>{
   const button=document.createElement("button");
   button.className="lesson-item";
-  button.textContent=lesson[1];
-  button.onclick=()=>openLesson(lesson[0],lesson[1]);
+
+  button.innerHTML=`
+   <strong>${lesson[1]}</strong>
+   <small>${lesson[2] || "درس تعليمي مستقل ضمن هذا القسم."}</small>
+  `;
+
+  if(id==="main" && lesson[0]==="fuel"){
+   button.onclick=()=>openFuelLessons();
+  }else{
+   button.onclick=()=>openLesson(lesson[0],lesson[1],lesson[2] || "");
+  }
+
   list.appendChild(button);
  });
 
  showPage("departmentPage");
 }
 
-function openLesson(id,title){
+/* إنشاء قائمة دروس الوقود الـ21 */
+
+function openFuelLessons(){
+ const list=document.getElementById("fuelLessonList");
+ list.innerHTML="";
+
+ fuelLessons.forEach((lesson,index)=>{
+  const button=document.createElement("button");
+  button.className="lesson-item";
+
+  button.innerHTML=`
+   <strong>
+    <span class="lesson-number">${String(index+1).padStart(2,"0")}.</span>
+    ${lesson.title}
+   </strong>
+   <small>${lesson.description}</small>
+  `;
+
+  button.onclick=()=>openFuelLesson(lesson.id);
+  list.appendChild(button);
+ });
+
+ showPage("fuelLessonsPage");
+}
+
+/* فتح درس وقود مستقل */
+
+function openFuelLesson(id){
+ const lesson=fuelLessons.find(item=>item.id===id);
+ if(!lesson)return;
+
+ currentLessonType="fuel";
+
+ document.getElementById("lessonTitle").textContent=lesson.title;
+ document.getElementById("lessonDescription").textContent=lesson.description;
+
+ let html=`
+  <h3>الموضوعات الرئيسية</h3>
+  <ul>
+   ${lesson.topics.map(topic=>`<li>${topic}</li>`).join("")}
+  </ul>
+
+  <div class="note">
+   هذا الدرس جزء من كتاب نظام الوقود البحري.
+   سيتم تنظيم الشرح الفني التفصيلي والصور والمخططات الخاصة به داخل صفحته.
+   يجب اعتماد قيم التشغيل والصيانة من دليل الشركة المصنعة وطراز المحرك.
+  </div>
+ `;
+
+ document.getElementById("lessonContent").innerHTML=html;
+
+ showPage("lessonPage");
+}
+
+/* فتح الدروس العامة */
+
+function openLesson(id,title,description){
+ currentLessonType="department";
+
  document.getElementById("lessonTitle").textContent=title;
+ document.getElementById("lessonDescription").textContent=description || "درس تعليمي ضمن الهندسة البحرية.";
 
  document.getElementById("lessonContent").innerHTML=lessonData[id]||`
- <h3>${title}</h3>
- <p>سيُضاف الشرح التفصيلي لهذا الدرس لاحقاً.</p>
- <div class="note">سيتم إعداد المحتوى الفني باللغة العربية مع توضيح المصطلحات الإنجليزية والأمثلة العملية.</div>
+  <h3>${title}</h3>
+  <p>سيُضاف الشرح التفصيلي لهذا الدرس لاحقاً.</p>
+  <div class="note">
+   سيتم إعداد المحتوى الفني باللغة العربية مع توضيح المصطلحات الإنجليزية والأمثلة العملية.
+  </div>
  `;
 
  showPage("lessonPage");
 }
 
+/* زر العودة */
+
 function backToDepartment(){
- openDepartment(currentDepartment);
+ if(currentLessonType==="fuel"){
+  showPage("fuelLessonsPage");
+ }else{
+  openDepartment(currentDepartment);
+ }
 }
+
+/* تشغيل الموقع */
 
 makeCards("homeCards");
 makeCards("departmentCards");
