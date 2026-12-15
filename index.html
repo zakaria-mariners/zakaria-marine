@@ -19,7 +19,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -271,6 +270,25 @@ main{
  font-size:13px;
 }
 
+/* عرض ملف PDF داخل الدرس */
+
+.pdf-actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:20px 0;
+}
+
+.pdf-viewer{
+ width:100%;
+ height:700px;
+ border:1px solid var(--gold);
+ border-radius:9px;
+ background:#fff;
+ display:block;
+}
+
 footer{
  text-align:center;
  padding:22px 10px;
@@ -289,6 +307,7 @@ a{color:var(--gold)}
  main{padding:18px 12px 35px}
  .content-box{padding:15px}
  .book{align-items:flex-start}
+ .pdf-viewer{height:500px}
 }
 </style>
 </head>
@@ -562,26 +581,46 @@ const departments=[
 const lessonData={
 
  intro:`
- <h3>1. ما هو المحرك الرئيسي؟</h3>
- <p>
- المحرك الرئيسي (Main Engine) هو مصدر القدرة الميكانيكية
- الأساسي في السفينة. يحول طاقة احتراق الوقود إلى حركة
- دورانية تنتقل إلى عمود المروحة.
- </p>
+ <h3>مقدمة عن المحرك الرئيسي</h3>
 
- <h3>2. وظيفة المحرك</h3>
  <p>
- إنتاج القدرة اللازمة لدفع السفينة وتحريكها خلال الماء.
+ هذا الدرس هو الجزء الأول من دراسة المحرك الرئيسي
+ (Marine Main Engine)، ويتناول التعرف إلى المحرك
+ ومكوناته الأساسية ووظيفته العامة.
  </p>
-
- <h3>3. الأنواع الرئيسية</h3>
- <ul>
-  <li>محركات ثنائية الأشواط (Two-Stroke Engines).</li>
-  <li>محركات رباعية الأشواط (Four-Stroke Engines).</li>
- </ul>
 
  <div class="note">
- تختلف قيم التشغيل والصيانة حسب الشركة المصنعة وطراز المحرك.
+  الملف التعليمي الكامل: أساسيات المحرك الرئيسي – الفصل الأول.
+ </div>
+
+ <div class="pdf-actions">
+
+  <a class="btn"
+     href="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf"
+     target="_blank"
+     rel="noopener">
+     فتح ملف PDF
+  </a>
+
+  <a class="btn"
+     href="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf"
+     download>
+     تحميل ملف PDF
+  </a>
+
+ </div>
+
+ <h3>عرض الملف داخل الدرس</h3>
+
+ <iframe
+  class="pdf-viewer"
+  src="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf"
+  title="أساسيات المحرك الرئيسي - الفصل الأول">
+ </iframe>
+
+ <div class="note">
+  إذا لم يظهر الملف داخل نافذة العرض، استخدم زر فتح ملف PDF
+  لعرضه في نافذة مستقلة.
  </div>
  `,
 
