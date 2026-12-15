@@ -1909,87 +1909,131 @@ cycle:`
 
 fuel:`
  
-<h3>نظام الوقود والحقن (Fuel Oil & Fuel Injection System)</h3>
+<h2>نظام الوقود والحقن (Fuel Oil & Fuel Injection System)</h2>
 
 <p>
-يُعد نظام الوقود والحقن من أهم الأنظمة في محركات الديزل البحرية، فهو المسؤول عن تخزين الوقود ونقله ومعالجته وتجهيزه، ثم إدخاله إلى الأسطوانات بالكمية والضغط والتوقيت المناسبين لضمان احتراق جيد وأداء مستقر للمحرك.
+يُعد نظام الوقود والحقن من أهم الأنظمة في محركات الديزل البحرية. وتتمثل وظيفته في تخزين الوقود ونقله ومعالجته وتجهيزه، ثم إدخاله إلى الأسطوانات بالكمية والضغط والتوقيت المناسبين لضمان احتراق جيد وأداء مستقر للمحرك.
 </p>
 
 <h3>1. أنواع الوقود البحري (Marine Fuel Types)</h3>
 <ul>
-<li><strong>HFO - Heavy Fuel Oil:</strong> زيت الوقود الثقيل، يتميز بلزوجة مرتفعة ويحتاج عادةً إلى التسخين والمعالجة قبل الاستخدام.</li>
-<li><strong>VLSFO - Very Low Sulphur Fuel Oil:</strong> وقود بحري منخفض الكبريت، وقد تختلف خصائصه ولزوجته حسب المورد والتركيبة.</li>
-<li><strong>MGO - Marine Gas Oil:</strong> زيت الغاز البحري، أخف من الوقود الثقيل ويُستخدم في أنظمة التشغيل التي تتطلب وقوداً مقطراً.</li>
-<li><strong>MDO - Marine Diesel Oil:</strong> زيت الديزل البحري، تختلف خصائصه حسب مواصفات الوقود والمورد.</li>
+<li><strong>HFO - Heavy Fuel Oil:</strong> زيت الوقود الثقيل، يتميز بلزوجة مرتفعة ويحتاج عادةً إلى التسخين والمعالجة.</li>
+<li><strong>VLSFO - Very Low Sulphur Fuel Oil:</strong> وقود بحري منخفض الكبريت.</li>
+<li><strong>MGO - Marine Gas Oil:</strong> زيت الغاز البحري، من أنواع الوقود المقطر.</li>
+<li><strong>MDO - Marine Diesel Oil:</strong> زيت الديزل البحري.</li>
 </ul>
-<p>
-اختيار الوقود وطريقة التعامل معه يعتمدان على تصميم المحرك ومواصفات الوقود وتعليمات الشركة المصنعة.
-</p>
+<p>تختلف خصائص الوقود ودرجة تسخينه ولزوجته حسب المورد ومواصفات الوقود وتعليمات الشركة المصنعة للمحرك.</p>
 
-<h3>2. المسار الكامل للوقود (Fuel Oil Flow)</h3>
-<p>يمر الوقود عادةً بالمراحل التالية:</p>
+<h3>2. مسار الوقود البحري الكامل (Marine Fuel Oil Flow)</h3>
+<p>يمر الوقود عادةً بالمراحل التالية قبل وصوله إلى الأسطوانة:</p>
+
+<figure style="margin:20px 0;text-align:center;">
+<svg viewBox="0 0 760 510" style="width:100%;height:auto;background:#f4f7fa;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="fuelarrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#d9ad50"/></marker>
+</defs>
+<g fill="#0c2948" stroke="#d9ad50" stroke-width="2">
+<rect x="250" y="15" width="260" height="48" rx="8"/>
+<rect x="250" y="85" width="260" height="48" rx="8"/>
+<rect x="250" y="155" width="260" height="48" rx="8"/>
+<rect x="250" y="225" width="260" height="48" rx="8"/>
+<rect x="250" y="295" width="260" height="48" rx="8"/>
+<rect x="250" y="365" width="260" height="48" rx="8"/>
+<rect x="250" y="435" width="260" height="48" rx="8"/>
+</g>
+<g fill="white" font-size="17" text-anchor="middle" font-weight="bold">
+<text x="380" y="45">Storage Tank</text>
+<text x="380" y="115">Settling Tank</text>
+<text x="380" y="185">Purifier</text>
+<text x="380" y="255">Service Tank</text>
+<text x="380" y="325">Booster Pump & Heater</text>
+<text x="380" y="395">Fine Filter & Injection Pump</text>
+<text x="380" y="465">Fuel Injector → Cylinder</text>
+</g>
+<g stroke="#d9ad50" stroke-width="4" fill="none" marker-end="url(#fuelarrow)">
+<path d="M380 63 V82"/>
+<path d="M380 133 V152"/>
+<path d="M380 203 V222"/>
+<path d="M380 273 V292"/>
+<path d="M380 343 V362"/>
+<path d="M380 413 V432"/>
+</g>
+<text x="530" y="190" font-size="12" fill="#0c2948">Water & sludge</text>
+<path d="M510 180 H620" stroke="#b65b45" stroke-width="2"/>
+<text x="530" y="410" font-size="12" fill="#0c2948">High pressure</text>
+</svg>
+<figcaption style="color:#d9ad50;margin-top:8px;">الشكل 1: المسار النموذجي للوقود البحري (Marine Fuel Oil Flow)</figcaption>
+</figure>
+
 <ol>
-<li><strong>Storage Tanks:</strong> خزانات التخزين، يُخزن فيها الوقود القادم من عملية التزويد.</li>
-<li><strong>Transfer Pumps:</strong> مضخات النقل، تنقل الوقود من خزانات التخزين إلى خزانات الترسيب.</li>
-<li><strong>Settling Tanks:</strong> خزانات الترسيب، تسمح بترسيب جزء من الماء والشوائب الثقيلة.</li>
-<li><strong>Purifier:</strong> الفاصل أو المنقّي، يفصل الماء والمواد الصلبة عن الوقود باستخدام القوة الطاردة المركزية.</li>
-<li><strong>Service Tanks:</strong> خزانات الخدمة، تحتوي على الوقود المعالج والمجهز للاستخدام.</li>
-<li><strong>Booster Pumps:</strong> مضخات التغذية والتدوير، توفر تدفق الوقود وضغط التغذية المطلوبين.</li>
-<li><strong>Fuel Heaters:</strong> سخانات الوقود، ترفع درجة حرارة الوقود الثقيل لتقليل لزوجته.</li>
-<li><strong>Viscosity Controller:</strong> جهاز التحكم باللزوجة، يراقب لزوجة الوقود وينظم التسخين عند وجوده في النظام.</li>
-<li><strong>Fine Filters:</strong> المرشحات الدقيقة، تزيل الجسيمات الصغيرة قبل وصول الوقود إلى معدات الحقن.</li>
-<li><strong>Injection System:</strong> نظام الحقن، يرفع ضغط الوقود أو يوزعه وفق تصميم المحرك.</li>
-<li><strong>Fuel Injector:</strong> حاقن الوقود، يرش الوقود داخل غرفة الاحتراق.</li>
+<li><strong>Storage Tank:</strong> خزان تخزين الوقود.</li>
+<li><strong>Transfer Pump:</strong> مضخة نقل الوقود.</li>
+<li><strong>Settling Tank:</strong> خزان الترسيب.</li>
+<li><strong>Purifier:</strong> الفاصل الزيتي.</li>
+<li><strong>Service Tank:</strong> خزان الخدمة.</li>
+<li><strong>Booster Pump:</strong> مضخة التغذية والتدوير.</li>
+<li><strong>Fuel Heater:</strong> سخان الوقود.</li>
+<li><strong>Fine Filter:</strong> المرشح الدقيق.</li>
+<li><strong>Injection Pump:</strong> مضخة الحقن حسب تصميم المحرك.</li>
+<li><strong>Fuel Injector:</strong> حاقن الوقود.</li>
 </ol>
-<p>
-قد يعود الوقود الزائد أو وقود التسريب إلى خزان أو خط رجوع مخصص وفق تصميم الشركة المصنعة.
-</p>
+<p>قد يعود الوقود الزائد أو وقود التسريب إلى خط الرجوع أو خزان مخصص وفق تصميم النظام.</p>
 
 <h3>3. خزانات الوقود (Fuel Tanks)</h3>
-<p>توجد عدة أنواع من الخزانات على السفن:</p>
 <ul>
 <li><strong>Storage Tank:</strong> خزان التخزين الرئيسي.</li>
 <li><strong>Settling Tank:</strong> خزان الترسيب.</li>
 <li><strong>Service Tank:</strong> خزان الخدمة اليومي.</li>
-<li><strong>Overflow Tank:</strong> خزان الفائض، يستقبل الوقود الزائد حسب تصميم النظام.</li>
-<li><strong>Drain Tank:</strong> خزان التصريف، يستقبل السوائل المصروفة من أجزاء النظام.</li>
+<li><strong>Overflow Tank:</strong> خزان الفائض.</li>
+<li><strong>Drain Tank:</strong> خزان التصريف.</li>
 </ul>
-<p>
-يجب مراقبة مستوى الوقود ودرجة حرارته ووجود الماء والرواسب، والتأكد من سلامة فتحات التهوية والتصريف.
-</p>
+<p>يجب مراقبة مستوى الوقود ودرجة حرارته ووجود الماء والرواسب، وتصريف الماء وفق إجراءات السفينة.</p>
 
-<h3>4. مضخات نقل الوقود (Fuel Transfer Pumps)</h3>
-<p>
-وظيفتها نقل الوقود بين الخزانات، مثل نقله من خزان التخزين إلى خزان الترسيب أو خزان الخدمة.
-</p>
-<p><strong>أهم الأجزاء:</strong></p>
+<h3>4. خزان الترسيب (Settling Tank)</h3>
+<p>يُستخدم للسماح بانفصال جزء من الماء والرواسب الثقيلة عن الوقود قبل إرساله إلى الفاصل الزيتي.</p>
+<p><strong>وظائفه:</strong></p>
 <ul>
-<li>المحرك الكهربائي (Electric Motor).</li>
-<li>جسم المضخة (Pump Casing).</li>
-<li>عمود الإدارة (Shaft).</li>
-<li>مانع التسرب (Mechanical Seal).</li>
-<li>صمام السحب والطرد (Suction & Discharge Valves).</li>
+<li>المساعدة على ترسيب الماء والشوائب الثقيلة.</li>
+<li>تجهيز الوقود لعملية الفصل بالطرد المركزي.</li>
+<li>تقليل كمية الملوثات الداخلة إلى الفاصل.</li>
 </ul>
-<p><strong>أعطال محتملة:</strong></p>
-<ul>
-<li>عدم خروج الوقود بسبب دخول الهواء أو فقدان التحضير.</li>
-<li>انخفاض ضغط الطرد بسبب انسداد خط السحب.</li>
-<li>تسرب الوقود من مانع التسرب.</li>
-<li>اهتزاز أو صوت غير طبيعي بسبب تلف المحامل أو وجود مشكلة ميكانيكية.</li>
-</ul>
+<p><strong>الفحص:</strong> مستوى الوقود، درجة الحرارة، تصريف الماء، الرواسب، وصمامات التصريف.</p>
 
-<h3>5. خزانات الترسيب والفصل (Settling & Separation)</h3>
-<p>
-يُترك الوقود في خزان الترسيب مدة مناسبة وفق إجراءات التشغيل، مما يساعد على انفصال جزء من الماء والرواسب الثقيلة عن الوقود.
-</p>
-<p>
-يجب تصريف الماء والرواسب من نقاط التصريف وفق جدول التشغيل، مع التأكد من عدم فقدان الوقود أثناء عملية التصريف.
-</p>
+<h3>5. الفاصل الزيتي (Fuel Oil Purifier)</h3>
+<p>الفاصل الزيتي جهاز يستخدم القوة الطاردة المركزية لفصل الماء والمواد الصلبة عن الوقود.</p>
 
-<h3>6. الفاصل الزيتي (Fuel Oil Purifier)</h3>
-<p>
-الفاصل الزيتي جهاز يستخدم القوة الطاردة المركزية لفصل الماء والمواد الصلبة عن الوقود.
-</p>
+<figure style="margin:20px 0;text-align:center;">
+<svg viewBox="0 0 700 390" style="width:100%;height:auto;background:#f4f7fa;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#d9ad50" stroke-width="3" fill="#0c2948">
+<path d="M260 65 Q350 20 440 65 L470 280 Q350 350 230 280 Z"/>
+<path d="M280 105 Q350 65 420 105 L435 260 Q350 305 265 260 Z" fill="#123b60"/>
+<ellipse cx="350" cy="105" rx="70" ry="17" fill="#d9ad50"/>
+<path d="M295 135 L405 135 M290 155 L410 155 M285 175 L415 175 M280 195 L420 195" stroke="#e9edf3" stroke-width="5"/>
+<path d="M340 35 V280" stroke="#d9ad50" stroke-width="8"/>
+</g>
+<g stroke="#d9ad50" stroke-width="3" fill="none">
+<path d="M100 125 H265"/>
+<path d="M435 105 H590"/>
+<path d="M440 235 H590"/>
+<path d="M350 280 V345"/>
+</g>
+<g fill="#0c2948" font-size="17" font-weight="bold">
+<text x="35" y="110">Fuel Inlet</text>
+<text x="495" y="90">Clean Oil Outlet</text>
+<text x="495" y="220">Water Outlet</text>
+<text x="365" y="350">Sludge</text>
+<text x="350" y="20" text-anchor="middle">Bowl</text>
+</g>
+<g fill="#d9ad50">
+<circle cx="350" cy="115" r="6"/>
+<circle cx="350" cy="145" r="6"/>
+<circle cx="350" cy="175" r="6"/>
+<circle cx="350" cy="205" r="6"/>
+</g>
+</svg>
+<figcaption style="color:#d9ad50;margin-top:8px;">الشكل 2: رسم توضيحي مبسط للفاصل الزيتي (Purifier)</figcaption>
+</figure>
+
 <p><strong>الأجزاء الرئيسية:</strong></p>
 <ul>
 <li><strong>Bowl:</strong> الوعاء الدوار.</li>
@@ -1997,254 +2041,272 @@ fuel:`
 <li><strong>Inlet:</strong> مدخل الوقود.</li>
 <li><strong>Clean Oil Outlet:</strong> مخرج الوقود النظيف.</li>
 <li><strong>Water Outlet:</strong> مخرج الماء.</li>
-<li><strong>Sludge Space:</strong> حيز تجميع الرواسب.</li>
+<li><strong>Sludge Space:</strong> مكان تجميع الرواسب.</li>
 </ul>
-<p><strong>كيف يعمل؟</strong></p>
+<p><strong>طريقة العمل:</strong></p>
 <ol>
 <li>يدخل الوقود إلى الوعاء الدوار.</li>
 <li>تؤدي سرعة الدوران إلى فصل المكونات حسب اختلاف كثافتها.</li>
-<li>تتحرك المواد الصلبة الثقيلة نحو الخارج.</li>
-<li>ينفصل الماء عن الوقود وفق ترتيب الفاصل وضبطه.</li>
-<li>يخرج الوقود المنقّى من المخرج المخصص.</li>
+<li>تتحرك المواد الصلبة الثقيلة إلى الخارج.</li>
+<li>ينفصل الماء عن الوقود.</li>
+<li>يخرج الوقود المنقى من المخرج المخصص.</li>
 </ol>
-<p><strong>ملاحظة مهمة:</strong> الفاصل لا يزيل جميع أنواع الملوثات، ولا يزيل الكبريت من الوقود. كما أنه لا يغني عن استخدام المرشحات الدقيقة.
-</p>
-<p><strong>أعطال الفاصل:</strong></p>
+<p><strong>أعطال محتملة:</strong></p>
 <ul>
 <li>خروج الماء مع الوقود النظيف.</li>
-<li>تلوث الوقود بعد الفصل.</li>
-<li>اهتزاز الفاصل أو صدور أصوات غير طبيعية.</li>
-<li>انسداد مجموعة الأقراص.</li>
-<li>عدم إتمام عملية تفريغ الرواسب.</li>
+<li>اهتزاز الفاصل.</li>
+<li>انسداد الأقراص.</li>
+<li>عدم إتمام تفريغ الرواسب.</li>
+<li>تلف موانع التسرب.</li>
 </ul>
-<p><strong>الفحص والصيانة:</strong></p>
+<p><strong>ملاحظة:</strong> الفاصل لا يزيل الكبريت من الوقود، ولا يزيل جميع الملوثات الدقيقة؛ لذلك توجد مرشحات في مراحل أخرى من النظام.</p>
+
+<h3>6. مضخات نقل الوقود (Fuel Transfer Pumps)</h3>
+<p>تقوم بنقل الوقود بين الخزانات، مثل نقله من خزان التخزين إلى خزان الترسيب.</p>
+<p><strong>الأجزاء:</strong></p>
 <ul>
-<li>فحص نظافة الوعاء والأقراص.</li>
-<li>فحص موانع التسرب.</li>
-<li>التأكد من سرعة الدوران حسب دليل المصنع.</li>
-<li>فحص درجة حرارة الوقود ومعدل التغذية.</li>
-<li>تنفيذ الصيانة وفق تعليمات الشركة المصنعة.</li>
+<li>Electric Motor: المحرك الكهربائي.</li>
+<li>Pump Casing: جسم المضخة.</li>
+<li>Shaft: عمود الإدارة.</li>
+<li>Mechanical Seal: مانع التسرب.</li>
+<li>Suction & Discharge: خط السحب والطرد.</li>
 </ul>
+<p><strong>الأعطال:</strong> ضعف التصريف، دخول الهواء، انسداد السحب، تسرب الوقود، وتلف المحامل.</p>
 
 <h3>7. سخانات الوقود (Fuel Heaters)</h3>
-<p>
-يحتاج الوقود الثقيل إلى التسخين لتقليل لزوجته حتى يصبح مناسباً للضخ والحقن.
-</p>
-<p><strong>وظائف السخان:</strong></p>
+<p>تستخدم سخانات الوقود لرفع درجة حرارة الوقود الثقيل وتقليل لزوجته حتى يصبح مناسباً للضخ والحقن.</p>
 <ul>
-<li>تقليل لزوجة الوقود.</li>
-<li>تسهيل مروره عبر الأنابيب والمرشحات.</li>
-<li>المساعدة على تحقيق ظروف الحقن المطلوبة.</li>
+<li><strong>Steam Heater:</strong> سخان يعمل بالبخار.</li>
+<li><strong>Thermal Oil Heater:</strong> سخان يستخدم الزيت الحراري.</li>
+<li><strong>Temperature Sensor:</strong> حساس درجة الحرارة.</li>
+<li><strong>Control Valve:</strong> صمام التحكم.</li>
 </ul>
-<p>
-قد يستخدم النظام البخار أو وسيطاً حرارياً آخر لتسخين الوقود.
-</p>
-<p><strong>أعطال السخان:</strong></p>
-<ul>
-<li>انسداد مجاري التسخين.</li>
-<li>ضعف إمداد البخار أو وسيط التسخين.</li>
-<li>تلف صمام التحكم.</li>
-<li>ارتفاع أو انخفاض درجة حرارة الوقود عن المطلوب.</li>
-</ul>
+<p>ضعف التسخين قد يؤدي إلى ارتفاع اللزوجة وصعوبة مرور الوقود عبر المرشحات ومعدات الحقن. أما التسخين الزائد فقد يؤدي إلى انخفاض اللزوجة عن المطلوب.</p>
 
 <h3>8. التحكم باللزوجة (Viscosity Control)</h3>
-<p>
-اللزوجة (Viscosity) هي مقاومة السائل للجريان. وتؤثر بشكل مباشر على ضخ الوقود وتوزيعه ورشه داخل الأسطوانة.
-</p>
-<p><strong>أهمية التحكم باللزوجة:</strong></p>
+<p>اللزوجة هي مقاومة السائل للجريان. وتؤثر في تدفق الوقود وجودة رشه داخل الأسطوانة.</p>
 <ul>
-<li>الحفاظ على لزوجة مناسبة للحقن.</li>
-<li>تحسين عملية الرش والتذرية (Atomization).</li>
-<li>تجنب ارتفاع اللزوجة الذي يضعف تدفق الوقود.</li>
-<li>تجنب انخفاض اللزوجة الشديد الذي قد يؤثر في التزييت والتسرب داخل معدات الحقن.</li>
+<li><strong>Viscosity Sensor:</strong> حساس اللزوجة.</li>
+<li><strong>Viscosity Controller:</strong> جهاز التحكم باللزوجة.</li>
+<li><strong>Temperature Control:</strong> التحكم بدرجة الحرارة.</li>
 </ul>
-<p>
-تختلف قيمة اللزوجة المطلوبة ودرجة التسخين باختلاف نوع الوقود والمحرك. لذلك يجب اتباع دليل المصنع ومواصفات الوقود وعدم اعتماد قيمة واحدة لجميع المحركات.
-</p>
+<p>يقوم جهاز التحكم بتعديل التسخين حسب اللزوجة المطلوبة. تختلف القيم التشغيلية حسب نوع الوقود والمحرك، ولذلك يجب الرجوع إلى دليل المصنع.</p>
 
-<h3>9. مضخات تغذية الوقود (Supply & Booster Pumps)</h3>
-<p>
-تعمل هذه المضخات على توفير الوقود إلى نظام المحرك بضغط وتدفق مناسبين.
-</p>
-<p><strong>الفرق بين المضخات:</strong></p>
+<h3>9. مضخات التغذية والتدوير (Supply & Booster Pumps)</h3>
+<p>توفر هذه المضخات تدفق الوقود وضغط التغذية المطلوبين لنظام المحرك.</p>
 <ul>
 <li><strong>Transfer Pump:</strong> تنقل الوقود بين الخزانات.</li>
 <li><strong>Supply Pump:</strong> توفر الوقود إلى دائرة التغذية.</li>
-<li><strong>Circulating Pump:</strong> تحافظ على تدوير الوقود في دائرة التدوير.</li>
-<li><strong>High Pressure Injection Pump:</strong> ترفع ضغط الوقود اللازم للحقن في الأنظمة التقليدية.</li>
+<li><strong>Booster Pump:</strong> تضخ الوقود ضمن دائرة التغذية والتدوير.</li>
+<li><strong>Circulating Pump:</strong> تحافظ على دوران الوقود في النظام.</li>
 </ul>
-<p>
-لا ينبغي الخلط بين مضخة التغذية ومضخة الحقن عالية الضغط؛ فلكل منهما وظيفة مختلفة.
-</p>
+<p>يجب عدم الخلط بين مضخة التغذية ومضخة الحقن عالية الضغط.</p>
 
 <h3>10. مضخة حقن الوقود (Fuel Injection Pump)</h3>
-<p>
-تقوم مضخة الحقن التقليدية بضغط كمية محددة من الوقود وإرسالها إلى الحاقن في التوقيت المناسب.
-</p>
-<p><strong>أجزاء شائعة في مضخة الحقن:</strong></p>
+<p>في النظام الميكانيكي التقليدي تقوم المضخة بضغط الوقود وإرسال كمية محددة إلى الحاقن في التوقيت المطلوب.</p>
+
+<figure style="margin:20px 0;text-align:center;">
+<svg viewBox="0 0 700 380" style="width:100%;height:auto;background:#f4f7fa;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+<rect x="220" y="55" width="260" height="260" rx="20" fill="#0c2948" stroke="#d9ad50" stroke-width="4"/>
+<rect x="290" y="90" width="120" height="180" rx="12" fill="#123b60" stroke="#d9ad50" stroke-width="3"/>
+<rect x="325" y="120" width="50" height="100" fill="#d9ad50"/>
+<path d="M350 220 V290" stroke="#e9edf3" stroke-width="12"/>
+<path d="M350 290 L325 325 L375 325 Z" fill="#d9ad50"/>
+<path d="M100 145 H290" stroke="#d9ad50" stroke-width="5"/>
+<path d="M410 145 H590" stroke="#d9ad50" stroke-width="5"/>
+<g fill="#0c2948" font-size="17" font-weight="bold">
+<text x="35" y="125">Fuel Inlet</text>
+<text x="490" y="125">High Pressure Outlet</text>
+<text x="350" y="35" text-anchor="middle">Pump Body</text>
+<text x="350" y="355" text-anchor="middle">Plunger & Cam Mechanism</text>
+</g>
+</svg>
+<figcaption style="color:#d9ad50;margin-top:8px;">الشكل 3: رسم توضيحي لمضخة حقن الوقود</figcaption>
+</figure>
+
+<p><strong>الأجزاء الشائعة:</strong></p>
 <ul>
-<li>جسم المضخة (Pump Body).</li>
-<li>عنصر الضخ (Plunger).</li>
-<li>أسطوانة العنصر (Barrel).</li>
-<li>صمام التسليم (Delivery Valve).</li>
-<li>آلية التحكم بكمية الوقود (Fuel Quantity Control).</li>
-<li>آلية التوقيت (Timing Mechanism).</li>
+<li><strong>Plunger:</strong> مكبس الضخ.</li>
+<li><strong>Barrel:</strong> أسطوانة المكبس.</li>
+<li><strong>Delivery Valve:</strong> صمام التسليم.</li>
+<li><strong>Camshaft:</strong> عمود الكامات في الأنظمة التي تستخدمه.</li>
+<li><strong>Fuel Rack:</strong> مسطرة التحكم بكمية الوقود في بعض الأنظمة.</li>
 </ul>
-<p><strong>أعراض الأعطال:</strong></p>
-<ul>
-<li>ضعف قدرة الأسطوانة.</li>
-<li>عدم انتظام دوران المحرك.</li>
-<li>ارتفاع حرارة العادم.</li>
-<li>دخان أسود أو أبيض غير طبيعي.</li>
-<li>صعوبة تشغيل المحرك.</li>
-</ul>
+<p>تختلف طريقة عمل المضخة في المحركات الإلكترونية وأنظمة القضيب المشترك عن المضخة الميكانيكية التقليدية.</p>
 
 <h3>11. حاقن الوقود (Fuel Injector)</h3>
-<p>
-الحاقن هو الجزء المسؤول عن إدخال الوقود إلى غرفة الاحتراق على شكل رذاذ دقيق يساعد على اختلاطه بالهواء.
-</p>
+<p>الحاقن هو الجزء المسؤول عن إدخال الوقود إلى غرفة الاحتراق على شكل رذاذ دقيق.</p>
+
+<figure style="margin:20px 0;text-align:center;">
+<svg viewBox="0 0 700 450" style="width:100%;height:auto;background:#f4f7fa;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+<rect x="275" y="45" width="150" height="260" rx="22" fill="#0c2948" stroke="#d9ad50" stroke-width="4"/>
+<rect x="310" y="70" width="80" height="150" rx="10" fill="#123b60" stroke="#e9edf3" stroke-width="2"/>
+<path d="M350 90 V245" stroke="#d9ad50" stroke-width="9"/>
+<path d="M315 135 H385" stroke="#e9edf3" stroke-width="7"/>
+<path d="M315 160 H385" stroke="#e9edf3" stroke-width="7"/>
+<path d="M330 305 L350 355 L370 305" fill="#d9ad50" stroke="#0c2948" stroke-width="3"/>
+<g stroke="#d9ad50" stroke-width="3" fill="none">
+<path d="M425 85 H560"/>
+<path d="M390 145 H560"/>
+<path d="M370 330 H560"/>
+<path d="M350 355 L300 415"/>
+</g>
+<g fill="#0c2948" font-size="17" font-weight="bold">
+<text x="565" y="90">Injector Body</text>
+<text x="565" y="150">Spring & Needle</text>
+<text x="565" y="335">Nozzle</text>
+<text x="180" y="420">Spray Holes</text>
+</g>
+<path d="M350 355 L320 405 M350 355 L340 415 M350 355 L360 415 M350 355 L380 405" stroke="#d9ad50" stroke-width="3"/>
+</svg>
+<figcaption style="color:#d9ad50;margin-top:8px;">الشكل 4: رسم توضيحي لمكونات حاقن الوقود</figcaption>
+</figure>
+
 <p><strong>الأجزاء الرئيسية:</strong></p>
 <ul>
+<li><strong>Injector Body:</strong> جسم الحاقن.</li>
 <li><strong>Nozzle:</strong> فوهة الحاقن.</li>
 <li><strong>Needle Valve:</strong> إبرة الحاقن.</li>
 <li><strong>Spring:</strong> النابض.</li>
-<li><strong>Injector Body:</strong> جسم الحاقن.</li>
 <li><strong>Fuel Inlet:</strong> مدخل الوقود.</li>
-<li><strong>Cooling Passage:</strong> مجرى التبريد، إذا كان موجوداً في التصميم.</li>
+<li><strong>Spray Holes:</strong> فتحات الرش.</li>
 </ul>
-<p><strong>طريقة العمل في الحاقن الميكانيكي التقليدي:</strong></p>
+<p><strong>طريقة العمل في الحاقن الميكانيكي:</strong></p>
 <ol>
 <li>يصل الوقود المضغوط إلى الحاقن.</li>
-<li>يرتفع الضغط على إبرة الحاقن.</li>
-<li>عندما تتحقق ظروف فتح الحاقن المحددة، ترتفع الإبرة.</li>
+<li>يؤثر ضغط الوقود على إبرة الحاقن.</li>
+<li>عند تحقق ضغط الفتح المحدد ترتفع الإبرة.</li>
 <li>يمر الوقود عبر فتحات الفوهة على شكل رذاذ.</li>
-<li>عند انتهاء الحقن ينخفض الضغط وتعود الإبرة إلى مقعدها.</li>
+<li>عند انتهاء الحقن تعود الإبرة إلى مقعدها.</li>
 </ol>
-<p>
-تختلف آلية فتح الحاقن في أنظمة الحقن الإلكترونية والهيدروليكية عن الحاقن الميكانيكي التقليدي.
-</p>
 
 <h3>12. مراحل حقن الوقود (Fuel Injection Stages)</h3>
 <ol>
-<li><strong>Start of Injection:</strong> بداية الحقن، وهي اللحظة التي يبدأ فيها دخول الوقود إلى الأسطوانة.</li>
-<li><strong>Fuel Atomization:</strong> تذرية الوقود إلى قطرات دقيقة.</li>
-<li><strong>Fuel Mixing:</strong> اختلاط الوقود بالهواء الساخن المضغوط.</li>
-<li><strong>Ignition Delay:</strong> فترة تأخر الاشتعال بين بداية الحقن وبداية الاحتراق.</li>
-<li><strong>Combustion:</strong> احتراق الوقود وإطلاق الطاقة الحرارية.</li>
+<li><strong>Start of Injection:</strong> بداية الحقن.</li>
+<li><strong>Atomization:</strong> تذرية الوقود.</li>
+<li><strong>Fuel Mixing:</strong> اختلاط الوقود بالهواء.</li>
+<li><strong>Ignition Delay:</strong> تأخر الاشتعال.</li>
+<li><strong>Combustion:</strong> الاحتراق.</li>
 <li><strong>End of Injection:</strong> نهاية الحقن.</li>
 </ol>
-<p>
-تؤثر كمية الوقود وتوقيت الحقن وجودة الرذاذ في ضغط الاحتراق الأقصى وحرارة العادم وأداء الأسطوانة.
-</p>
+<p>تؤثر كمية الوقود وتوقيت الحقن وجودة الرذاذ في ضغط الاحتراق الأقصى وحرارة العادم وأداء الأسطوانة.</p>
 
 <h3>13. توقيت الحقن (Injection Timing)</h3>
-<p>
-توقيت الحقن هو تحديد اللحظة التي يبدأ فيها رش الوقود داخل الأسطوانة بالنسبة إلى موضع المكبس وزاوية عمود المرفق.
-</p>
+<p>هو تحديد اللحظة التي يبدأ فيها رش الوقود داخل الأسطوانة بالنسبة إلى موضع المكبس وزاوية عمود المرفق.</p>
 <ul>
 <li><strong>Advanced Injection:</strong> تقديم توقيت الحقن.</li>
 <li><strong>Retarded Injection:</strong> تأخير توقيت الحقن.</li>
 <li><strong>Injection Duration:</strong> مدة الحقن.</li>
 </ul>
-<p>
-التوقيت غير الصحيح قد يؤدي إلى تغير ضغط الاحتراق وحرارة العادم واستهلاك الوقود، وقد يؤثر في سلامة المحرك. يجب عدم تعديل التوقيت دون الرجوع إلى تعليمات المصنع.
-</p>
+<p>التوقيت غير الصحيح قد يؤثر في ضغط الاحتراق وحرارة العادم واستهلاك الوقود. لا يُعدّل دون الرجوع إلى دليل المصنع.</p>
 
-<h3>14. أنظمة الحقن التقليدية والإلكترونية</h3>
-
-<p><strong>أولاً: الحقن الميكانيكي (Mechanical Fuel Injection)</strong></p>
+<h3>14. الحقن الميكانيكي والإلكتروني (Mechanical & Electronic Injection)</h3>
+<p><strong>الحقن الميكانيكي:</strong></p>
 <ul>
 <li>يعتمد على مضخة حقن ميكانيكية.</li>
-<li>تتحكم آليات ميكانيكية في كمية الوقود وتوقيته.</li>
-<li>يرتبط عمله بتصميم المضخة وآلية تشغيل المحرك.</li>
+<li>تتحكم الآليات الميكانيكية بكمية الوقود وتوقيته.</li>
+<li>تعتمد آلية تشغيله على تصميم المضخة والمحرك.</li>
 </ul>
-
-<p><strong>ثانياً: الحقن الإلكتروني (Electronic Fuel Injection)</strong></p>
+<p><strong>الحقن الإلكتروني:</strong></p>
 <ul>
 <li><strong>ECU:</strong> وحدة التحكم الإلكترونية.</li>
-<li><strong>Sensors:</strong> الحساسات التي ترسل بيانات التشغيل.</li>
-<li><strong>Actuators:</strong> المشغلات التي تنفذ أوامر التحكم.</li>
-<li><strong>Electronic Control:</strong> التحكم الإلكتروني في كمية الحقن وتوقيته وفق تصميم النظام.</li>
+<li><strong>Sensors:</strong> الحساسات.</li>
+<li><strong>Actuators:</strong> المشغلات.</li>
+<li><strong>Electronic Control:</strong> التحكم الإلكتروني.</li>
 </ul>
-<p>
-تستخدم بعض المحركات البحرية الكبيرة أنظمة إلكترونية للتحكم في الحقن وصمامات العادم، وتختلف تفاصيلها حسب الشركة المصنعة وطراز المحرك.
-</p>
+<p>تستخدم بعض المحركات البحرية أنظمة إلكترونية للتحكم في الحقن وصمامات العادم، وتختلف التفاصيل حسب الشركة المصنعة.</p>
 
-<h3>15. نظام القضيب المشترك (Common Rail System)</h3>
-<p>
-في هذا النظام يتم توفير الوقود عالي الضغط إلى مجمع مشترك (Common Rail)، ثم يتم توزيع الوقود إلى الحاقنات وفق أوامر نظام التحكم.
-</p>
+<h3>15. نظام القضيب المشترك (Common Rail)</h3>
+
+<figure style="margin:20px 0;text-align:center;">
+<svg viewBox="0 0 740 390" style="width:100%;height:auto;background:#f4f7fa;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+<rect x="35" y="145" width="145" height="70" rx="10" fill="#0c2948" stroke="#d9ad50" stroke-width="3"/>
+<rect x="225" y="145" width="145" height="70" rx="10" fill="#0c2948" stroke="#d9ad50" stroke-width="3"/>
+<rect x="415" y="100" width="245" height="45" rx="10" fill="#123b60" stroke="#d9ad50" stroke-width="3"/>
+<g fill="white" font-size="17" text-anchor="middle">
+<text x="107" y="185">High Pressure</text>
+<text x="297" y="185">Common Rail</text>
+<text x="537" y="128">Fuel Rail</text>
+</g>
+<path d="M180 180 H220 M370 180 L415 125" stroke="#d9ad50" stroke-width="5" fill="none"/>
+<g fill="#0c2948" stroke="#d9ad50" stroke-width="3">
+<rect x="450" y="225" width="55" height="75" rx="8"/>
+<rect x="540" y="225" width="55" height="75" rx="8"/>
+<rect x="630" y="225" width="55" height="75" rx="8"/>
+</g>
+<g fill="#0c2948" font-size="15" text-anchor="middle">
+<text x="477" y="325">Injector 1</text>
+<text x="567" y="325">Injector 2</text>
+<text x="657" y="325">Injector 3</text>
+</g>
+<g stroke="#d9ad50" stroke-width="3" fill="none">
+<path d="M477 145 V220 M567 145 V220 M657 145 V220"/>
+<path d="M290 215 V350 H120 V220"/>
+</g>
+<rect x="40" y="35" width="150" height="55" rx="8" fill="#123b60" stroke="#d9ad50" stroke-width="2"/>
+<text x="115" y="69" fill="white" font-size="17" text-anchor="middle">ECU</text>
+<path d="M190 65 H530 V95" stroke="#0c2948" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+<text x="355" y="50" fill="#0c2948" font-size="15">Electronic Control</text>
+</svg>
+<figcaption style="color:#d9ad50;margin-top:8px;">الشكل 5: رسم توضيحي لنظام Common Rail</figcaption>
+</figure>
+
+<p>في هذا النظام يتم ضغط الوقود وتخزينه في مجمع مشترك (Rail)، ثم يتم توزيعه إلى الحاقنات وفق أوامر نظام التحكم.</p>
 <p><strong>الأجزاء الرئيسية:</strong></p>
 <ul>
 <li><strong>High Pressure Pump:</strong> مضخة الضغط العالي.</li>
-<li><strong>Common Rail:</strong> مجمع الوقود عالي الضغط.</li>
+<li><strong>Common Rail:</strong> مجمع الوقود المشترك.</li>
 <li><strong>Pressure Sensor:</strong> حساس الضغط.</li>
-<li><strong>Pressure Control Valve:</strong> صمام التحكم بالضغط.</li>
-<li><strong>Electronic Injectors:</strong> الحاقنات الإلكترونية.</li>
+<li><strong>Control Valve:</strong> صمام التحكم.</li>
+<li><strong>Electronic Injector:</strong> الحاقن الإلكتروني.</li>
 <li><strong>ECU:</strong> وحدة التحكم الإلكترونية.</li>
 </ul>
-<p><strong>مميزات النظام:</strong></p>
-<ul>
-<li>التحكم الدقيق بضغط الوقود.</li>
-<li>التحكم بكمية وتوقيت الحقن.</li>
-<li>إمكانية تنفيذ أكثر من عملية حقن حسب تصميم المحرك.</li>
-<li>تحسين التحكم بالاحتراق والانبعاثات.</li>
-</ul>
+<p>يسمح هذا النظام بالتحكم بضغط الحقن وتوقيته وكميته وفق تصميم المحرك.</p>
 
-<h3>16. نظام الحقن الهيدروليكي (Hydraulic Fuel Injection)</h3>
-<p>
-تستخدم بعض المحركات البحرية أنظمة تعتمد على الطاقة الهيدروليكية لتشغيل عناصر الحقن أو صمامات العادم.
-</p>
+<h3>16. نظام القدرة الهيدروليكية للحقن (HPS)</h3>
+<p>تستخدم بعض المحركات البحرية أنظمة هيدروليكية لتشغيل عناصر الحقن أو صمامات العادم.</p>
 <ul>
-<li><strong>HPS - Hydraulic Power Supply:</strong> نظام إمداد القدرة الهيدروليكية.</li>
-<li><strong>HCU - Hydraulic Control Unit:</strong> وحدة التحكم الهيدروليكية.</li>
-<li><strong>ELFI - Electronic Fuel Injection:</strong> الحقن الإلكتروني للوقود في بعض تسميات الشركات.</li>
-<li><strong>Actuator:</strong> المشغل الذي يحول أمر التحكم إلى حركة ميكانيكية أو هيدروليكية.</li>
+<li><strong>HPS:</strong> نظام إمداد القدرة الهيدروليكية.</li>
+<li><strong>HCU:</strong> وحدة التحكم الهيدروليكية.</li>
+<li><strong>ELFI:</strong> تسمية تستخدم في بعض أنظمة الحقن الإلكتروني.</li>
+<li><strong>Actuator:</strong> المشغل.</li>
 </ul>
-<p>
-هذه المصطلحات ليست موحدة في جميع المحركات؛ يجب الرجوع إلى مخطط النظام ودليل الشركة المصنعة لمعرفة وظيفة كل جزء.
-</p>
+<p>هذه المصطلحات تختلف حسب الشركة المصنعة، ولا يجوز افتراض أن جميع المحركات تستخدم التصميم نفسه.</p>
 
 <h3>17. الفرق بين ضغط التغذية وضغط الحقن</h3>
 <ul>
-<li><strong>Fuel Supply Pressure:</strong> ضغط تغذية الوقود، وهو الضغط المستخدم لنقل الوقود داخل دائرة التغذية.</li>
-<li><strong>Injection Pressure:</strong> ضغط الحقن، وهو الضغط المستخدم لإدخال الوقود داخل الأسطوانة.</li>
-<li><strong>Common Rail Pressure:</strong> ضغط مجمع الوقود في نظام القضيب المشترك.</li>
-<li><strong>Hydraulic Pressure:</strong> الضغط الهيدروليكي المستخدم في تشغيل بعض مكونات النظام.</li>
+<li><strong>Fuel Supply Pressure:</strong> ضغط تغذية الوقود.</li>
+<li><strong>Injection Pressure:</strong> ضغط الحقن.</li>
+<li><strong>Common Rail Pressure:</strong> ضغط مجمع الوقود.</li>
+<li><strong>Hydraulic Pressure:</strong> الضغط الهيدروليكي.</li>
 </ul>
-<p>
-هذه ضغوط مختلفة ولا يجوز اعتبارها قراءة واحدة. قيمها التشغيلية تعتمد على نوع المحرك وتصميم نظام الحقن.
-</p>
+<p>هذه ضغوط مختلفة تماماً، ويجب الرجوع إلى دليل المحرك لمعرفة قيمها الصحيحة.</p>
 
 <h3>18. جودة الرش (Atomization Quality)</h3>
-<p>
-تعني جودة الرش مدى قدرة الحاقن على تحويل الوقود إلى قطرات صغيرة وتوزيعها بالشكل الصحيح داخل غرفة الاحتراق.
-</p>
+<p>تعني جودة الرش قدرة الحاقن على تحويل الوقود إلى قطرات دقيقة وتوزيعها بالشكل الصحيح داخل غرفة الاحتراق.</p>
 <p><strong>أسباب ضعف الرش:</strong></p>
 <ul>
-<li>انسداد فتحات الحاقن.</li>
-<li>تآكل إبرة الحاقن أو الفوهة.</li>
+<li>انسداد فتحات الفوهة.</li>
+<li>تآكل إبرة الحاقن.</li>
 <li>انخفاض ضغط الحقن.</li>
-<li>ارتفاع لزوجة الوقود عن القيمة المناسبة.</li>
-<li>تلف أجزاء الحاقن الداخلية.</li>
+<li>ارتفاع لزوجة الوقود.</li>
+<li>تلف الأجزاء الداخلية للحاقن.</li>
 </ul>
-<p>
-ضعف الرش قد يؤدي إلى احتراق غير كامل، ودخان أسود، وارتفاع حرارة العادم، وتراكم الرواسب على المكبس والصمامات.
-</p>
+<p>قد يؤدي ضعف الرش إلى احتراق غير كامل ودخان أسود وارتفاع حرارة العادم وتراكم الرواسب.</p>
 
-<h3>19. أعطال الحاقن (Fuel Injector Faults)</h3>
+<h3>19. أعطال الحاقن (Injector Faults)</h3>
 <ul>
-<li><strong>Nozzle Blockage:</strong> انسداد فتحات الفوهة.</li>
-<li><strong>Needle Sticking:</strong> التصاق إبرة الحاقن.</li>
+<li><strong>Nozzle Blockage:</strong> انسداد الفوهة.</li>
+<li><strong>Needle Sticking:</strong> التصاق الإبرة.</li>
 <li><strong>Fuel Leakage:</strong> تسرب الوقود.</li>
-<li><strong>Dribbling:</strong> تقاطر الوقود بدلاً من الرش الصحيح.</li>
-<li><strong>Poor Atomization:</strong> ضعف تذرية الوقود.</li>
-<li><strong>Incorrect Opening Pressure:</strong> ضغط فتح غير صحيح في الحاقنات التي تعتمد على ضغط الفتح الميكانيكي.</li>
+<li><strong>Dribbling:</strong> تقاطر الوقود.</li>
+<li><strong>Poor Atomization:</strong> ضعف التذرية.</li>
+<li><strong>Incorrect Opening Pressure:</strong> ضغط فتح غير صحيح في الحاقنات الميكانيكية.</li>
 </ul>
 <p><strong>النتائج المحتملة:</strong></p>
 <ul>
 <li>ارتفاع درجة حرارة العادم (EGT).</li>
-<li>اختلاف درجات حرارة العادم بين الأسطوانات.</li>
+<li>اختلاف حرارة العادم بين الأسطوانات.</li>
 <li>دخان أسود أو أبيض غير طبيعي.</li>
 <li>عدم انتظام الاحتراق.</li>
 <li>انخفاض قدرة المحرك.</li>
@@ -2252,53 +2314,45 @@ fuel:`
 </ul>
 
 <h3>20. فحص الحاقن (Injector Testing)</h3>
-<p>يجب أن يتم فحص الحاقن باستخدام معدات الاختبار المخصصة ووفق تعليمات المصنع.</p>
 <ol>
 <li>فحص الحالة الخارجية للحاقن.</li>
 <li>فحص الفوهة وفتحات الرش.</li>
 <li>فحص حركة الإبرة.</li>
 <li>فحص التسرب.</li>
 <li>فحص شكل الرش وتوزيعه.</li>
-<li>فحص ضغط الفتح للحاقنات الميكانيكية التي تتطلب ذلك.</li>
+<li>فحص ضغط الفتح للحاقنات الميكانيكية.</li>
 <li>مقارنة النتائج بالقيم المحددة في دليل المصنع.</li>
 </ol>
-<p>
-لا يجوز استخدام اليد للتحقق من تسرب الوقود عالي الضغط، ولا توجيه الرش نحو الجسم.
-</p>
+<p>يجب إجراء الاختبار بمعدات مخصصة، وعدم توجيه الرش نحو الجسم.</p>
 
-<h3>21. أعطال نظام الوقود وأسبابها</h3>
-
-<p><strong>انخفاض ضغط الوقود (Low Fuel Pressure)</strong></p>
+<h3>21. أعطال نظام الوقود (Fuel System Troubleshooting)</h3>
+<p><strong>انخفاض ضغط الوقود:</strong></p>
 <ul>
 <li>انسداد المرشحات.</li>
 <li>ضعف مضخة التغذية.</li>
 <li>دخول الهواء إلى خط السحب.</li>
-<li>انخفاض مستوى الوقود في الخزان.</li>
+<li>انخفاض مستوى الوقود.</li>
 <li>وجود تسرب في الخطوط.</li>
 </ul>
-
-<p><strong>ارتفاع لزوجة الوقود (High Fuel Viscosity)</strong></p>
+<p><strong>ارتفاع لزوجة الوقود:</strong></p>
 <ul>
 <li>انخفاض درجة حرارة الوقود.</li>
 <li>ضعف عمل السخان.</li>
-<li>خلل في صمام التحكم بالتسخين.</li>
+<li>خلل صمام التحكم بالتسخين.</li>
 </ul>
-
-<p><strong>انخفاض لزوجة الوقود (Low Fuel Viscosity)</strong></p>
+<p><strong>انخفاض اللزوجة:</strong></p>
 <ul>
 <li>ارتفاع درجة حرارة الوقود أكثر من المطلوب.</li>
-<li>استخدام وقود لا يتناسب مع إعدادات النظام.</li>
-<li>خلل في التحكم بدرجة الحرارة.</li>
+<li>اختيار وقود غير مناسب للنظام.</li>
+<li>خلل التحكم بدرجة الحرارة.</li>
 </ul>
-
-<p><strong>وجود الماء في الوقود (Water Contamination)</strong></p>
+<p><strong>وجود الماء في الوقود:</strong></p>
 <ul>
 <li>ضعف عملية الفصل.</li>
 <li>عدم تصريف الماء من الخزانات.</li>
 <li>تلوث الوقود أثناء التخزين أو التزويد.</li>
 </ul>
-
-<p><strong>انسداد المرشحات (Filter Blockage)</strong></p>
+<p><strong>انسداد المرشحات:</strong></p>
 <ul>
 <li>تراكم الرواسب والشوائب.</li>
 <li>ارتفاع فرق الضغط عبر المرشح.</li>
@@ -2307,69 +2361,37 @@ fuel:`
 
 <h3>22. جدول تشخيص الأعطال السريع</h3>
 <table>
-<tr>
-<th>العَرَض</th>
-<th>السبب المحتمل</th>
-<th>الفحص الأولي</th>
-</tr>
-<tr>
-<td>ضغط الوقود منخفض</td>
-<td>انسداد فلتر أو ضعف مضخة</td>
-<td>فحص فرق الضغط والمضخة</td>
-</tr>
-<tr>
-<td>دخان أسود</td>
-<td>ضعف الرش أو زيادة الوقود أو نقص الهواء</td>
-<td>فحص الحاقن والهواء</td>
-</tr>
-<tr>
-<td>حرارة عادم مرتفعة</td>
-<td>خلل الحقن أو الاحتراق</td>
-<td>مقارنة درجات حرارة الأسطوانات</td>
-</tr>
-<tr>
-<td>اختلاف حرارة الأسطوانات</td>
-<td>اختلاف الحقن أو الحمل</td>
-<td>فحص الحاقن وبيانات الأسطوانة</td>
-</tr>
-<tr>
-<td>دخان أبيض</td>
-<td>احتراق غير كامل أو وجود ماء أو أسباب أخرى</td>
-<td>فحص الوقود والاحتراق</td>
-</tr>
-<tr>
-<td>صعوبة التشغيل</td>
-<td>هواء في الوقود أو ضغط غير مناسب</td>
-<td>فحص التغذية والحقن</td>
-</tr>
-<tr>
-<td>اهتزاز الفاصل</td>
-<td>عدم اتزان أو مشكلة ميكانيكية</td>
-<td>إيقافه وفحصه حسب تعليمات المصنع</td>
-</tr>
+<tr><th>العرض</th><th>السبب المحتمل</th><th>الفحص</th></tr>
+<tr><td>ضغط الوقود منخفض</td><td>انسداد فلتر أو ضعف مضخة</td><td>فرق الضغط والمضخة</td></tr>
+<tr><td>دخان أسود</td><td>ضعف الرش أو زيادة الوقود أو نقص الهواء</td><td>الحاقن والهواء</td></tr>
+<tr><td>حرارة عادم مرتفعة</td><td>خلل الحقن أو الاحتراق</td><td>مقارنة حرارة الأسطوانات</td></tr>
+<tr><td>اختلاف حرارة الأسطوانات</td><td>اختلاف الحقن أو الحمل</td><td>الحاقن وبيانات الأسطوانة</td></tr>
+<tr><td>دخان أبيض</td><td>احتراق غير كامل أو وجود ماء أو أسباب أخرى</td><td>الوقود والاحتراق</td></tr>
+<tr><td>صعوبة التشغيل</td><td>هواء في الوقود أو ضغط غير مناسب</td><td>التغذية والحقن</td></tr>
+<tr><td>اهتزاز الفاصل</td><td>عدم اتزان أو مشكلة ميكانيكية</td><td>إيقافه وفحصه</td></tr>
 </table>
 
 <h3>23. الصيانة الوقائية (Preventive Maintenance)</h3>
 <ul>
 <li>مراقبة مستويات الوقود في الخزانات.</li>
 <li>تصريف الماء والرواسب حسب جدول الصيانة.</li>
-<li>فحص الفاصل الزيتي وتنظيفه في المواعيد المحددة.</li>
+<li>فحص الفاصل الزيتي وتنظيفه.</li>
 <li>مراقبة ضغط وفرق ضغط المرشحات.</li>
 <li>مراقبة درجة حرارة الوقود ولزوجته.</li>
 <li>فحص المضخات والخطوط وموانع التسرب.</li>
 <li>فحص الحاقنات وفق ساعات التشغيل وتعليمات المصنع.</li>
-<li>تسجيل القراءات والأعطال والتغييرات في سجل المحرك.</li>
+<li>تسجيل القراءات والأعطال في سجل المحرك.</li>
 </ul>
 
 <h3>24. السلامة أثناء العمل (Safety Precautions)</h3>
 <div class="note">
 <ul>
 <li>الوقود الثقيل الساخن قد يسبب حروقاً شديدة.</li>
-<li>الوقود عالي الضغط قد يخترق الجلد ويسبب إصابة خطيرة حتى لو كان الجرح صغيراً.</li>
+<li>الوقود عالي الضغط قد يخترق الجلد ويسبب إصابة خطيرة.</li>
 <li>لا تفحص تسرب الوقود باستخدام اليد.</li>
 <li>لا تفتح خطوط الوقود المضغوطة أثناء التشغيل.</li>
 <li>اعزل النظام وفرّغ الضغط وفق إجراءات المصنع قبل فك أي جزء.</li>
-<li>استخدم معدات الوقاية الشخصية المناسبة.</li>
+<li>استخدم معدات الوقاية الشخصية.</li>
 <li>أبعد مصادر اللهب والشرر عن أماكن الوقود.</li>
 <li>اتبع تصريح العمل وإجراءات العزل والتأمين المعتمدة على السفينة.</li>
 </ul>
@@ -2377,15 +2399,15 @@ fuel:`
 
 <h3>25. المصطلحات الفنية (Technical Terms)</h3>
 <table>
-<tr><th>المصطلح</th><th>المعنى بالعربية</th></tr>
+<tr><th>المصطلح</th><th>المعنى</th></tr>
 <tr><td>Fuel Oil</td><td>زيت الوقود</td></tr>
-<tr><td>Fuel Transfer Pump</td><td>مضخة نقل الوقود</td></tr>
+<tr><td>Transfer Pump</td><td>مضخة نقل الوقود</td></tr>
 <tr><td>Settling Tank</td><td>خزان الترسيب</td></tr>
 <tr><td>Service Tank</td><td>خزان الخدمة</td></tr>
 <tr><td>Purifier</td><td>الفاصل الزيتي</td></tr>
 <tr><td>Fuel Heater</td><td>سخان الوقود</td></tr>
 <tr><td>Viscosity</td><td>اللزوجة</td></tr>
-<tr><td>Fuel Filter</td><td>مرشح الوقود</td></tr>
+<tr><td>Fine Filter</td><td>المرشح الدقيق</td></tr>
 <tr><td>Booster Pump</td><td>مضخة التغذية</td></tr>
 <tr><td>Injection Pump</td><td>مضخة الحقن</td></tr>
 <tr><td>Fuel Injector</td><td>حاقن الوقود</td></tr>
@@ -2401,22 +2423,22 @@ fuel:`
 <h3>26. أسئلة المراجعة (Review Questions)</h3>
 <ol>
 <li>ما الفرق بين خزان الترسيب وخزان الخدمة؟</li>
-<li>ما وظيفة الفاصل الزيتي (Purifier)؟</li>
+<li>ما وظيفة الفاصل الزيتي؟</li>
 <li>هل يستطيع الفاصل إزالة الكبريت من الوقود؟</li>
 <li>ما الفرق بين مضخة التغذية ومضخة الحقن؟</li>
 <li>لماذا يحتاج الوقود الثقيل إلى التسخين؟</li>
 <li>ما أهمية التحكم بلزوجة الوقود؟</li>
-<li>ما وظيفة إبرة الحاقن (Needle Valve)؟</li>
-<li>ما المقصود بتذرية الوقود (Atomization)؟</li>
-<li>ما الفرق بين الحقن الميكانيكي والحقن الإلكتروني؟</li>
-<li>ما وظيفة مجمع الوقود المشترك (Common Rail)؟</li>
+<li>ما وظيفة إبرة الحاقن؟</li>
+<li>ما المقصود بتذرية الوقود؟</li>
+<li>ما الفرق بين الحقن الميكانيكي والإلكتروني؟</li>
+<li>ما وظيفة نظام Common Rail؟</li>
 <li>ما الأسباب المحتملة لارتفاع حرارة العادم؟</li>
 <li>ما الإجراءات الأساسية قبل فك خط وقود عالي الضغط؟</li>
 </ol>
 
 <h3>الخلاصة (Conclusion)</h3>
 <p>
-يعتمد نجاح نظام الوقود والحقن على جودة الوقود ومعالجته الصحيحة، وكفاءة المضخات والفواصل والمرشحات والسخانات، وسلامة نظام الحقن والحاقنات. إن مراقبة الضغط والحرارة واللزوجة ودرجات حرارة العادم تساعد على اكتشاف الأعطال مبكراً والمحافظة على كفاءة المحرك وسلامته.
+يعتمد نجاح نظام الوقود والحقن على جودة الوقود ومعالجته الصحيحة وكفاءة المضخات والفواصل والمرشحات والسخانات وسلامة نظام الحقن والحاقنات. إن مراقبة الضغط والحرارة واللزوجة ودرجات حرارة العادم تساعد على اكتشاف الأعطال مبكراً والمحافظة على كفاءة المحرك وسلامته.
 </p>
 
 `,
