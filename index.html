@@ -2444,20 +2444,642 @@ fuel:`
 `,
 
 lube:`
- <h3>نظام زيت التزييت (Lubricating Oil System)</h3>
- <p>
- يقلل الزيت الاحتكاك والتآكل ويساعد في تبريد الأجزاء
- المتحركة وتنظيفها.
- </p>
- <ul>
-  <li>مضخة الزيت (LO Pump).</li>
-  <li>مرشح الزيت (LO Filter).</li>
-  <li>مبرد الزيت (LO Cooler).</li>
-  <li>صمامات تنظيم الضغط.</li>
- </ul>
- <p>
- راقب ضغط الزيت ودرجة حرارته ومستواه وفرق الضغط عبر المرشحات.
- </p>
+ 
+<h2>نظام زيت التزييت (Lubricating Oil System)</h2>
+
+<p>
+يُعد نظام زيت التزييت من أهم الأنظمة المساعدة في المحركات البحرية. فهو المسؤول عن تقليل الاحتكاك والتآكل بين الأجزاء المتحركة، والمساعدة في تبريد بعض المكونات، وتنظيف الأسطح الداخلية، وحماية المحامل من التلف.
+</p>
+
+<div style="background:#102b46;padding:14px;border-radius:10px;margin:15px 0;border-right:4px solid #d9ad50">
+<strong style="color:#e4bd68">أهداف هذا الدرس</strong>
+<ul>
+<li>فهم دورة زيت التزييت من الخزان إلى المحرك والعودة.</li>
+<li>معرفة وظيفة المضخات والفلاتر والمبردات.</li>
+<li>فهم نظام تنقية الزيت (Purification).</li>
+<li>التمييز بين زيت النظام وزيت الأسطوانات.</li>
+<li>تشخيص انخفاض ضغط الزيت وارتفاع حرارته.</li>
+<li>معرفة الفحوصات والصيانة والسلامة.</li>
+</ul>
+</div>
+
+<h3>1. وظيفة زيت التزييت (Functions of Lubricating Oil)</h3>
+
+<p>يقوم زيت التزييت بعدة وظائف أساسية داخل المحرك:</p>
+<ol>
+<li><strong>تقليل الاحتكاك (Friction Reduction):</strong> تكوين طبقة زيتية تفصل بين الأسطح المتحركة.</li>
+<li><strong>تقليل التآكل (Wear Reduction):</strong> حماية المحامل وعمود المرفق والأجزاء المتحركة.</li>
+<li><strong>التبريد (Cooling):</strong> نقل الحرارة بعيداً عن بعض الأجزاء، وقد يستخدم لتبريد المكابس حسب تصميم المحرك.</li>
+<li><strong>التنظيف (Cleaning):</strong> حمل الرواسب والكربون والجزيئات الدقيقة إلى الفلاتر أو أجهزة التنقية.</li>
+<li><strong>منع الصدأ (Corrosion Protection):</strong> حماية الأسطح المعدنية من التآكل.</li>
+<li><strong>إحكام الخلوصات (Sealing):</strong> المساعدة في تحسين الإحكام بين بعض الأسطح المتقابلة.</li>
+</ol>
+
+<h3>2. أنواع أنظمة التزييت البحرية</h3>
+
+<p>تختلف أنظمة التزييت حسب حجم المحرك وتصميمه والشركة المصنعة.</p>
+
+<h4>أولاً: نظام التزييت الدائري (System Oil / Circulating Oil)</h4>
+<p>
+يُستخدم لتزييت المحامل الرئيسية (Main Bearings)، ومحامل عمود المرفق (Crankpin Bearings)، ومحامل الرأس المتصالب (Crosshead Bearings) في المحركات التي تستخدم هذا التصميم، بالإضافة إلى أجزاء أخرى حسب نوع المحرك.
+</p>
+
+<h4>ثانياً: زيت الأسطوانات (Cylinder Oil)</h4>
+<p>
+يُستخدم في كثير من محركات الديزل البحرية الكبيرة ثنائية الأشواط لتزييت بطانة الأسطوانة (Cylinder Liner) وحلقات المكبس (Piston Rings). ويُحقن بجرعات محددة بواسطة نظام تزييت الأسطوانات.
+</p>
+
+<div style="background:#102b46;padding:12px;border-radius:9px;margin:12px 0">
+<strong style="color:#e4bd68">ملاحظة مهمة</strong>
+<p>لا تخلط بين زيت النظام (System Oil) وزيت الأسطوانات (Cylinder Oil). في كثير من محركات الديزل البحرية ثنائية الأشواط يكون لكل منهما خزان ووظيفة ومواصفات مختلفة. اتبع دائماً دليل المحرك.</p>
+</div>
+
+<h3>3. مسار زيت التزييت الرئيسي (Main Lubricating Oil Circuit)</h3>
+
+<p>في نظام نموذجي لمحرك بحري كبير ذي خزان تصريف منفصل (Dry Sump)، تكون دورة الزيت كالتالي:</p>
+
+<div style="background:#0b2038;padding:15px;border-radius:10px;text-align:center;color:#fff;line-height:2.2">
+<div style="border:1px solid #d9ad50;padding:8px;border-radius:6px">خزان الزيت الدائري<br><strong>LO Circulating / Drain Tank</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #6386a5;padding:8px;border-radius:6px">مصفاة السحب<br><strong>Suction Strainer</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #6386a5;padding:8px;border-radius:6px">مضخة زيت التزييت<br><strong>LO Pump</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #6386a5;padding:8px;border-radius:6px">مبرد الزيت<br><strong>LO Cooler</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #6386a5;padding:8px;border-radius:6px">صمام التحكم الحراري<br><strong>Thermostatic Valve</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #6386a5;padding:8px;border-radius:6px">فلتر الزيت الدقيق<br><strong>Fine Filter</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #d9ad50;padding:8px;border-radius:6px">المحرك والمحامل والمكونات<br><strong>Main Engine</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #6386a5;padding:8px;border-radius:6px">عودة الزيت بالجاذبية<br><strong>Oil Return</strong></div>
+<div style="color:#d9ad50">↓</div>
+<div style="border:1px solid #d9ad50;padding:8px;border-radius:6px">خزان الزيت الدائري من جديد</div>
+</div>
+
+<p><strong>ملاحظة:</strong> هذا مخطط تعليمي مبسط. قد يتغير ترتيب المبرد والفلتر والصمام حسب تصميم المحرك، كما قد توجد فروع مستقلة لتبريد المكابس أو تزييت معدات أخرى.</p>
+
+<h3>4. خزان زيت التزييت (LO Circulating / Drain Tank)</h3>
+
+<p>
+يُخزن فيه زيت النظام العائد من المحرك، ويكون في كثير من السفن أسفل المحرك داخل قاع غرفة المحركات.
+</p>
+
+<p><strong>وظائف الخزان:</strong></p>
+<ol>
+<li>تجميع الزيت الراجع من المحرك.</li>
+<li>توفير كمية الزيت اللازمة لتشغيل النظام.</li>
+<li>السماح بترسب بعض الشوائب والماء في القاع.</li>
+<li>المساعدة في خروج الهواء والرغوة من الزيت.</li>
+<li>توفير نقطة لمراقبة مستوى الزيت وأخذ العينات.</li>
+</ol>
+
+<p><strong>الفحوصات:</strong></p>
+<ul>
+<li>مراقبة مستوى الزيت.</li>
+<li>مراقبة وجود الماء أو الرغوة.</li>
+<li>ملاحظة تغير اللون أو الرائحة غير الطبيعية.</li>
+<li>التأكد من عدم وجود تسربات.</li>
+<li>فحص درجة حرارة الزيت عند توفر جهاز القياس.</li>
+</ul>
+
+<h3>5. مضخة زيت التزييت (Lubricating Oil Pump)</h3>
+
+<p>
+تقوم المضخة بسحب الزيت من الخزان وإرساله إلى نظام التزييت بالضغط والتدفق المطلوبين حسب تصميم المحرك.
+</p>
+
+<h4>أنواع المضخات المستخدمة</h4>
+<ul>
+<li><strong>Screw Pump:</strong> مضخة لولبية، شائعة في أنظمة الزيت البحرية.</li>
+<li><strong>Gear Pump:</strong> مضخة تروس، تستخدم في بعض المحركات والأنظمة المساعدة.</li>
+<li><strong>Centrifugal Pump:</strong> مضخة طرد مركزي، تستخدم في بعض التطبيقات وفق التصميم.</li>
+</ul>
+
+<h4>المضخة الرئيسية والاحتياطية</h4>
+<ol>
+<li><strong>Main LO Pump:</strong> المضخة الرئيسية أثناء التشغيل.</li>
+<li><strong>Standby LO Pump:</strong> المضخة الاحتياطية التي يمكن أن تبدأ تلقائياً عند انخفاض الضغط وفق نظام التحكم.</li>
+<li><strong>Pre-lubricating Pump:</strong> مضخة التزييت المسبق، توفر الزيت قبل تشغيل المحرك أو أثناء التوقف عندما يتطلب التصميم ذلك.</li>
+</ol>
+
+<div style="margin:15px 0">
+<img src="https://i0.wp.com/chiefengineerlog.com/wp-content/uploads/2022/05/dsc01741.jpg?fit=2048%2C1536&amp;ssl=1" alt="Marine engine cylinder lubrication pump assembly" style="width:100%;border-radius:9px">
+<p style="color:#d9ad50"><strong>صورة حقيقية:</strong> مجموعة مضخة تزييت الأسطوانات البحرية (Cylinder Lubrication Pump Assembly)، وليست مضخة التزييت الدائري الرئيسية.</p>
+</div>
+
+<h3>6. مضخة التزييت المسبق (Pre-lubricating Pump)</h3>
+
+<p>
+تُستخدم لتوفير الزيت قبل بدء دوران المحرك، أو لتدوير الزيت أثناء توقفه عندما يطلب نظام المحرك ذلك.
+</p>
+
+<p><strong>أهميتها:</strong></p>
+<ol>
+<li>تقليل بدء التشغيل الجاف (Dry Start).</li>
+<li>توفير طبقة زيتية أولية على المحامل.</li>
+<li>المساعدة في وصول الزيت إلى أجزاء المحرك قبل التشغيل.</li>
+<li>المحافظة على التزييت المسبق أثناء بعض حالات التوقف.</li>
+</ol>
+
+<p>
+لا تفترض أن كل المحركات تستخدم مضخة مستقلة أو تعمل بالطريقة نفسها؛ راجع تعليمات التشغيل الخاصة بالمحرك.
+</p>
+
+<h3>7. مصفاة السحب (Suction Strainer)</h3>
+
+<p>
+توجد قبل المضخة لحجز الجزيئات الكبيرة ومنع دخولها إلى المضخة.
+</p>
+
+<p><strong>علامات انسدادها:</strong></p>
+<ul>
+<li>انخفاض ضغط السحب.</li>
+<li>زيادة فرق الضغط إن كان هناك قياس متاح.</li>
+<li>صدور صوت غير طبيعي من المضخة.</li>
+<li>ضعف تدفق الزيت.</li>
+</ul>
+
+<p><strong>الفحص:</strong> عزل المعدة وفق الإجراءات، والتأكد من تفريغ الضغط، ثم تنظيف المصفاة وفحصها بحثاً عن التلف أو الرواسب.</p>
+
+<h3>8. مبرد زيت التزييت (Lubricating Oil Cooler)</h3>
+
+<p>
+يعمل على خفض حرارة الزيت والمحافظة على درجة حرارة مناسبة قبل دخوله إلى المحرك.
+</p>
+
+<p><strong>أنواع المبردات:</strong></p>
+<ul>
+<li><strong>Plate Type Cooler:</strong> مبرد صفائحي.</li>
+<li><strong>Shell and Tube Cooler:</strong> مبرد أنابيب وغلاف.</li>
+</ul>
+
+<p><strong>كيف يعمل؟</strong></p>
+<p>
+يمر الزيت في مسار داخل المبرد، بينما يمر ماء التبريد في مسار منفصل. تنتقل الحرارة من الزيت إلى ماء التبريد من دون اختلاط السائلين في الحالة الطبيعية.
+</p>
+
+<p><strong>أسباب ارتفاع حرارة الزيت:</strong></p>
+<ol>
+<li>ضعف تدفق مياه التبريد.</li>
+<li>اتساخ أسطح التبادل الحراري.</li>
+<li>وجود ترسبات داخل المبرد.</li>
+<li>خلل في صمام التحكم الحراري.</li>
+<li>ارتفاع الحمل أو الحرارة التشغيلية للمحرك.</li>
+<li>وجود خلل في تدفق الزيت أو نظام التزييت.</li>
+</ol>
+
+<h3>9. صمام التحكم الحراري (Thermostatic / Temperature Control Valve)</h3>
+
+<p>
+يتحكم في مسار الزيت بين المبرد ومسار التجاوز (Bypass)، بهدف المحافظة على درجة حرارة الزيت المطلوبة.
+</p>
+
+<p><strong>وظيفته:</strong></p>
+<ul>
+<li>عندما يكون الزيت بارداً، قد يسمح بمرور جزء أكبر منه عبر مسار التجاوز.</li>
+<li>عندما ترتفع الحرارة، يوجه كمية أكبر عبر المبرد.</li>
+<li>يساعد في استقرار درجة حرارة الزيت عند مدخل المحرك.</li>
+</ul>
+
+<p>
+قد يكون الصمام ثلاثي الاتجاهات (Three-way Valve)، ويختلف تصميمه وضبطه حسب المصنع.
+</p>
+
+<h3>10. فلتر زيت التزييت (Lubricating Oil Filter)</h3>
+
+<p>
+يعمل على إزالة الجزيئات والشوائب الدقيقة من الزيت قبل وصوله إلى الأجزاء الحساسة.
+</p>
+
+<h4>أنواع الفلاتر</h4>
+<ol>
+<li><strong>Full Flow Filter:</strong> فلتر يمر عبره كامل تدفق الزيت المصمم له.</li>
+<li><strong>Automatic Back-flushing Filter:</strong> فلتر تنظيف ذاتي يعكس أو يوجه التدفق لتنظيف عناصره حسب تصميمه.</li>
+<li><strong>Duplex Filter:</strong> فلتر مزدوج يسمح بتحويل مسار الزيت بين وحدتين وفق إجراءات التشغيل.</li>
+<li><strong>Bypass Filter:</strong> فلتر يعمل على فرع جانبي من التدفق لتنقية جزء من الزيت.</li>
+</ol>
+
+<p><strong>مؤشر مهم:</strong> فرق الضغط عبر الفلتر (Differential Pressure) يساعد على معرفة حالة الفلتر. ارتفاعه قد يشير إلى انسداد أو تقييد في التدفق، لكن يجب تفسير القراءة حسب تعليمات المصنع وحالة التشغيل.</p>
+
+<h3>11. جهاز تنقية الزيت بالطرد المركزي (LO Purifier)</h3>
+
+<p>
+يستخدم لتنقية الزيت من الماء والرواسب والجزيئات الدقيقة عن طريق قوة الطرد المركزي.
+</p>
+
+<p><strong>مكونات أساسية:</strong></p>
+<ul>
+<li>Bowl: وعاء الفصل الدوار.</li>
+<li>Disc Stack: مجموعة الأقراص.</li>
+<li>Feed Pump: مضخة التغذية.</li>
+<li>Heater: سخان الزيت عند الحاجة.</li>
+<li>Water Outlet: مخرج الماء.</li>
+<li>Sludge Space: منطقة تجمع الحمأة.</li>
+</ul>
+
+<p><strong>مبدأ العمل:</strong></p>
+<ol>
+<li>يصل الزيت إلى جهاز الفصل.</li>
+<li>يدور الوعاء بسرعة عالية.</li>
+<li>تتحرك المواد الأعلى كثافة نحو الخارج.</li>
+<li>ينفصل الماء والرواسب عن الزيت.</li>
+<li>يخرج الزيت المنقى من المسار المخصص له.</li>
+</ol>
+
+<p>
+قد يعمل جهاز التنقية في دائرة مستقلة تسحب الزيت من خزان النظام وتعيده إليه، ولا يعني ذلك أن كامل تدفق زيت المحرك يمر عبر جهاز التنقية في كل لحظة.
+</p>
+
+<h3>12. الفرق بين الفلتر والـ Purifier</h3>
+
+<table style="width:100%;border-collapse:collapse">
+<tr style="background:#173a5b">
+<th style="padding:8px;border:1px solid #55718c">العنصر</th>
+<th style="padding:8px;border:1px solid #55718c">الوظيفة</th>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">Filter</td>
+<td style="padding:8px;border:1px solid #55718c">حجز الجزيئات والشوائب حسب دقة عنصر الترشيح.</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">Purifier</td>
+<td style="padding:8px;border:1px solid #55718c">فصل الماء والرواسب والمواد المختلفة الكثافة بالطرد المركزي.</td>
+</tr>
+</table>
+
+<h3>13. أجزاء المحرك التي تحتاج إلى التزييت</h3>
+
+<p>يصل زيت النظام إلى أجزاء مختلفة بحسب تصميم المحرك، ومنها:</p>
+<ol>
+<li><strong>Main Bearings:</strong> المحامل الرئيسية لعمود المرفق.</li>
+<li><strong>Crankpin Bearings:</strong> محامل مسامير عمود المرفق.</li>
+<li><strong>Crosshead Bearings:</strong> محامل الرأس المتصالب في محركات Crosshead.</li>
+<li><strong>Thrust Bearing:</strong> محمل الدفع.</li>
+<li><strong>Camshaft Bearings:</strong> محامل عمود الكامات في المحركات التي تستخدمه.</li>
+<li><strong>Gear Train:</strong> مجموعة التروس، حسب نظام التزييت.</li>
+<li><strong>Piston Cooling:</strong> تبريد المكابس بالزيت في المحركات المصممة لذلك.</li>
+</ol>
+
+<p>
+ليس من الضروري أن تكون جميع هذه الأجزاء موجودة أو مزيتة بالطريقة نفسها في كل محرك.
+</p>
+
+<h3>14. تزييت المحامل (Bearing Lubrication)</h3>
+
+<p>
+تحتاج المحامل إلى تدفق زيت مستمر لتكوين طبقة زيتية تفصل بين الأسطح المعدنية.
+</p>
+
+<p><strong>ماذا يحدث عند فقدان طبقة الزيت؟</strong></p>
+<ul>
+<li>يزداد الاحتكاك.</li>
+<li>ترتفع درجة حرارة المحمل.</li>
+<li>يزداد التآكل.</li>
+<li>قد يحدث تلف شديد للمحمل وعمود المرفق.</li>
+</ul>
+
+<p><strong>أهم القراءات:</strong></p>
+<ul>
+<li>ضغط الزيت عند مدخل المحرك.</li>
+<li>درجة حرارة الزيت.</li>
+<li>درجة حرارة المحامل إن كانت مراقبة.</li>
+<li>فرق الضغط عبر الفلاتر.</li>
+<li>أي إنذار متعلق بضغط الزيت أو حرارة المحامل.</li>
+</ul>
+
+<h3>15. تبريد المكبس بالزيت (Piston Cooling Oil)</h3>
+
+<p>
+في بعض المحركات البحرية الكبيرة يُستخدم زيت النظام لتبريد المكابس، حيث ينتقل الزيت إلى قنوات أو تجاويف مخصصة داخل المكبس ثم يعود إلى النظام.
+</p>
+
+<p><strong>الهدف:</strong></p>
+<ol>
+<li>امتصاص جزء من الحرارة الناتجة عن الاحتراق.</li>
+<li>تقليل درجة حرارة جسم المكبس.</li>
+<li>المساعدة في حماية حلقات المكبس ومكوناته.</li>
+</ol>
+
+<p>
+تختلف طريقة توصيل الزيت إلى المكبس بين الأنظمة، فقد تستخدم أنابيب متأرجحة (Swinging Pipes) أو ترتيبات أخرى يحددها المصنع.
+</p>
+
+<h3>16. زيت الأسطوانات (Cylinder Lubrication)</h3>
+
+<p>
+في كثير من المحركات البحرية الكبيرة ثنائية الأشواط، يُحقن زيت الأسطوانات على جدار بطانة الأسطوانة لتزييت حلقات المكبس والبطانة والمساعدة في التحكم بالتآكل والتعادل الكيميائي للأحماض الناتجة عن الاحتراق.
+</p>
+
+<div style="margin:15px 0">
+<img src="https://i0.wp.com/chiefengineerlog.com/wp-content/uploads/2022/05/dsc01741.jpg?fit=2048%2C1536&amp;ssl=1" alt="Cylinder oil lubricator pump on marine engine" style="width:100%;border-radius:9px">
+<p style="color:#d9ad50"><strong>مجموعة تزييت الأسطوانات:</strong> مثال حقيقي على معدات ضخ زيت الأسطوانات.</p>
+</div>
+
+<p><strong>مكونات النظام قد تشمل:</strong></p>
+<ul>
+<li>Cylinder Oil Tank: خزان زيت الأسطوانات.</li>
+<li>Lubricator: وحدة أو جهاز التزييت.</li>
+<li>Quills: فوهات أو نقاط حقن الزيت في البطانة.</li>
+<li>Dosing Pump: مضخة تحديد الجرعة.</li>
+<li>Control System: نظام التحكم بكمية الزيت وتوقيت التغذية.</li>
+</ul>
+
+<p>
+تختلف أنظمة التزييت بين المحركات التقليدية والأنظمة الإلكترونية الحديثة، وتحدد الشركة المصنعة معدل التغذية المناسب.
+</p>
+
+<h3>17. فوهات تزييت الأسطوانة (Lubricating Quills)</h3>
+
+<p>
+تُركب فوهات التزييت في مواضع محددة حول بطانة الأسطوانة، وتقوم بإدخال زيت الأسطوانات إلى سطح البطانة.
+</p>
+
+<p><strong>أسباب ضعف التزييت:</strong></p>
+<ul>
+<li>انسداد إحدى الفوهات.</li>
+<li>خلل في مضخة الجرعات.</li>
+<li>وجود هواء في خطوط الزيت.</li>
+<li>تسرب في الأنابيب أو الوصلات.</li>
+<li>إعداد غير صحيح لمعدل التغذية.</li>
+</ul>
+
+<p>
+لا تفك الفوهات أو خطوط الزيت أثناء التشغيل، واتبع تعليمات العزل وتفريغ الضغط الخاصة بالمحرك.
+</p>
+
+<h3>18. خواص زيت التزييت (Lubricating Oil Properties)</h3>
+
+<ol>
+<li><strong>Viscosity:</strong> اللزوجة، وهي مقاومة الزيت للتدفق.</li>
+<li><strong>Viscosity Index:</strong> مؤشر تغير اللزوجة مع الحرارة.</li>
+<li><strong>TBN:</strong> الرقم القاعدي الكلي، ويُستخدم لتقييم القدرة على معادلة الأحماض.</li>
+<li><strong>Flash Point:</strong> نقطة الوميض.</li>
+<li><strong>Water Content:</strong> محتوى الماء.</li>
+<li><strong>Oxidation:</strong> الأكسدة وتغير خواص الزيت مع الزمن والحرارة.</li>
+<li><strong>Insolubles:</strong> المواد غير الذائبة والرواسب.</li>
+</ol>
+
+<p>
+يجب اختيار نوع الزيت ومواصفاته بناءً على توصيات الشركة المصنعة وتحليل الزيت، وليس على التخمين أو لون الزيت وحده.
+</p>
+
+<h3>19. تحليل زيت التزييت (LO Analysis)</h3>
+
+<p>
+يساعد تحليل عينة الزيت على اكتشاف التلوث والتآكل وتدهور خواص الزيت قبل حدوث عطل كبير.
+</p>
+
+<p><strong>أهم الاختبارات:</strong></p>
+<ul>
+<li>Viscosity Test: اختبار اللزوجة.</li>
+<li>TBN Test: اختبار الرقم القاعدي.</li>
+<li>Water Content: قياس نسبة الماء.</li>
+<li>Insolubles: قياس المواد غير الذائبة.</li>
+<li>Wear Metals: تحليل معادن التآكل.</li>
+<li>Oxidation: فحص الأكسدة.</li>
+</ul>
+
+<p><strong>أمثلة على دلالات التحليل:</strong></p>
+<ul>
+<li>ارتفاع الحديد قد يشير إلى تآكل بعض الأجزاء الحديدية.</li>
+<li>وجود الماء قد يشير إلى تسرب أو تكاثف أو تلوث.</li>
+<li>تغير اللزوجة قد يشير إلى تلوث بالوقود أو تدهور الزيت أو عوامل أخرى.</li>
+<li>ارتفاع المواد غير الذائبة قد يدل على زيادة الرواسب أو ضعف التنقية.</li>
+</ul>
+
+<p>
+يجب تفسير نتائج التحليل بمقارنتها بالتحاليل السابقة وحدود المصنع، وليس بالاعتماد على نتيجة منفردة.
+</p>
+
+<h3>20. أجهزة القياس والحماية (Instrumentation & Protection)</h3>
+
+<ul>
+<li><strong>LO Pressure Gauge:</strong> مقياس ضغط الزيت.</li>
+<li><strong>LO Temperature Indicator:</strong> مؤشر درجة حرارة الزيت.</li>
+<li><strong>Differential Pressure Gauge:</strong> مقياس فرق الضغط عبر الفلتر.</li>
+<li><strong>Level Indicator:</strong> مؤشر مستوى الزيت في الخزان.</li>
+<li><strong>Low Pressure Alarm:</strong> إنذار انخفاض ضغط الزيت.</li>
+<li><strong>High Temperature Alarm:</strong> إنذار ارتفاع حرارة الزيت.</li>
+<li><strong>Oil Mist Detector:</strong> جهاز كشف رذاذ الزيت داخل علبة المرفق في المحركات المزودة به.</li>
+</ul>
+
+<p>
+تختلف حدود الإنذار والإبطاء والإيقاف التلقائي حسب المحرك. لا تعتمد أرقاماً عامة بدلاً من بيانات المصنع.
+</p>
+
+<h3>21. عطل انخفاض ضغط الزيت (Low LO Pressure)</h3>
+
+<p><strong>الأعراض:</strong></p>
+<ul>
+<li>انخفاض قراءة ضغط الزيت.</li>
+<li>ظهور إنذار Low LO Pressure.</li>
+<li>احتمال تشغيل المضخة الاحتياطية تلقائياً.</li>
+<li>احتمال حدوث إبطاء أو إيقاف للمحرك وفق نظام الحماية.</li>
+</ul>
+
+<p><strong>الأسباب المحتملة:</strong></p>
+<ol>
+<li>انخفاض مستوى الزيت في الخزان.</li>
+<li>انسداد مصفاة السحب.</li>
+<li>خلل في مضخة الزيت.</li>
+<li>تسرب في خط الزيت.</li>
+<li>خلل في صمام تنظيم الضغط.</li>
+<li>تآكل المضخة أو وجود مشكلة في السحب.</li>
+<li>خلل في حساس الضغط أو دائرة القياس.</li>
+<li>زيادة الخلوصات في بعض المحامل أو وجود تسرب داخلي كبير.</li>
+</ol>
+
+<p><strong>خطوات الفحص الأولية:</strong></p>
+<ol>
+<li>التعامل مع الإنذار وفق تعليمات التشغيل والحماية فوراً.</li>
+<li>التحقق من قراءة الضغط من جهاز مستقل إذا كان ذلك آمناً ومتاحاً.</li>
+<li>فحص مستوى الزيت.</li>
+<li>التأكد من حالة المضخة الرئيسية والاحتياطية.</li>
+<li>فحص مصفاة السحب والفلاتر وفرق الضغط.</li>
+<li>فحص التسربات والصمامات وخطوط الزيت.</li>
+<li>فحص الحساس ودائرة القياس عند الحاجة.</li>
+</ol>
+
+<div style="background:#482a25;padding:12px;border-radius:9px;margin:12px 0">
+<strong style="color:#ffcf9e">تحذير سلامة</strong>
+<p>انخفاض ضغط زيت التزييت قد يؤدي إلى تلف سريع للمحامل. لا تتجاوز نظام الحماية ولا تستمر في تشغيل المحرك لمجرد اختفاء الإنذار. اتبع تعليمات المصنع وإجراءات السفينة.</p>
+</div>
+
+<h3>22. عطل ارتفاع حرارة الزيت (High LO Temperature)</h3>
+
+<p><strong>الأسباب المحتملة:</strong></p>
+<ol>
+<li>ضعف تدفق مياه التبريد.</li>
+<li>اتساخ أو انسداد مبرد الزيت.</li>
+<li>خلل في صمام التحكم الحراري.</li>
+<li>زيادة الحمل أو ارتفاع الحرارة التشغيلية.</li>
+<li>تدفق زيت غير طبيعي.</li>
+<li>تلوث الزيت أو تدهور خواصه.</li>
+</ol>
+
+<p><strong>الفحص:</strong></p>
+<ol>
+<li>مراجعة درجة حرارة الزيت قبل المبرد وبعده إن توفرت القراءات.</li>
+<li>فحص ضغط وتدفق مياه التبريد.</li>
+<li>فحص حالة المبرد.</li>
+<li>التحقق من عمل صمام التحكم الحراري.</li>
+<li>مراجعة الحمل وقراءات المحرك.</li>
+<li>مقارنة النتائج ببيانات المصنع.</li>
+</ol>
+
+<h3>23. ارتفاع فرق الضغط عبر الفلتر (High Differential Pressure)</h3>
+
+<p><strong>الأسباب:</strong></p>
+<ul>
+<li>تراكم الشوائب في عنصر الفلتر.</li>
+<li>ضعف التنظيف الذاتي في الفلتر الأوتوماتيكي.</li>
+<li>لزوجة زيت مرتفعة بسبب انخفاض درجة الحرارة.</li>
+<li>خلل في مؤشر فرق الضغط.</li>
+</ul>
+
+<p><strong>الإجراء:</strong></p>
+<ol>
+<li>مراجعة قراءة فرق الضغط.</li>
+<li>التحقق من درجة حرارة الزيت.</li>
+<li>فحص عمل نظام التنظيف الذاتي.</li>
+<li>تحويل مسار الفلتر أو استخدام الوحدة الاحتياطية فقط وفق تصميم النظام والإجراء المعتمد.</li>
+<li>تنظيف أو صيانة الفلتر بعد تأمين النظام.</li>
+</ol>
+
+<h3>24. جدول تشخيص الأعطال (Troubleshooting Table)</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<tr style="background:#173a5b">
+<th style="padding:8px;border:1px solid #55718c">العطل</th>
+<th style="padding:8px;border:1px solid #55718c">أسباب محتملة</th>
+<th style="padding:8px;border:1px solid #55718c">الفحص</th>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">Low LO Pressure</td>
+<td style="padding:8px;border:1px solid #55718c">نقص الزيت، مضخة، انسداد أو تسرب</td>
+<td style="padding:8px;border:1px solid #55718c">المستوى والمضخة والسحب والضغط</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">High LO Temperature</td>
+<td style="padding:8px;border:1px solid #55718c">مبرد أو مياه تبريد أو صمام</td>
+<td style="padding:8px;border:1px solid #55718c">التدفق وفرق الحرارة والصمام</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">High Filter DP</td>
+<td style="padding:8px;border:1px solid #55718c">انسداد الفلتر أو زيت بارد</td>
+<td style="padding:8px;border:1px solid #55718c">فرق الضغط والحرارة والتنظيف</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">Oil Foaming</td>
+<td style="padding:8px;border:1px solid #55718c">هواء أو تلوث أو مستوى غير مناسب</td>
+<td style="padding:8px;border:1px solid #55718c">الخزان والسحب والعودة</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">Water in Oil</td>
+<td style="padding:8px;border:1px solid #55718c">تسرب مبرد أو مصدر تلوث آخر</td>
+<td style="padding:8px;border:1px solid #55718c">تحليل الزيت وفحص المبرد</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #55718c">Abnormal Bearing Temperature</td>
+<td style="padding:8px;border:1px solid #55718c">ضعف التزييت أو حمل أو تلف محمل</td>
+<td style="padding:8px;border:1px solid #55718c">الضغط والحرارة والتحليل والفحص</td>
+</tr>
+</table>
+
+<h3>25. الصيانة الوقائية (Preventive Maintenance)</h3>
+
+<h4>الفحوصات اليومية</h4>
+<ul>
+<li>مراقبة مستوى الزيت.</li>
+<li>تسجيل ضغط الزيت ودرجة حرارته.</li>
+<li>مراقبة فرق ضغط الفلاتر.</li>
+<li>ملاحظة التسربات والضوضاء غير الطبيعية.</li>
+<li>مراجعة الإنذارات وقراءات المحامل.</li>
+</ul>
+
+<h4>الفحوصات الدورية</h4>
+<ul>
+<li>تنظيف مصافي السحب وفق جدول الصيانة.</li>
+<li>فحص المضخات والاحتياطيات.</li>
+<li>فحص مبرد الزيت.</li>
+<li>اختبار أجهزة القياس والحماية.</li>
+<li>فحص جهاز التنقية والطرد المركزي.</li>
+<li>أخذ عينات الزيت وتحليلها.</li>
+<li>فحص الأنابيب والوصلات والصمامات.</li>
+</ul>
+
+<h3>26. السلامة أثناء العمل (Safety Precautions)</h3>
+
+<ol>
+<li>ارتداء معدات الوقاية الشخصية المناسبة (PPE).</li>
+<li>تطبيق العزل ووضع بطاقة التحذير (LOTO) قبل أعمال الصيانة.</li>
+<li>التأكد من انخفاض الضغط وتفريغ الخطوط قبل الفك.</li>
+<li>الحذر من الزيت الساخن والأسطح الحارة.</li>
+<li>تنظيف أي انسكاب فوراً لتجنب الانزلاق.</li>
+<li>عدم تشغيل المضخة وهي جافة.</li>
+<li>عدم فتح خطوط الضغط أثناء التشغيل.</li>
+<li>التخلص من الزيت المستعمل وفق إجراءات السفينة واللوائح البيئية.</li>
+</ol>
+
+<h3>27. المصطلحات الفنية (Technical Terms)</h3>
+
+<table style="width:100%;border-collapse:collapse">
+<tr style="background:#173a5b">
+<th style="padding:7px;border:1px solid #55718c">English</th>
+<th style="padding:7px;border:1px solid #55718c">العربية</th>
+</tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Lubricating Oil</td><td style="padding:7px;border:1px solid #55718c">زيت التزييت</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Circulating Oil</td><td style="padding:7px;border:1px solid #55718c">زيت النظام الدائري</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Cylinder Oil</td><td style="padding:7px;border:1px solid #55718c">زيت الأسطوانات</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">LO Pump</td><td style="padding:7px;border:1px solid #55718c">مضخة زيت التزييت</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Standby Pump</td><td style="padding:7px;border:1px solid #55718c">المضخة الاحتياطية</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Pre-lubrication</td><td style="padding:7px;border:1px solid #55718c">التزييت المسبق</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Suction Strainer</td><td style="padding:7px;border:1px solid #55718c">مصفاة السحب</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Oil Cooler</td><td style="padding:7px;border:1px solid #55718c">مبرد الزيت</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Thermostatic Valve</td><td style="padding:7px;border:1px solid #55718c">صمام التحكم الحراري</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Fine Filter</td><td style="padding:7px;border:1px solid #55718c">فلتر دقيق</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Purifier</td><td style="padding:7px;border:1px solid #55718c">جهاز التنقية بالطرد المركزي</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Differential Pressure</td><td style="padding:7px;border:1px solid #55718c">فرق الضغط</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Viscosity</td><td style="padding:7px;border:1px solid #55718c">اللزوجة</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Bearing</td><td style="padding:7px;border:1px solid #55718c">محمل</td></tr>
+<tr><td style="padding:7px;border:1px solid #55718c">Oil Mist Detector</td><td style="padding:7px;border:1px solid #55718c">كاشف رذاذ الزيت</td></tr>
+</table>
+
+<h3>28. أسئلة المراجعة (Review Questions)</h3>
+
+<ol>
+<li>ما الوظائف الأساسية لزيت التزييت داخل المحرك؟</li>
+<li>ما الفرق بين زيت النظام وزيت الأسطوانات؟</li>
+<li>ما مسار الزيت من الخزان حتى عودته؟</li>
+<li>ما وظيفة مضخة التزييت الاحتياطية؟</li>
+<li>لماذا نستخدم مضخة التزييت المسبق؟</li>
+<li>ما الفرق بين الفلتر وجهاز التنقية بالطرد المركزي؟</li>
+<li>ما وظيفة مبرد الزيت؟</li>
+<li>ماذا يعني ارتفاع فرق الضغط عبر الفلتر؟</li>
+<li>اذكر خمسة أسباب محتملة لانخفاض ضغط الزيت.</li>
+<li>لماذا يعتبر استمرار انخفاض ضغط الزيت خطراً على المحامل؟</li>
+</ol>
+
+<h3>29. مراجع فنية للتعلم</h3>
+
+<ul>
+<li><a href="https://www.wartsila.com/encyclopedia/term/main-engine-lubricating-oil-system" target="_blank" rel="noopener">Wärtsilä Encyclopedia – Main Engine Lubricating Oil System</a></li>
+<li><a href="https://appassets.softecksblog.in/marine_engineering/assets/Marine_Auxiliary_Machinery/7.htm" target="_blank" rel="noopener">Marine Engineering – Lubricating Oil System</a></li>
+<li><a href="https://chiefengineerlog.com/2022/05/02/two-stroke-main-engine-cylinder-lubrication-explained/" target="_blank" rel="noopener">Chief Engineer's Log – Cylinder Lubrication</a></li>
+</ul>
+
+<h3>الخلاصة (Conclusion)</h3>
+
+<p>
+يعتمد أداء المحرك البحري وسلامة أجزائه المتحركة على وصول زيت التزييت بضغط وتدفق ودرجة حرارة مناسبة. وتؤدي المضخات والمبردات والفلاتر وأجهزة التنقية دوراً أساسياً في المحافظة على جودة الزيت واستمرار دورته.
+</p>
+
+<p>
+إن مراقبة ضغط الزيت وحرارته وفرق ضغط الفلاتر وتحليل العينات تساعد على اكتشاف المشكلات مبكراً. ويجب دائماً الرجوع إلى دليل الشركة المصنعة عند تحديد قيم التشغيل أو إجراءات الصيانة.
+</p>
+
 `,
 
 cooling:`
