@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06172d">
+<title>زكريا بدر بحرية | الهندسة البحرية</title>
+<style>
+:root{
+ --navy:#06172d;--blue:#0c2948;--blue2:#123b60;
+ --gold:#d9ad50;--light:#e9edf3;--muted:#b9c6d5;
+ --line:rgba(217,173,80,.48);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;font-family:Arial,Tahoma,sans-serif;
+ background:var(--navy);color:var(--light);line-height:1.9;
+}
+header{
+ text-align:center;padding:25px 14px 20px;
+ background:linear-gradient(125deg,#04101f,#0c2948 65%,#123b60);
+ border-bottom:2px solid var(--gold);
+}
+header h1{margin:0;color:var(--gold);font-size:clamp(23px,5vw,34px)}
+header .english{margin:2px 0 0;color:#fff;letter-spacing:3px;font-size:12px}
+header .subtitle{margin:8px 0 0;color:var(--muted);font-size:13px}
+nav{
+ position:sticky;top:0;z-index:10;display:flex;justify-content:center;
+ flex-wrap:wrap;gap:8px;padding:11px 8px;
+ background:rgba(5,20,37,.97);border-bottom:1px solid var(--line);
+ backdrop-filter:blur(8px)
+}
+button,.btn{
+ background:var(--blue2);color:white;border:1px solid var(--gold);
+ border-radius:8px;padding:10px 16px;cursor:pointer;font-size:14px;
+ text-decoration:none;display:inline-block;font-family:inherit;
+}
+button:hover,.btn:hover{background:var(--gold);color:var(--navy)}
+.hero{
+ width:100%;height:clamp(230px,48vw,460px);
+ background-image:linear-gradient(180deg,rgba(6,23,45,.02),rgba(6,23,45,.16)),
+ url("https://raw.githubusercontent.com/zakaria-mariners/zakaria-marine/8dfe1a8e4788030901ba1d7d6e6124ca1bdddfbc/file_00000000d0988210a6244be320905af9.png");
+ background-position:center;background-size:cover;background-repeat:no-repeat;
+ background-color:var(--navy);
+}
+.hero-text{
+ text-align:center;padding:23px 15px 26px;
+ background:linear-gradient(120deg,#0c2948,#06172d);
+ border-bottom:1px solid var(--gold)
+}
+.hero-text h2{color:var(--gold);font-size:clamp(22px,4vw,29px);margin:0 0 7px}
+.hero-text p{max-width:760px;margin:0 auto 15px;color:var(--light)}
+main{max-width:1100px;margin:auto;padding:25px 15px 45px}
+.section-title{color:var(--gold);text-align:center;margin:10px 0 24px;font-size:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{
+ background:linear-gradient(145deg,#102d4b,#091d34);
+ border:1px solid var(--line);border-radius:13px;padding:19px;
+ text-align:center;cursor:pointer;transition:transform .2s,border-color .2s;
+ min-height:112px;display:flex;flex-direction:column;justify-content:center
+}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);background:#163b5d}
+.card h3{color:var(--gold);margin:0 0 5px;font-size:18px}
+.card p{color:var(--muted);margin:0;font-size:13px;direction:ltr}
+.page{display:none}.page.active{display:block}
+.page-heading{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px}
+.lesson-list{display:grid;gap:11px}
+.lesson-item{
+ display:block;width:100%;text-align:right;padding:14px 16px;
+ background:#102d4b;color:#fff;border:1px solid var(--line);
+ border-radius:9px;cursor:pointer;font-size:16px;font-family:inherit
+}
+.lesson-item:hover{background:#17436a;color:var(--gold)}
+.content-box{
+ background:linear-gradient(145deg,#102b49,#071a30);
+ border:1px solid var(--line);border-top:4px solid var(--gold);
+ border-radius:12px;padding:22px;margin-top:18px;
+ box-shadow:0 8px 25px rgba(0,0,0,.22)
+}
+.lesson-content h3,.content-box h3{color:var(--gold);border-bottom:1px solid #69562f;padding-bottom:7px}
+.lesson-content p,.lesson-content li,.content-box p{color:#e4eaf1}
+.lesson-content ul,.lesson-content ol{padding-right:25px}
+.note{background:#173653;border-right:4px solid var(--gold);padding:12px 15px;margin:18px 0;border-radius:5px}
+.back{margin:12px 0 16px}
+.library-list{display:grid;gap:13px}
+.book{
+ padding:16px;background:#0b223c;border:1px solid var(--line);
+ border-radius:10px;display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap
+}
+.book h3{margin:0;color:var(--gold);font-size:16px}
+.book p{margin:3px 0 0;color:var(--muted);font-size:13px}
+footer{
+ text-align:center;padding:22px 10px;background:#04101f;
+ border-top:2px solid var(--gold);color:var(--muted);font-size:13px
+}
+a{color:var(--gold)}
+@media(max-width:520px){
+ header{padding:20px 10px}
+ nav{gap:6px}
+ nav button{padding:8px 10px;font-size:13px}
+ main{padding:18px 12px 35px}
+ .content-box{padding:15px}
+ .book{align-items:flex-start}
+}
+ .lesson-image{
+ display:block;
+ width:100%;
+ max-width:680px;
+ max-height:430px;
+ object-fit:contain;
+ margin:20px auto;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#fff;
+ padding:5px;
+}
+
+.image-caption{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ margin-top:-12px;
+}
+
+.note{
+ background:#173653;
+ border-right:4px solid var(--gold);
+ padding:12px 15px;
+ margin:18px 0;
+ border-radius:5px;
+}
+
+.inj-diagram,.inj-screen{margin:18px 0;padding:15px;background:#081a2e;border:1px solid var(--line);border-radius:10px;text-align:center}
+.inj-diagram>b,.inj-screen>b{display:block;color:var(--gold);margin-bottom:12px}
+.inj-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;direction:rtl}
+.inj-flow span{display:inline-block;min-width:105px;padding:11px 9px;border:1px solid var(--gold);border-radius:8px;background:#123b60;color:#fff}
+.inj-flow small{color:#d9c18d}
+.inj-flow i{color:var(--gold);font-size:20px;font-style:normal}
+.inj-cyl{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.inj-cyl span{padding:12px;border:1px solid #54718c;border-radius:8px;background:#102d4b;color:var(--gold)}
+.inj-cyl small{color:#9fe0b0}
+
+</style>
+</head>
+<body>
+
+<header>
+ <h1>زكريا بدر بحرية</h1>
+ <p class="english">ZAKARIA MARINE ENGINEERING</p>
+ <p class="subtitle">منصة تعليمية متخصصة في الهندسة البحرية</p>
+</header>
+
+<nav>
+ <button onclick="showPage('home')">الرئيسية</button>
+ <button onclick="showPage('departments')">الأقسام</button>
+ <button onclick="showPage('library')">المكتبة التقنية</button>
+ <button onclick="showPage('about')">من نحن</button>
+</nav>
+
+<section id="home" class="page active">
+ <div class="hero" role="img" aria-label="سفينة ومحرك بحري والبحر"></div>
+ <div class="hero-text">
+  <h2>عالم الهندسة البحرية</h2>
+  <p>مرجع تعليمي يجمع أساسيات المحركات البحرية والمولدات وأنظمة السفن والصيانة الميكانيكية، مع شرح باللغة العربية والمصطلحات الفنية الإنجليزية.</p>
+  <button class="btn" onclick="showPage('departments')">استكشف الأقسام</button>
+ </div>
+ <main>
+  <h2 class="section-title">الأقسام التعليمية</h2>
+  <div id="homeCards" class="cards"></div>
+ </main>
+</section>
+
+<section id="departments" class="page">
+ <main>
+  <h2 class="section-title">أقسام الهندسة البحرية</h2>
+  <div id="departmentCards" class="cards"></div>
+ </main>
+</section>
+
+<section id="departmentPage" class="page">
+ <main>
+  <button class="btn back" onclick="showPage('departments')">العودة إلى الأقسام</button>
+  <h2 class="page-heading" id="departmentTitle"></h2>
+  <p id="departmentDescription"></p>
+  <h3 class="section-title">الدروس التعليمية</h3>
+  <div id="lessonList" class="lesson-list"></div>
+ </main>
+</section>
+
+<section id="lessonPage" class="page">
+ <main>
+  <button class="btn back" onclick="backToDepartment()">العودة إلى الدروس</button>
+  <h2 class="page-heading" id="lessonTitle"></h2>
+  <div class="content-box"><div id="lessonContent" class="lesson-content"></div></div>
+ </main>
+</section>
+
+<section id="library" class="page">
+ <main>
+  <h2 class="section-title">المكتبة التقنية</h2>
+  <div class="content-box">
+   <h3>الكتب والمراجع التعليمية</h3>
+   <p>مجموعة ملفات تعليمية لدراسة المحركات البحرية وأجزائها وأنظمة تشغيلها وصيانتها.</p>
+   <div class="library-list">
+    <div class="book">
+     <div><h3>1. أساسيات المحرك الرئيسي – الفصل الأول</h3><p>Marine Main Engine Fundamentals – Chapter 1</p></div>
+     <a class="btn" href="ZAKARIA_Marine_Main_Engine_Fundamentals_Chapter1.pdf" target="_blank" rel="noopener">فتح ملف PDF</a>
+    </div>
+    <div class="book">
+     <div><h3>2. دليل المحركات البحرية العملي – المجلد الأول</h3><p>Marine Engines Practical Guide – Volume 1</p></div>
+     <a class="btn" href="ZAKARIA_Marine_Engines_Practical_Guide_Volume1.pdf" target="_blank" rel="noopener">فتح ملف PDF</a>
+    </div>
+    <div class="book">
+     <div><h3>3. أجزاء المحرك الرئيسي ووظيفة كل جزء</h3><p>Main Engine Components &amp; Functions</p></div>
+     <a class="btn" href="ZAKARIA_Main_Engine_Components_and_Functions_ArabicFixed.pdf" target="_blank" rel="noopener">فتح ملف PDF</a>
+    </div>
+   </div>
+  </div>
+ </main>
+</section>
+
+<section id="about" class="page">
+ <main>
+  <h2 class="section-title">من نحن</h2>
+  <div class="content-box">
+   <h3>زكريا بدر بحرية | ZAKARIA MARINE ENGINEERING</h3>
+   <p>منصة تعليمية تهتم بالهندسة البحرية، وتهدف إلى تقديم المعرفة الفنية والشرح العملي لأنظمة المحركات والمعدات البحرية.</p>
+   <p>نركز على تبسيط المعلومات الفنية باللغة العربية مع توضيح المصطلحات الإنجليزية، وربط المعلومات النظرية بالتطبيق العملي على متن السفن.</p>
+   <div class="note">تختلف إجراءات التشغيل والصيانة والقيم الفنية حسب الشركة المصنعة وطراز المحرك ودليل السفينة. يجب الالتزام بإجراءات السلامة وتعليمات المسؤولين على متن السفينة.</div>
+  </div>
+ </main>
+</section>
+
+<footer>
+ زكريا بدر بحرية | ZAKARIA MARINE ENGINEERING
+ <br>جميع الحقوق محفوظة
+</footer>
+
+<script>
+const departments=[
+ {id:"main",title:"المحرك الرئيسي",english:"Main Engine",description:"دراسة المحركات الرئيسية للسفن وأجزائها وأنظمة تشغيلها وصيانتها.",lessons:[
+ ["intro","مقدمة عن المحرك الرئيسي"],["parts","الأجزاء الرئيسية للمحرك"],["cycle","دورة عمل المحرك ثنائي الأشواط"],["fuel","نظام الوقود والحقن"],["lube","نظام زيت التزييت"],["cooling","نظام التبريد"],["air","نظام الهواء والعادم"],["faults","الأعطال والفحص"]
+ ]},
+ {id:"generators",title:"مولدات الديزل",english:"Diesel Generators",description:"المولدات البحرية وأنظمة التبريد والتزييت والتحكم.",lessons:[
+ ["g1","مقدمة عن مولدات الديزل"],["g2","الأجزاء الميكانيكية"],["g3","نظام التبريد"],["g4","نظام الوقود"],["g5","أعطال المولد"]
+ ]},
+ {id:"injection",title:"الحقن الإلكتروني للمحركات البحرية ثنائية الأشواط",english:"Two-Stroke Marine Electronic Injection",description:"دراسة عملية لأنظمة التحكم والحقن الإلكتروني في المحركات البحرية الكبيرة ثنائية الأشواط، مع التركيز على بنية MAN B&W ME/ME-C.",lessons:[
+ ["e1","الدرس الأول: مقدمة وبنية نظام الحقن الإلكتروني"],["e2","الدرس الثاني: ECU والحساسات والإشارات"],["e3","الدرس الثالث: الوقود وتوقيت وكمية الحقن"],["e4","الدرس الرابع: نظام HPS والهيدروليك المؤازر"],["e5","الدرس الخامس: ELFI وHCU والشاشات والضبط والأعطال"]
+ ]},
+ {id:"maintenance",title:"الصيانة البحرية",english:"Marine Maintenance",description:"الفحص الدوري وتشخيص الأعطال وإجراءات الصيانة.",lessons:[
+ ["m1","أساسيات الصيانة"],["m2","قراءة الإنذارات"],["m3","تشخيص الأعطال"],["m4","إجراءات السلامة"]
+ ]},
+ {id:"auxiliary",title:"الأنظمة المساعدة",english:"Auxiliary Systems",description:"المضخات والضواغط والغلايات وأنظمة معالجة المياه.",lessons:[
+ ["a1","المضخات البحرية"],["a2","ضواغط الهواء"],["a3","الغلايات"],["a4","معالجة المياه"]
+ ]},
+ {id:"refrigeration",title:"التبريد والتكييف",english:"Refrigeration",description:"أنظمة التبريد والتكييف البحرية ومكوناتها.",lessons:[
+ ["r1","مقدمة عن التبريد"],["r2","الضاغط والمكثف"],["r3","صمام التمدد والمبخر"],["r4","أعطال التبريد"]
+ ]}
+];
+
+const lessonData={
+ intro:`
+ <h3>1. ما هو المحرك الرئيسي؟</h3>
+ <p>المحرك الرئيسي (Main Engine) هو مصدر القدرة الميكانيكية الأساسي في السفينة. يحول طاقة احتراق الوقود إلى حركة دورانية تنتقل إلى عمود المروحة.</p>
+ <h3>2. وظيفة المحرك</h3>
+ <p>إنتاج القدرة اللازمة لدفع السفينة وتحريكها خلال الماء.</p>
+ <h3>3. الأنواع الرئيسية</h3>
+ <ul><li>محركات ثنائية الأشواط (Two-Stroke Engines).</li><li>محركات رباعية الأشواط (Four-Stroke Engines).</li></ul>
+ <div class="note">تختلف قيم التشغيل والصيانة حسب الشركة المصنعة وطراز المحرك.</div>`,
+ parts:`
+ <h3>1. كتلة الأسطوانات (Cylinder Frame)</h3><p>الهيكل الذي يحمل أجزاء المحرك الرئيسية.</p>
+ <h3>2. بطانة الأسطوانة (Cylinder Liner)</h3><p>السطح الداخلي الذي يتحرك بداخله المكبس.</p>
+ <h3>3. المكبس (Piston)</h3><p>يستقبل ضغط غازات الاحتراق وينقل القوة إلى عمود المرفق عبر ذراع التوصيل.</p>
+ <h3>4. ذراع التوصيل (Connecting Rod)</h3><p>يربط المكبس بعمود المرفق وينقل القوة بينهما.</p>
+ <h3>5. عمود المرفق (Crankshaft)</h3><p>يحول الحركة الترددية إلى حركة دورانية.</p>
+ <h3>6. صمام العادم (Exhaust Valve)</h3><p>يسمح بخروج غازات الاحتراق من الأسطوانة وفق توقيت محدد.</p>`,
+ cycle:`
+ <h3>1. مقدمة</h3><p>المحرك ثنائي الأشواط (Two-Stroke Engine) ينفذ دورة تشغيل كاملة خلال لفة واحدة لعمود المرفق (Crankshaft Revolution).</p>
+ <h3>2. شوط الانضغاط والاحتراق</h3><p>يتحرك المكبس إلى أعلى ويُضغط الهواء داخل الأسطوانة. قرب نهاية الانضغاط يتم حقن الوقود ويحدث الاحتراق.</p>
+ <h3>3. شوط القدرة</h3><p>تدفع غازات الاحتراق المكبس إلى أسفل وينتج عن ذلك شغل ميكانيكي ينتقل إلى عمود المرفق.</p>
+ <h3>4. العادم والمسح</h3><p>يفتح صمام العادم قرب نهاية شوط القدرة، ثم يدخل هواء المسح (Scavenge Air) لطرد الغازات المتبقية وتجديد الهواء.</p>
+ <div class="note">تختلف تفاصيل التوقيت وطريقة المسح حسب تصميم المحرك.</div>`,
+ fuel:`
+ <h3>نظام الوقود والحقن (Fuel Oil System)</h3><p>يوصل الوقود إلى الأسطوانات بالضغط والكمية والتوقيت المناسبين.</p>
+ <ul><li>خزانات الوقود (Fuel Tanks).</li><li>مضخات نقل الوقود (Transfer Pumps).</li><li>مرشحات الوقود (Fuel Filters).</li><li>مضخات الحقن.</li><li>حاقن الوقود (Fuel Injector).</li></ul>
+ <div class="note">لا تفك خطوط الوقود عالية الضغط أثناء التشغيل. اتبع تعليمات السلامة الخاصة بالمحرك.</div>`,
+ lube:`
+ <h3>نظام زيت التزييت (Lubricating Oil System)</h3><p>يقلل الزيت الاحتكاك والتآكل ويساعد في تبريد الأجزاء المتحركة وتنظيفها.</p>
+ <ul><li>مضخة الزيت (LO Pump).</li><li>مرشح الزيت (LO Filter).</li><li>مبرد الزيت (LO Cooler).</li><li>صمامات تنظيم الضغط.</li></ul>
+ <p>راقب ضغط الزيت ودرجة حرارته ومستواه وفرق الضغط عبر المرشحات.</p>`,
+ cooling:`
+ <h3>نظام التبريد (Cooling Water System)</h3><p>يحافظ على درجات حرارة التشغيل المناسبة ويمنع ارتفاع حرارة أجزاء المحرك.</p>
+ <ul><li>HT Cooling Water: مياه التبريد ذات الحرارة المرتفعة.</li><li>LT Cooling Water: مياه التبريد ذات الحرارة المنخفضة.</li><li>Sea Water: مياه البحر المستخدمة في التبريد عبر المبادلات.</li></ul>
+ <p>من الأجزاء المهمة: المضخات والمبادلات الحرارية والثرموستات وصمامات التحكم.</p>`,
+ air:`
+ <h3>نظام الهواء والعادم</h3><p>يؤمن نظام الهواء الكمية اللازمة للاحتراق، بينما يتولى نظام العادم إخراج غازات الاحتراق.</p>
+ <ul><li>الشاحن التوربيني (Turbocharger).</li><li>مبرد هواء الشحن (Charge Air Cooler).</li><li>مستقبل هواء المسح (Scavenge Air Receiver).</li><li>صمام العادم (Exhaust Valve).</li></ul>`,
+ faults:`
+ <h3>أساسيات تشخيص الأعطال</h3>
+ <ol><li>قراءة الإنذار وتحديد وقت ظهوره.</li><li>مراجعة القراءات ومقارنتها بالقيم الطبيعية للمحرك.</li><li>فحص الحساسات والتوصيلات عند الحاجة.</li><li>فحص النظام الميكانيكي وفق تعليمات الصيانة.</li><li>توثيق السبب والإجراء والنتيجة.</li></ol>
+ <div class="note">لا تتجاوز أنظمة الحماية ولا تعِد تشغيل المحرك قبل التأكد من سبب العطل.</div>`
+};
+
+
+lessonData.e1=`
+<h3>الدرس الأول: مقدمة وبنية نظام الحقن الإلكتروني</h3>
+<p>الحقن الإلكتروني (Electronic Fuel Injection) منظومة تتحكم إلكترونياً في توقيت حقن الوقود وكميته، باستخدام إشارات الحساسات ووحدات التحكم وصمامات أو مشغلات. تختلف البنية الدقيقة حسب طراز المحرك وجيل نظام التحكم.</p>
+<h3>1. لماذا يستخدم؟</h3><ul><li>التحكم في توقيت الحقن (Injection Timing) وكمية الوقود (Fuel Quantity).</li><li>ملاءمة الحقن لسرعة المحرك والحمل وظروف التشغيل.</li><li>مراقبة الأسطوانات وتسجيل الإنذارات والأحداث.</li><li>تنسيق الحقن مع صمام العادم وفق تصميم المحرك.</li></ul>
+<h3>2. المكونات الرئيسية</h3><ol><li>وحدة التحكم الإلكترونية (ECU / Engine Control System).</li><li>حساسات السرعة والموضع والضغط والحرارة (Sensors).</li><li>وحدات التحكم المحلية للأسطوانات (Cylinder Control Units) حسب التجهيز.</li><li>منظومة الوقود ومعدات الحقن (Fuel Injection Equipment).</li><li>المنظومة الهيدروليكية/المؤازرة والمشغلات (Hydraulic/Servo System & Actuators) في الأنظمة التي تستخدمها.</li></ol>
+<div class="inj-diagram"><b>تدفق التحكم – مخطط تعليمي عام</b><div class="inj-flow"><span>الحساسات<br><small>Sensors</small></span><i>←</i><span>وحدة التحكم<br><small>ECU</small></span><i>←</i><span>وحدات الأسطوانات<br><small>Cylinder Units</small></span><i>←</i><span>المشغلات<br><small>Actuators</small></span></div><small>ليس مخطط توصيلات خاصاً بمصنع أو طراز معين.</small></div>
+<h3>3. تسلسل العمل</h3><ol><li>تستقبل وحدة التحكم بيانات السرعة وموضع عمود المرفق وحالة المحرك.</li><li>تحسب طلب الوقود ضمن خرائط وحدود المصنع.</li><li>ترسل أوامر إلى وحدات التنفيذ.</li><li>تنفذ معدات الحقن العملية في التوقيت المطلوب.</li><li>تتم مراقبة الاستجابة والإنذارات بحسب تجهيز النظام.</li></ol>
+<div class="note"><b>مهم:</b> لا تعتمد هذا المخطط لتحديد الأسلاك أو ترتيب الصمامات أو قيم الضبط. استخدم مخطط المصنع المطابق لرقم المحرك وإصدار التحكم.</div>`;
+
+lessonData.e2=`
+<h3>الدرس الثاني: وحدة التحكم ECU والحساسات والإشارات</h3>
+<p>وحدة التحكم الإلكترونية (ECU – Electronic Control Unit) تستقبل بيانات المحرك وتعالجها وفق منطق التحكم والخرائط المعتمدة، ثم ترسل أوامر إلى وحدات التنفيذ. وقد تتوزع الوظائف على عدة وحدات.</p>
+<h3>1. وظائف وحدة التحكم</h3><ul><li>قراءة سرعة المحرك وموضع عمود المرفق (Engine Speed / Crank Angle).</li><li>حساب طلب الوقود وتوقيت الحقن ضمن الحدود المسموحة.</li><li>مراقبة استجابة الصمامات والمشغلات عند توفر التغذية الراجعة.</li><li>إظهار الإنذارات والأحداث المسجلة.</li><li>تنفيذ حدود الحماية وخفض الحمل أو الإيقاف وفق منطق المصنع.</li></ul>
+<h3>2. الحساسات المهمة</h3><ul><li>حساس السرعة/موضع عمود المرفق (Crankshaft Speed/Position Sensor).</li><li>حساس ضغط الزيت الهيدروليكي أو المؤازر (Servo/Hydraulic Oil Pressure).</li><li>حساسات الضغط ودرجة الحرارة.</li><li>حساسات ضغط الوقود أو مراقبة منظومة الوقود إذا كانت مركبة.</li><li>إشارات موضع المشغلات أو استجابتها بحسب النظام.</li></ul>
+<div class="inj-diagram"><b>مسار الإشارة</b><div class="inj-flow"><span>حساس<br><small>Sensor</small></span><i>→</i><span>إشارة<br><small>Signal</small></span><i>→</i><span>مدخل التحكم<br><small>Input</small></span><i>→</i><span>معالجة ECU<br><small>Logic</small></span></div></div>
+<h3>3. أنواع الإشارات</h3><ul><li>رقمية (Digital): حالة تشغيل/إيقاف أو نبضات.</li><li>تماثلية (Analog): قيمة متغيرة ضمن مجال محدد.</li><li>نبضية (Pulse): تستخدم في قياس السرعة أو الموضع في بعض التصاميم.</li><li>اتصال بيانات (Communication): تبادل المعلومات بين وحدات التحكم.</li></ul>
+<h3>4. منهج فحص حساس</h3><ol><li>سجل اسم الإنذار ورقمه ووقت ظهوره.</li><li>قارن القراءة بقراءة مستقلة إذا سمح دليل المصنع.</li><li>افحص الموصلات والكابلات والتأريض والتغذية بعد العزل.</li><li>اختبر الدائرة بأداة وطريقة معتمدتين.</li><li>لا تستبدل الحساس قبل فحص الأسلاك والتغذية ومنطق الإنذار.</li></ol>
+<div class="note">لا تفصل موصلات وحدات التحكم أثناء التشغيل، ولا تستخدم جهاز اختبار غير معتمد على الدوائر الإلكترونية الحساسة.</div>`;
+
+lessonData.e3=`
+<h3>الدرس الثالث: منظومة الوقود وتوقيت وكمية الحقن</h3>
+<p>تؤمن منظومة الوقود وصول وقود نظيف وبحالة مناسبة إلى معدات الحقن، ثم إدخاله إلى الأسطوانة بضغط وتوقيت وكمية وفق تصميم المحرك ونظام التحكم.</p>
+<h3>1. مسار الوقود العام</h3><ol><li>خزانات الوقود (Fuel Tanks).</li><li>المعالجة والتسخين والفصل حسب نوع الوقود.</li><li>مضخات التغذية/التدوير (Supply/Circulation Pumps).</li><li>المرشحات ومراقبة فرق الضغط (Fuel Filters / Differential Pressure).</li><li>معدات رفع الضغط والحقن الخاصة بتصميم المحرك.</li><li>صمامات/حاقنات الوقود (Fuel Injection Valves / Injectors).</li></ol>
+<h3>2. توقيت الحقن</h3><p>توقيت الحقن (Injection Timing) هو موضع بدء الحقن بالنسبة إلى زاوية عمود المرفق (Crank Angle). يجب أن يتوافق مع تصميم غرفة الاحتراق وظروف التشغيل. لا توجد قيمة واحدة صالحة لكل المحركات والأحمال.</p>
+<h3>3. كمية الحقن</h3><p>كمية الوقود (Fuel Quantity) هي مقدار الوقود الذي يصل إلى الأسطوانة خلال دورة التشغيل. تتغير بحسب طلب القدرة وسرعة المحرك وحدود المصنع المتعلقة بالاحتراق والحرارة والانبعاثات والحماية.</p>
+<div class="inj-diagram"><b>العلاقة الوظيفية</b><div class="inj-flow"><span>طلب الحمل<br><small>Load Demand</small></span><i>→</i><span>حساب التحكم<br><small>Fuel Command</small></span><i>→</i><span>تنفيذ الحقن<br><small>Injection</small></span><i>→</i><span>الاحتراق<br><small>Combustion</small></span></div></div>
+<h3>4. نقاط المراقبة</h3><ul><li>ضغط ودرجة حرارة الوقود عند نقاط القياس المعتمدة.</li><li>فرق الضغط عبر المرشحات.</li><li>التسربات الخارجية وحالة خطوط الوقود.</li><li>توازن الأسطوانات ودرجات حرارة العادم.</li><li>الإنذارات المرتبطة بأمر الحقن أو استجابة الصمام.</li></ul>
+<div class="note"><b>خطر:</b> لا تبحث عن تسرب الوقود عالي الضغط باليد ولا تفك وصلة أثناء الضغط. اتبع إجراء العزل وتفريغ الضغط الخاص بالمصنع.</div>`;
+
+lessonData.e4=`
+<h3>الدرس الرابع: نظام HPS والهيدروليك المؤازر</h3>
+<p>يستخدم اسم HPS في بعض المحركات البحرية لمنظومة ضغط هيدروليكي مرتبطة بتشغيل معدات الحقن أو المشغلات. تختلف البنية والتسمية بين أجيال المحركات؛ لذلك يجب تأكيد المقصود من مخطط المحرك الموجود على السفينة.</p>
+<h3>1. الفكرة الوظيفية</h3><p>توفر المنظومة طاقة زيت مضغوط، وتتحكم الصمامات في توجيهها إلى المشغل المطلوب. يحول المشغل الطاقة الهيدروليكية إلى حركة ميكانيكية.</p>
+<h3>2. مكونات قد توجد في المنظومة</h3><ul><li>مضخة/مضخات الزيت الهيدروليكي (Hydraulic Oil Pumps).</li><li>مرشحات الزيت (Hydraulic Filters).</li><li>مبرد الزيت (Oil Cooler).</li><li>مراكم ضغط (Accumulators) إذا كانت موجودة.</li><li>صمامات تحكم كهربائية/هيدروليكية (Control Valves).</li><li>خطوط الضغط والرجوع (Pressure/Return Lines).</li><li>حساسات الضغط والحرارة ومستوى الزيت.</li></ul>
+<div class="inj-diagram"><b>دورة هيدروليكية مبسطة</b><div class="inj-flow"><span>خزان الزيت<br><small>Tank</small></span><i>→</i><span>مضخة<br><small>Pump</small></span><i>→</i><span>مرشح وصمام<br><small>Filter / Valve</small></span><i>→</i><span>مشغل<br><small>Actuator</small></span></div></div>
+<h3>3. فحص أولي عند إنذار ضغط HPS</h3><ol><li>حدد نص الإنذار: ضغط منخفض أم مرتفع أم اختلاف قراءة.</li><li>راجع ضغط المنظومة وحرارة الزيت ومستواه.</li><li>تحقق من حالة المضخة العاملة والاحتياطية وإشاراتهما.</li><li>راجع فرق ضغط المرشح والمبرد والتسربات الظاهرة.</li><li>قارن قراءة الحساس بمقياس مستقل فقط وفق إجراء آمن ومعتمد.</li><li>راجع سجل الأحداث قبل تغيير أي ضبط.</li></ol>
+<h3>4. أخطاء شائعة</h3><ul><li>اعتبار كل إنذار HPS عطلاً في المضخة مباشرة.</li><li>إهمال المرشح أو مستوى الزيت أو درجة حرارته.</li><li>الخلط بين زيت التزييت (LO) والزيت الهيدروليكي/المؤازر.</li><li>تغيير ضبط صمام دون تعليمات المصنع.</li></ul>
+<div class="note">قد تحتفظ الدائرة بضغط بعد إيقاف المضخة. لا تفك خطاً أو مراكم ضغط قبل العزل وتفريغ الضغط والتحقق من انعدامه.</div>`;
+
+lessonData.e5=`
+<h3>الدرس الخامس: ELFI وHCU وشاشات التشغيل والضبط والأعطال</h3>
+<p>تظهر تسميات مثل ELFI وHCU في بعض منظومات التحكم البحرية. لكن معناها الدقيق ووظيفة كل وحدة يعتمدان على الشركة المصنعة وجيل النظام؛ يجب مطابقة الاختصار مع قائمة المصنع ومخطط المحرك.</p>
+<h3>1. ELFI وHCU</h3><p>قد تشير ELFI في بعض الأنظمة إلى وحدة/وظيفة إلكترونية مرتبطة بالتحكم في حقن الوقود، وقد تعني HCU وحدة تحكم هيدروليكية (Hydraulic Control Unit). لا تفترض أن كل محرك يستخدم الترتيب نفسه أو أن الاختصار يحمل وظيفة موحدة في جميع الإصدارات.</p>
+<h3>2. ما الذي تراجعه على شاشة التحكم؟</h3><ul><li>حالة النظام (System Status).</li><li>سرعة المحرك وموضع عمود المرفق (Engine Speed / Crank Angle).</li><li>حالة كل أسطوانة (Cylinder Status).</li><li>أوامر الحقن أو حالة صمام الحقن إذا كانت متاحة.</li><li>ضغط وحرارة الزيت الهيدروليكي/المؤازر.</li><li>الإنذارات النشطة وسجل الأحداث (Active Alarms / Event Log).</li></ul>
+<div class="inj-screen"><b>مثال تعليمي لشاشة متابعة الأسطوانات</b><div class="inj-cyl"><span>CYL 1<br><small>READY</small></span><span>CYL 2<br><small>READY</small></span><span>CYL 3<br><small>CHECK</small></span><span>CYL 4<br><small>READY</small></span></div><small>واجهة توضيحية فقط؛ ليست صورة شاشة MAN B&amp;W حقيقية ولا تعرض قيماً فعلية.</small></div>
+<h3>3. التعامل مع شاشة الضبط (Adjustment / Parameter Screen)</h3><ol><li>تأكد من الشاشة الصحيحة وصلاحية المستخدم.</li><li>سجل اسم المعلمة والقيمة الحالية والوحدة وحدود المصنع.</li><li>حدد هل المعلمة قراءة مراقبة أم قيمة ضبط أم أمر اختبار.</li><li>لا تغير توقيت الحقن أو كمية الوقود أو حدود الحماية بالتخمين.</li><li>أي تعديل يحتاج تصريح المسؤول وإجراء المصنع وتسجيل القيمة قبل وبعد وسبب التغيير.</li><li>تحقق من النتيجة وفق اختبار المصنع ومراقبة الإنذارات.</li></ol>
+<h3>4. تشخيص عطل في أسطوانة واحدة</h3><ol><li>حدد الأسطوانة وسجل الإنذار ووقت حدوثه.</li><li>قارن بياناتها بالأسطوانات الأخرى عند حمل متقارب.</li><li>راجع الحساسات والتوصيلات والإشارات الخاصة بها.</li><li>تحقق من وحدة التحكم والصمام/المشغل وضغط التغذية.</li><li>افحص الجزء الميكانيكي والحاقن بعد العزل ووفق الإجراء.</li><li>وثق السبب والإجراء ونتيجة الاختبار.</li></ol>
+<h3>5. أمثلة على توجيه الفحص</h3><ul><li><b>Command / Feedback mismatch:</b> راجع الإشارة والتغذية والتوصيل واستجابة المشغل.</li><li><b>Low servo/hydraulic pressure:</b> راجع المضخة والمرشح ومستوى الزيت والحرارة والتسرب والحساس.</li><li><b>Crank angle / speed fault:</b> راجع الحساس وتركيبه والكابل والتغذية حسب الدليل.</li><li><b>Cylinder deviation:</b> قارن حرارة العادم وبيانات الاحتراق وأوامر الحقن واتبع شجرة أعطال الطراز.</li></ul>
+<div class="note"><b>قاعدة أساسية:</b> لا تتجاوز interlocks أو shutdown أو slowdown. لا توجد قيم ضغط أو زوايا أو إعدادات عامة صالحة لكل محركات MAN B&amp;W.</div>
+<h3>6. تخصيص الشرح على محرك MAN B&amp;W</h3><p>لتفسير الشاشات الفعلية بدقة نحتاج اسم الطراز الكامل (ME أو ME-C والإصدار)، ونوع نظام التحكم، وصور الشاشات الفعلية مع إخفاء أي بيانات حساسة. عندها يمكن شرح كل مؤشر بحسب ما يظهر فعلاً.</p>`;
+
+let currentDepartment="main";
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ window.scrollTo(0,0);
+}
+function makeCards(target){
+ const container=document.getElementById(target);
+ container.innerHTML="";
+ departments.forEach(d=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`<h3>${d.title}</h3><p>${d.english}</p>`;
+  card.onclick=()=>openDepartment(d.id);
+  container.appendChild(card);
+ });
+}
+function openDepartment(id){
+ const d=departments.find(item=>item.id===id);
+ if(!d)return;
+ currentDepartment=id;
+ document.getElementById("departmentTitle").textContent=d.title+" | "+d.english;
+ document.getElementById("departmentDescription").textContent=d.description;
+ const list=document.getElementById("lessonList");
+ list.innerHTML="";
+ d.lessons.forEach(lesson=>{
+  const button=document.createElement("button");
+  button.className="lesson-item";
+  button.textContent=lesson[1];
+  button.onclick=()=>openLesson(lesson[0],lesson[1]);
+  list.appendChild(button);
+ });
+ showPage("departmentPage");
+}
+function openLesson(id,title){
+ document.getElementById("lessonTitle").textContent=title;
+ document.getElementById("lessonContent").innerHTML=lessonData[id]||`
+ <h3>${title}</h3>
+ <p>سيُضاف الشرح التفصيلي لهذا الدرس لاحقاً.</p>
+ <div class="note">سيتم إعداد المحتوى الفني باللغة العربية مع توضيح المصطلحات الإنجليزية والأمثلة العملية.</div>`;
+ showPage("lessonPage");
+}
+function backToDepartment(){openDepartment(currentDepartment)}
+makeCards("homeCards");
+makeCards("departmentCards");
+</script>
+</body>
+</html>
